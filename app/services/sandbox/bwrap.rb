@@ -56,7 +56,8 @@ module Sandbox
       end
     end
 
-    def initialize(interpreter:, harness:, entry:)
+    def initialize(interpreter:, harness:, entry:, memory_bytes: nil)
+      @memory_bytes = memory_bytes
       @interpreter = interpreter
       @harness = harness
       @entry = entry
@@ -79,7 +80,7 @@ module Sandbox
       s = Sandbox.settings
       binds = mounts.flat_map { |label, dir| [ "--ro-bind", self.class.host_path(dir), "/work/#{label}" ] }
       [ *self.class.host_prefix,
-       "prlimit", "--as=#{s.memory_limit_bytes}", "--cpu=#{s.cpu_seconds}", "--nproc=#{s.max_processes}",
+       "prlimit", "--as=#{@memory_bytes || s.memory_limit_bytes}", "--cpu=#{s.cpu_seconds}", "--nproc=#{s.max_processes}",
        "--fsize=#{s.max_file_bytes}", "--",
        "timeout", "--kill-after=5", timeout.to_s,
        "bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",

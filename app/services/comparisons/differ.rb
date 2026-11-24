@@ -52,6 +52,12 @@ module Comparisons
     end
 
     def compare_value(path, a, b)
+      # Two exact doubles written in different notations ("2296835809958952700" vs "2.2968358099589527e+18").
+      if exact_float?(a) && exact_float?(b)
+        diff(path, "changed", a, b) unless Float(a["$float"]) == Float(b["$float"])
+        return
+      end
+
       if a.is_a?(Hash) && b.is_a?(Hash) && !tagged?(a) && !tagged?(b)
         compare_hash(path, a, b)
       elsif a.is_a?(Array) && b.is_a?(Array)
@@ -116,6 +122,7 @@ module Comparisons
       end
     end
 
+    def exact_float?(v) = v.is_a?(Hash) && v.size == 1 && v["$float"].is_a?(String) && v["$float"].match?(/\A-?[\d.]+(e[+-]?\d+)?\z/i)
     def tagged?(h) = h.size == 1 && h.keys.first.to_s.start_with?("$")
     def type_label(v) = v.is_a?(Integer) ? "int" : v.is_a?(Float) ? "float" : v.class.name.downcase
   end

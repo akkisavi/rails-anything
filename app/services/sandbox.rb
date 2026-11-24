@@ -17,8 +17,12 @@ module Sandbox
     adapter = LanguageAdapters.for(language) or
       raise Unavailable, "no #{language} adapter; supported: #{LanguageAdapters.supported.join(', ')}"
     raise Unavailable, "bubblewrap sandbox is not available (#{Bwrap.problem})" unless Bwrap.available?
+    unless Bwrap.command?(adapter.command)
+      raise Unavailable, "#{adapter.command} is not installed in the sandbox host (needed for #{language})"
+    end
 
-    Bwrap.new(interpreter: adapter.interpreter, harness: HARNESS_DIR.join(adapter.harness_dir), entry: adapter.entry)
+    Bwrap.new(interpreter: adapter.interpreter, harness: HARNESS_DIR.join(adapter.harness_dir), entry: adapter.entry,
+              memory_bytes: adapter.memory_bytes)
   end
 
   def self.python = source("python")

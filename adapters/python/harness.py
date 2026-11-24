@@ -66,7 +66,8 @@ def decode(value):
         return [decode(v) for v in value]
     if isinstance(value, dict):
         if "$float" in value:
-            return {"nan": math.nan, "inf": math.inf, "-inf": -math.inf, "-0.0": -0.0}[value["$float"]]
+            special = {"nan": math.nan, "inf": math.inf, "-inf": -math.inf, "-0.0": -0.0}
+            return special[value["$float"]] if value["$float"] in special else float(value["$float"])
         if "$bytes" in value:
             return base64.b64decode(value["$bytes"])
         if "$set" in value:

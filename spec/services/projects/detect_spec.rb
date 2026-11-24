@@ -60,7 +60,7 @@ end
 
 RSpec.describe LanguageAdapters do
   it "registers python with its sandbox capabilities" do
-    expect(described_class.supported).to eq([ "python" ])
+    expect(described_class.supported).to include("python", "javascript", "typescript")
     expect(described_class.supports?("python", "record")).to be(true)
     expect(described_class.supports?("go", "analyze")).to be(false)
   end

@@ -25,6 +25,8 @@ def encode(value)
     return { "$float" => "nan" } if value.nan?
     return { "$float" => value.positive? ? "inf" : "-inf" } if value.infinite?
     return { "$float" => "-0.0" } if value.zero? && (1.0 / value).negative?
+    return { "$float" => value.to_s } if value == value.floor && value.abs > 2**53 # inexact integral double
+
     value
   when Array then value.map { |v| encode(v) }
   when Hash then value.to_h { |k, v| [ k.to_s, encode(v) ] }
@@ -38,7 +40,7 @@ def decode(value)
   when Array then value.map { |v| decode(v) }
   when Hash
     if value.key?("$float")
-      { "nan" => Float::NAN, "inf" => Float::INFINITY, "-inf" => -Float::INFINITY, "-0.0" => -0.0 }.fetch(value["$float"])
+      { "nan" => Float::NAN, "inf" => Float::INFINITY, "-inf" => -Float::INFINITY, "-0.0" => -0.0 }.fetch(value["$float"]) { Float(value["$float"]) }
     elsif value.key?("$bytes") then value["$bytes"].unpack1("m0").b
     elsif value.key?("$set") then Set.new(decode(value["$set"]))
     else value.transform_values { |v| decode(v) }

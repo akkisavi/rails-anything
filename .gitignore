@@ -50,3 +50,5 @@
 /video/审片/frames/
 /video/tutorial/.hyperframes/
 /video/tutorial/index.html
+
+/adapters/node/node_modules/

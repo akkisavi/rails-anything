@@ -1,0 +1,7 @@
+{
+  "name": "portpilot-node-adapter",
+  "private": true,
+  "type": "module",
+  "description": "Sandbox-side JS/TS adapter. TypeScript is transpiled with the official compiler before import.",
+  "dependencies": { "typescript": "5.9.3" }
+}

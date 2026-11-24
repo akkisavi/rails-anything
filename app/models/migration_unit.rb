@@ -6,7 +6,9 @@ class MigrationUnit < ApplicationRecord
     "ValueError" => "ArgumentError", "TypeError" => "TypeError", "KeyError" => "KeyError",
     "ZeroDivisionError" => "ZeroDivisionError", "IndexError" => "IndexError", "AttributeError" => "NoMethodError",
     # errno codes differ by platform, so any Errno::* class matches a Python OSError.
-    "OSError" => "Errno::*", "FileNotFoundError" => "Errno::ENOENT", "PermissionError" => "Errno::EACCES"
+    "OSError" => "Errno::*", "FileNotFoundError" => "Errno::ENOENT", "PermissionError" => "Errno::EACCES",
+    # JavaScript/TypeScript: plain Error is Ruby's default RuntimeError (`raise "msg"`).
+    "Error" => "RuntimeError", "RangeError" => "RangeError"
   }.freeze
   DEFAULT_COMPATIBILITY = {
     "strategy" => "exact", "float_tolerance" => nil, "compare_exception_messages" => false,
