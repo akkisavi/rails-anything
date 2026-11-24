@@ -8,7 +8,9 @@ class MigrationUnit < ApplicationRecord
     # errno codes differ by platform, so any Errno::* class matches a Python OSError.
     "OSError" => "Errno::*", "FileNotFoundError" => "Errno::ENOENT", "PermissionError" => "Errno::EACCES",
     # JavaScript/TypeScript: plain Error is Ruby's default RuntimeError (`raise "msg"`).
-    "Error" => "RuntimeError", "RangeError" => "RangeError"
+    "Error" => "RuntimeError", "RangeError" => "RangeError",
+    # Go: returned errors and panics; other compiled languages add theirs in lang_<language>.py docs.
+    "error" => "RuntimeError", "panic" => "RuntimeError"
   }.freeze
   DEFAULT_COMPATIBILITY = {
     "strategy" => "exact", "float_tolerance" => nil, "compare_exception_messages" => false,

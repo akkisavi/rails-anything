@@ -56,8 +56,10 @@ module Sandbox
       end
     end
 
-    def initialize(interpreter:, harness:, entry:, memory_bytes: nil)
+    def initialize(interpreter:, harness:, entry:, memory_bytes: nil, max_processes: nil, env: {})
       @memory_bytes = memory_bytes
+      @max_processes = max_processes
+      @env = env
       @interpreter = interpreter
       @harness = harness
       @entry = entry
@@ -80,11 +82,11 @@ module Sandbox
       s = Sandbox.settings
       binds = mounts.flat_map { |label, dir| [ "--ro-bind", self.class.host_path(dir), "/work/#{label}" ] }
       [ *self.class.host_prefix,
-       "prlimit", "--as=#{@memory_bytes || s.memory_limit_bytes}", "--cpu=#{s.cpu_seconds}", "--nproc=#{s.max_processes}",
+       "prlimit", "--as=#{@memory_bytes || s.memory_limit_bytes}", "--cpu=#{s.cpu_seconds}", "--nproc=#{@max_processes || s.max_processes}",
        "--fsize=#{s.max_file_bytes}", "--",
        "timeout", "--kill-after=5", timeout.to_s,
        "bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
-       "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "HOME", "/tmp", "--setenv", "LANG", "C.UTF-8",
+       "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "HOME", "/tmp", "--setenv", "LANG", "C.UTF-8", *@env.flat_map { |k, v| [ "--setenv", k.to_s, v.to_s ] },
        "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
        "--symlink", "usr/bin", "/bin", "--ro-bind-try", "/etc/alternatives", "/etc/alternatives",
        "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
