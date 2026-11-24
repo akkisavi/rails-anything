@@ -1,0 +1,39 @@
+<%# locals: (detection:) %>
+<section class="card mb-4" aria-labelledby="detect-title">
+  <div class="card-header">
+    <h2 id="detect-title" class="card-title">Detected stack</h2>
+    <span class="text-xs text-faint">Static, read-only scan of <%= detection["files_scanned"] %> files<%= " (truncated)" if detection["truncated"] %></span>
+  </div>
+  <div class="card-body grid gap-4 md:grid-cols-3 [&>*]:min-w-0">
+    <div>
+      <h3 class="mb-2 text-xs font-medium text-muted">Languages</h3>
+      <ul class="space-y-1 text-[13px]">
+        <% detection["languages"].each do |l| %>
+          <li class="flex items-center justify-between gap-2">
+            <span><%= l["language"] %> <span class="font-mono text-xs text-faint"><%= l["files"] %> files</span></span>
+            <%= badge(l["adapter"], tone: l["adapter"] == "supported" ? "pass" : "neutral", title: l["adapter"] == "supported" ? "Analyze, record and replay available" : "Detected only: no sandboxed adapter yet") %>
+          </li>
+        <% end %>
+        <% if detection["languages"].empty? %><li class="text-muted">No known source languages.</li><% end %>
+      </ul>
+    </div>
+    <div>
+      <h3 class="mb-2 text-xs font-medium text-muted">Frameworks</h3>
+      <ul class="space-y-1 text-[13px]">
+        <% detection["frameworks"].each do |f| %><li><%= f["framework"] %> <span class="text-xs text-faint">(<%= f["evidence"] %>)</span></li><% end %>
+        <% if detection["frameworks"].empty? %><li class="text-muted">None detected from manifests.</li><% end %>
+      </ul>
+      <h3 class="mt-3 mb-2 text-xs font-medium text-muted">Manifests</h3>
+      <ul class="font-mono text-xs"><% detection["manifests"].each do |m| %><li><%= m["path"] %> · <%= m["package_manager"] %></li><% end %></ul>
+    </div>
+    <div>
+      <h3 class="mb-2 text-xs font-medium text-muted">Dependencies → Ruby/Rails (guidance)</h3>
+      <ul class="max-h-48 space-y-1 overflow-auto text-xs">
+        <% detection["dependencies"].each do |d| %>
+          <li><span class="font-mono"><%= d["name"] %></span> → <%= d["ruby_equivalent"] || tag.span("unmapped", class: "text-faint") %></li>
+        <% end %>
+        <% if detection["dependencies"].empty? %><li class="text-muted">No declared dependencies.</li><% end %>
+      </ul>
+    </div>
+  </div>
+</section>

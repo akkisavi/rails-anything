@@ -1,0 +1,5 @@
+<% content_for :title, "New project" %>
+<%= render "shared/page_header", title: "New project", subtitle: "Point PortPilot at a repository. Analysis and recording run in an isolated sandbox, never in this web process." %>
+<div class="card max-w-2xl">
+  <div class="card-body"><%= render "projects/form", project: @project %></div>
+</div>

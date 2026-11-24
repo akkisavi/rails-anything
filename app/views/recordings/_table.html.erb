@@ -1,0 +1,29 @@
+<%# locals: (recordings:, show_project: false) %>
+<% if recordings.empty? %>
+  <%= render "shared/empty", title: "No recordings yet", body: "Open a migration unit and record its behaviour. The original runs in the sandbox; return values, exceptions, printed output and file effects are stored as fixtures." %>
+<% else %>
+  <div class="card overflow-x-auto">
+    <table class="table">
+      <thead><tr><th>Unit</th><% if show_project %><th>Project</th><% end %><th>Cases</th><th>Unstable</th><th>Status</th><th>Environment</th><th>Recorded</th><th>Fixture</th></tr></thead>
+      <tbody>
+        <% recordings.each do |r| %>
+          <% unit = r.migration_unit %>
+          <tr>
+            <td><%= link_to unit.qualified_name, unit_path(unit, anchor: "recording"), class: "font-mono text-[13px] link" %></td>
+            <% if show_project %><td class="text-xs"><%= unit.project.name %></td><% end %>
+            <td class="font-mono tabular-nums"><%= r.case_count %></td>
+            <td class="font-mono tabular-nums <%= 'text-warn' if r.unstable_count.positive? %>"><%= r.unstable_count %></td>
+            <td>
+              <% if r.source_digest != unit.source_digest %><%= badge("stale", tone: "warn", title: "Source changed since this recording") %>
+              <% elsif r == unit.current_recording %><%= badge("current", tone: "pass") %>
+              <% else %><%= badge("superseded") %><% end %>
+            </td>
+            <td class="font-mono text-xs text-muted"><%= r.environment&.values_at("runtime", "sandbox")&.compact&.join(" · ") %></td>
+            <td class="text-xs text-muted"><%= time_ago(r.created_at) %></td>
+            <td><%= link_to "JSONL", recording_path(r), class: "link font-mono text-xs", data: { turbo: false } %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

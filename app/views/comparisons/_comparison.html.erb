@@ -1,0 +1,46 @@
+<%# locals: (comparison:, open: true, row: false, hidden: false) %>
+<% c = comparison; kinds = { "missing" => "fail", "unexpected" => "warn", "changed" => "fail", "type" => "fail", "order" => "warn" } %>
+<details class="card min-w-0" <%= "open" if open %> <%= "hidden" if hidden %> <%= tag.attributes(data: { filter_target: "row", passed: c.passed.to_s }) if row %>>
+  <summary class="flex cursor-pointer list-none flex-wrap items-center gap-3 px-4 py-2.5">
+    <%= badge(c.passed ? "pass" : "fail") %>
+    <span class="font-mono text-xs text-faint">case <%= c.position %></span>
+    <span class="min-w-0 flex-1 truncate font-mono text-xs" title="<%= compact_json(c.input, 400) %>">args=<%= compact_json(c.input["args"], 90) %></span>
+    <% unless c.required %><%= badge("not required", tone: "warn", title: "Original behaviour was nondeterministic") %><% end %>
+    <% if c.test_case.nil? && !c.passed %>
+      <%= button_to "Add to suite", promote_comparison_path(c), class: "btn btn-sm", form_class: "inline" %>
+    <% end %>
+  </summary>
+  <div class="space-y-3 border-t border-line p-4">
+    <% if c.differences.present? %>
+      <div class="overflow-x-auto">
+      <table class="table">
+        <thead><tr><th>Path</th><th>Difference</th><th>Original</th><th>Migrated</th></tr></thead>
+        <tbody>
+          <% c.differences.each do |d| %>
+            <tr class="font-mono text-xs">
+              <td><%= d["path"] %></td>
+              <td><%= badge(d["kind"], tone: kinds[d["kind"]]) %></td>
+              <td class="max-w-xs break-all text-pass"><%= d["original"].nil? ? "∅" : compact_json(d["original"], 300) %></td>
+              <td class="max-w-xs break-all text-fail"><%= d["migrated"].nil? ? "∅" : compact_json(d["migrated"], 300) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+      </div>
+    <% end %>
+    <% if c.notes.present? %><p class="text-xs text-warn">Rules applied: <%= c.notes.join("; ") %></p><% end %>
+    <% if !c.passed && c.test_case_id %>
+      <%= form_with url: known_diffs_path, class: "flex flex-wrap items-end gap-2 rounded-md border border-dashed border-line-strong p-3" do |f| %>
+        <%= hidden_field_tag :comparison_id, c.id, id: nil %>
+        <div class="min-w-48 flex-1"><%= label_tag "reason_#{c.id}", "Accept this exact difference (intended behaviour change)", class: "label" %>
+          <%= text_field_tag :reason, nil, id: "reason_#{c.id}", class: "input", required: true, maxlength: 1000, placeholder: "Why the Ruby behaviour is correct here" %></div>
+        <%= f.submit "Accept as known diff", class: "btn btn-sm" %>
+        <p class="hint basis-full">Passes only this input with exactly this migrated result. The gate fails once it's no longer needed. Fix the port instead whenever you can.</p>
+      <% end %>
+    <% end %>
+    <div class="grid gap-3 md:grid-cols-2">
+      <div class="min-w-0"><div class="mb-1 text-xs text-faint">Original (recorded)</div><pre class="code max-h-64"><%= pretty_json(c.original) %></pre></div>
+      <div class="min-w-0"><div class="mb-1 text-xs text-faint">Migrated</div><pre class="code max-h-64"><%= pretty_json(c.migrated) %></pre></div>
+    </div>
+  </div>
+</details>

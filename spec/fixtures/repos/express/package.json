@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4","axios":"1","sequelize":"6"},"devDependencies":{"jest":"29"}}

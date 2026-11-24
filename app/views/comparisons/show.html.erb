@@ -1,0 +1,3 @@
+<% content_for :title, "Comparison" %>
+<%= render "shared/page_header", title: "Case #{@comparison.position}", eyebrow: link_to("Execution ##{@comparison.execution_id}", @comparison.execution, class: "link") %>
+<%= render "comparisons/comparison", comparison: @comparison, open: true %>

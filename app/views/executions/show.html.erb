@@ -1,0 +1,35 @@
+<% content_for :title, "#{@execution.kind.humanize} ##{@execution.id}" %>
+<div data-controller="catch-up" data-catch-up-active-value="<%= @execution.active? %>"><%= turbo_stream_from @execution %></div>
+<% unit = @execution.migration_unit %>
+<%= render "shared/page_header", title: "#{@execution.kind.humanize} ##{@execution.id}",
+           eyebrow: safe_join([link_to(@execution.project.name, @execution.project, class: "link"),
+                               (unit ? safe_join([" / ", link_to(unit.qualified_name, unit_path(unit), class: "link font-mono")]) : nil)].compact),
+           subtitle: [("attempt ##{@execution.migration_attempt.number}" if @execution.migration_attempt),
+                      ("settings #{@execution.settings_hash.map { |k, v| "#{k}=#{v}" }.join(' ')}" if @execution.settings_hash.any?)].compact.join(" · ").presence %>
+
+<%= render "executions/progress", execution: @execution %>
+
+<div class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+  <section class="card min-w-0 lg:col-span-2" aria-labelledby="log-title">
+    <div class="card-header"><h2 id="log-title" class="card-title">Log</h2><span class="text-xs text-faint">streams live · capped at 64 KB</span></div>
+    <pre id="execution_<%= @execution.id %>_log" data-controller="log" class="max-h-72 overflow-auto rounded-b-lg bg-code p-3 font-mono text-[12px] leading-5 whitespace-pre-wrap text-muted" aria-live="polite"><%= @execution.log %></pre>
+  </section>
+</div>
+
+<% if @execution.kind == "benchmark" && @execution.summary_hash["per_case"] %>
+  <%= render "executions/benchmark", execution: @execution %>
+<% end %>
+
+<% if %w[replay fuzz].include?(@execution.kind) && @execution.comparisons.exists? %>
+  <section class="mt-4" aria-labelledby="diff-title" data-controller="filter">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <h2 id="diff-title" class="text-[13px] font-semibold">Differences</h2>
+      <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" data-filter-target="toggle" data-action="filter#apply" <%= "checked" if @execution.failed.positive? %>> Failing cases only</label>
+    </div>
+    <div class="space-y-2">
+      <% @comparisons.each do |c| %>
+        <%= render "comparisons/comparison", comparison: c, open: !c.passed && @comparisons.size <= 60, row: true, hidden: c.passed && @execution.failed.positive? %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

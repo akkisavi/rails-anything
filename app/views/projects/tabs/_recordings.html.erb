@@ -1,0 +1,2 @@
+<%# locals: (project:) %>
+<%= render "recordings/table", recordings: Recording.joins(:migration_unit).where(migration_units: { project_id: project.id }).includes(:migration_unit).order(created_at: :desc) %>

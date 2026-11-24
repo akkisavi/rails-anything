@@ -1,0 +1,28 @@
+<%# locals: (units:, show_project: false) %>
+<% if units.empty? %>
+  <%= render "shared/empty", title: "No migration units", body: "Run an analysis to discover functions that can be migrated." %>
+<% else %>
+  <div class="card overflow-x-auto">
+    <table class="table">
+      <thead><tr><th class="w-12" title="Dependency wave: earlier waves first">Wave</th><th class="w-12">Prio</th><th>Unit</th><% if show_project %><th>Project</th><% end %><th>Risk</th><th>Cx</th><th>Side effects</th><th>Status</th><th>Routing</th></tr></thead>
+      <tbody>
+        <% units.each do |unit| %>
+          <tr>
+            <td class="font-mono tabular-nums"><%= unit.wave || "–" %></td>
+            <td class="font-mono tabular-nums text-muted"><%= unit.priority %></td>
+            <td>
+              <%= link_to unit.qualified_name, unit_path(unit), class: "font-mono text-[13px] link" %>
+              <div class="font-mono text-[11px] text-faint"><%= unit.file_path %>:<%= unit.line_start %><%= " · #{unit.kind}" if unit.kind != "function" %></div>
+            </td>
+            <% if show_project %><td class="text-xs"><%= link_to unit.project.name, unit.project, class: "link" %></td><% end %>
+            <td><%= badge(unit.risk) %></td>
+            <td class="font-mono tabular-nums"><%= unit.complexity %></td>
+            <td class="space-x-1"><% Array(unit.side_effects).each do |e| %><%= badge(e, tone: %w[network database process].include?(e) ? "fail" : "neutral") %><% end %></td>
+            <td><%= badge(unit.status) %></td>
+            <td><%= badge(unit.routing) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

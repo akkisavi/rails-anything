@@ -1,0 +1,43 @@
+<%# locals: (project:) %>
+<% if (detection = project.metadata&.dig("detection")) %><%= render "projects/detection", detection: detection %><% end %>
+<% analysis = project.latest_analysis %>
+<% if analysis.nil? %>
+  <%= render "shared/empty", title: "Not analyzed yet", body: "Analysis parses the source with Python's ast module inside the sandbox. It never imports or runs your code." do %>
+    <%= button_to "Run analysis", analyze_project_path(project), class: "btn btn-primary" %>
+  <% end %>
+<% else %>
+  <% report = analysis.report %>
+  <div class="mb-4 flex flex-wrap items-center gap-3 text-[13px] text-muted">
+    <span>Adapter <code class="font-mono"><%= report["adapter"] %></code></span>
+    <span>·</span><span><%= time_ago(analysis.created_at) %></span>
+    <span>·</span><%= link_to "Full report", report_path(analysis), class: "link" %>
+  </div>
+  <div class="grid gap-4 lg:grid-cols-3 [&>*]:min-w-0">
+    <section class="card overflow-x-auto lg:col-span-2">
+      <div class="card-header"><h2 class="card-title">Files</h2></div>
+      <table class="table">
+        <thead><tr><th>Path</th><th>LOC</th><th>Imports</th><th>External</th></tr></thead>
+        <tbody>
+          <% analysis.files.each do |f| %>
+            <tr>
+              <td class="font-mono text-xs"><%= f["path"] %><% if f["error"] %><div class="text-fail"><%= f["error"] %></div><% end %></td>
+              <td class="font-mono tabular-nums"><%= f["loc"] %></td>
+              <td class="font-mono text-xs text-muted"><%= Array(f["imports"]).join(", ") %></td>
+              <td class="font-mono text-xs"><%= Array(f["external"]).join(", ").presence || "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </section>
+    <section class="card">
+      <div class="card-header"><h2 class="card-title">Detected side effects</h2></div>
+      <div class="card-body space-y-2">
+        <% if report["side_effects"].blank? %><p class="text-[13px] text-muted">None detected.</p><% end %>
+        <% (report["side_effects"] || {}).sort_by { |_, n| -n }.each do |kind, n| %>
+          <div class="flex justify-between text-[13px]"><span><%= kind %></span><span class="font-mono"><%= n %> units</span></div>
+        <% end %>
+        <p class="hint">Static detection from call names. A function can have effects this misses; recording captures what actually happens.</p>
+      </div>
+    </section>
+  </div>
+<% end %>

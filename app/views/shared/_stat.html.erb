@@ -1,0 +1,6 @@
+<%# locals: (label:, value:, note: nil, tone: nil) %>
+<div class="card px-4 py-3">
+  <div class="text-xs text-faint"><%= label %></div>
+  <div class="mt-1 font-mono text-2xl font-medium tabular-nums <%= { pass: 'text-pass', fail: 'text-fail', warn: 'text-warn' }[tone] || 'text-ink' %>"><%= value %></div>
+  <% if note %><div class="mt-0.5 text-xs text-muted"><%= note %></div><% end %>
+</div>

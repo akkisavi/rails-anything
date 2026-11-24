@@ -1,0 +1,23 @@
+<% content_for :title, "Reports" %>
+<%= render "shared/page_header", title: "Reports", subtitle: "Codebase analysis reports, one per analysis run." %>
+<% if @analyses.empty? %>
+  <%= render "shared/empty", title: "No reports yet", body: "Run an analysis on a project to generate its report." %>
+<% else %>
+  <div class="card overflow-x-auto">
+    <table class="table">
+      <thead><tr><th>Report</th><th>Project</th><th>Files</th><th>Units</th><th>Risky</th><th>Created</th></tr></thead>
+      <tbody>
+        <% @analyses.each do |a| %>
+          <tr>
+            <td><%= link_to "Analysis ##{a.id}", report_path(a), class: "link" %></td>
+            <td><%= link_to a.project.name, a.project, class: "link" %></td>
+            <td class="font-mono"><%= a.files_count %></td>
+            <td class="font-mono"><%= a.units_count %></td>
+            <td class="font-mono"><%= Array(a.report&.dig("risky")).size %></td>
+            <td class="text-xs text-muted"><%= time_ago(a.created_at) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

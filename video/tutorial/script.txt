@@ -1,0 +1,11 @@
+You want to move a project into Ruby on Rails. Rewriting it is easy. Proving it still behaves the same is the hard part.
+PortPilot starts by reading the repository. It detects languages, frameworks and dependencies, and suggests a Ruby equivalent for each one.
+It detects 11 ecosystems today, but it only runs Python code. Everything else is clearly marked as detected only.
+Analysis splits the code into small units and orders them in dependency waves, so helpers are ported before the code that calls them.
+Open a unit and record its behaviour. The original runs in a sealed sandbox, twice per case, on your inputs and on generated edge cases.
+Next, generate a task for your coding agent. It holds the source, the recorded cases, and the rules the Ruby code must follow.
+Paste the agent's Ruby code and replay. Every recorded case runs again, and PortPilot shows exactly what changed.
+Here the port returns minus one for an empty string, where the original raised an error. Fix the port, never the recording.
+Now all 11 cases pass, and the migration gate turns green. It also checks raise paths, warnings, and code size.
+You approve it yourself, route it to shadow, and roll back with one click. Every step lands in the audit log.
+Record, rewrite, prove, then ship. One unit at a time.

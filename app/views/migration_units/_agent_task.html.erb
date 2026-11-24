@@ -1,0 +1,23 @@
+<%# locals: (unit:) %>
+<section class="card" id="agent" aria-labelledby="agent-title">
+  <div class="card-header"><h2 id="agent-title" class="card-title">Agent task</h2><span class="text-xs text-faint">Markdown + JSON, provider-agnostic</span></div>
+  <div class="card-body space-y-3">
+    <p class="text-[13px] text-muted">PortPilot doesn't translate code. It writes a precise brief (source, signature, dependencies, recorded cases, exceptions, side effects, acceptance criteria) for a coding agent or developer, then validates the result on its own.</p>
+    <div class="flex flex-wrap gap-2">
+      <% AgentTask::AGENTS.each do |key, name| %>
+        <%= button_to "Generate for #{name}", unit_agent_tasks_path(unit, agent: key), class: "btn" %>
+      <% end %>
+    </div>
+    <% tasks = unit.agent_tasks.order(created_at: :desc).limit(5) %>
+    <% if tasks.any? %>
+      <ul class="divide-y divide-line rounded-md border border-line text-[13px]">
+        <% tasks.each do |t| %>
+          <li class="flex items-center justify-between gap-2 px-3 py-2">
+            <span><%= link_to t.agent_name, agent_task_path(t), class: "link" %> <span class="text-xs text-faint"><%= time_ago(t.created_at) %><%= " · no recording yet" unless t.recording_id %></span></span>
+            <span class="space-x-3 font-mono text-xs"><%= link_to ".md", agent_task_path(t, format: :md), class: "link", data: { turbo: false } %><%= link_to ".json", agent_task_path(t, format: :json), class: "link", data: { turbo: false } %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+</section>

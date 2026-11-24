@@ -1,0 +1,5 @@
+<%# locals: (project:) %>
+<div class="card">
+  <div class="card-header"><h2 class="card-title">Audit log</h2><span class="text-xs text-faint">Executions, approvals, routing changes and rollbacks</span></div>
+  <%= render "shared/audit_list", logs: project.audit_logs.includes(:user, :project).order(created_at: :desc).limit(200) %>
+</div>

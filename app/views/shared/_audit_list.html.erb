@@ -1,0 +1,18 @@
+<%# locals: (logs:) %>
+<% if logs.any? %>
+  <ul class="divide-y divide-line">
+    <% logs.each do |log| %>
+      <li class="flex items-start justify-between gap-3 px-4 py-2.5 text-[13px]">
+        <div class="min-w-0">
+          <span class="font-mono text-xs text-accent"><%= log.action %></span>
+          <span class="text-muted">· <%= log.project.name %></span>
+          <% details = (log.details || {}).except("settings").compact_blank %>
+          <% if details.any? %><div class="truncate font-mono text-[11px] text-faint"><%= details.map { |k, v| "#{k}=#{v}" }.join("  ") %></div><% end %>
+        </div>
+        <div class="shrink-0 text-right text-xs text-faint"><%= log.user&.email&.split("@")&.first %><br><%= time_ago(log.created_at) %></div>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="px-4 py-6 text-[13px] text-muted">No activity yet.</p>
+<% end %>

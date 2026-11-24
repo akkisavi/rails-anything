@@ -1,0 +1,82 @@
+<% content_for :title, "Overview" %>
+<%= render "shared/page_header", title: "Overview", subtitle: "Every number on this page comes from recorded executions. Nothing is estimated." do %>
+  <%= link_to "New project", new_project_path, class: "btn btn-primary" %>
+<% end %>
+
+<% if @stats.total_projects.zero? %>
+  <%= render "shared/empty", title: "No projects yet", body: "Create a project pointing at a source repository. PortPilot will analyze it, record its behaviour and help you migrate one unit at a time." do %>
+    <%= link_to "Create your first project", new_project_path, class: "btn btn-primary" %>
+  <% end %>
+<% else %>
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+    <%= render "shared/stat", label: "Projects", value: @stats.total_projects %>
+    <%= render "shared/stat", label: "Active migrations", value: @stats.active_migrations, note: "recorded → validated" %>
+    <%= render "shared/stat", label: "Approved units", value: @stats.completed_units, tone: (:pass if @stats.completed_units.positive?) %>
+    <%= render "shared/stat", label: "Pending units", value: @stats.pending_units, note: "not yet recorded" %>
+    <%= render "shared/stat", label: "Replay pass rate", value: (@stats.pass_rate ? "#{@stats.pass_rate}%" : "—"), note: "latest replay per unit", tone: (@stats.pass_rate == 100.0 ? :pass : (:warn if @stats.pass_rate)) %>
+    <%= render "shared/stat", label: "Failed comparisons", value: @stats.failed_comparisons, note: "in latest replays", tone: (:fail if @stats.failed_comparisons.positive?) %>
+    <% bench = @stats.benchmark_results %>
+    <%= render "shared/stat", label: "Benchmarked units", value: bench.size, note: "#{bench.count { |e| e.summary_hash['ratio'] < 0.9 }} faster · #{bench.count { |e| e.summary_hash['ratio'] > 1.1 }} slower (measured)" %>
+    <%= render "shared/stat", label: "Total units", value: @stats.total_units %>
+  </div>
+
+  <div class="mt-6 grid gap-4 lg:grid-cols-3 [&>*]:min-w-0">
+    <section class="card lg:col-span-2" aria-labelledby="exec-chart">
+      <div class="card-header"><h2 id="exec-chart" class="card-title">Executions, last 14 days</h2>
+        <div class="flex gap-3 text-xs text-muted"><span class="flex items-center gap-1"><i class="size-2 rounded-sm bg-pass"></i>succeeded</span><span class="flex items-center gap-1"><i class="size-2 rounded-sm bg-fail"></i>failed</span><span class="flex items-center gap-1"><i class="size-2 rounded-sm bg-line-strong"></i>other</span></div>
+      </div>
+      <% days = @stats.daily_executions; peak = [days.map { |d| d[:succeeded] + d[:failed] + d[:other] }.max, 1].max %>
+      <div class="card-body">
+        <div class="flex h-36 items-end gap-1.5" role="img" aria-label="Executions per day">
+          <% days.each do |d| %>
+            <% total = d[:succeeded] + d[:failed] + d[:other] %>
+            <div class="flex h-full flex-1 flex-col justify-end" title="<%= d[:date].to_fs(:short) %>: <%= d[:succeeded] %> succeeded, <%= d[:failed] %> failed, <%= d[:other] %> other">
+              <div class="flex flex-col overflow-hidden rounded-sm" style="height: <%= (total * 100.0 / peak).round %>%">
+                <div class="bg-line-strong" style="flex: <%= d[:other] %>"></div>
+                <div class="bg-fail" style="flex: <%= d[:failed] %>"></div>
+                <div class="bg-pass" style="flex: <%= d[:succeeded] %>"></div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        <div class="mt-2 flex justify-between font-mono text-[11px] text-faint"><span><%= days.first[:date].to_fs(:short) %></span><span><%= days.last[:date].to_fs(:short) %></span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="unit-status">
+      <div class="card-header"><h2 id="unit-status" class="card-title">Units by status</h2></div>
+      <div class="card-body space-y-2.5">
+        <% counts = @stats.status_counts %>
+        <% MigrationUnit::STATUSES.each do |status| %>
+          <div>
+            <div class="mb-1 flex justify-between text-xs"><span class="text-muted"><%= status.humanize %></span><span class="font-mono tabular-nums"><%= counts.fetch(status, 0) %></span></div>
+            <%= percent_bar(counts.fetch(status, 0), @stats.total_units, tone: status == "approved" ? "pass" : "accent") %>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </div>
+
+  <div class="mt-4 grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+    <section class="card" aria-labelledby="active-exec">
+      <div class="card-header"><h2 id="active-exec" class="card-title">Running now</h2></div>
+      <% if @stats.active_executions.any? %>
+        <ul class="divide-y divide-line">
+          <% @stats.active_executions.each do |e| %>
+            <li class="flex items-center justify-between px-4 py-2.5 text-[13px]">
+              <%= link_to "#{e.kind.humanize} · #{e.migration_unit&.qualified_name || 'project'}", e, class: "link" %>
+              <span class="flex items-center gap-2"><%= badge(e.status) %><span class="font-mono text-xs text-muted"><%= e.percent %>%</span></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="px-4 py-6 text-[13px] text-muted">Nothing running.</p>
+      <% end %>
+    </section>
+
+    <section class="card" aria-labelledby="activity">
+      <div class="card-header"><h2 id="activity" class="card-title">Recent activity</h2></div>
+      <%= render "shared/audit_list", logs: @stats.recent_activity %>
+    </section>
+  </div>
+<% end %>

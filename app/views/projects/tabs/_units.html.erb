@@ -1,0 +1,3 @@
+<%# locals: (project:) %>
+<p class="mb-3 text-[13px] text-muted">Ordered by dependency wave (a unit's internal dependencies come in earlier waves; call cycles share a wave), then by priority within a wave. Open a unit to record, migrate and validate it.</p>
+<%= render "shared/units_table", units: project.migration_units.by_priority %>

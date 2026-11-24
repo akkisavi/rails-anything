@@ -1,0 +1,22 @@
+<% content_for :title, "Agent Tasks" %>
+<%= render "shared/page_header", title: "Agent Tasks", subtitle: "Migration briefs for Claude Code, Codex and OpenCode, exportable as Markdown and JSON. Agents write the code; PortPilot validates it." %>
+<% if @agent_tasks.empty? %>
+  <%= render "shared/empty", title: "No agent tasks yet", body: "Open a migration unit, record it, then generate a task." %>
+<% else %>
+  <div class="card overflow-x-auto">
+    <table class="table">
+      <thead><tr><th>Unit</th><th>Agent</th><th>Recorded cases</th><th>Created</th><th>Export</th></tr></thead>
+      <tbody>
+        <% @agent_tasks.each do |t| %>
+          <tr>
+            <td><%= link_to t.migration_unit.qualified_name, agent_task_path(t), class: "font-mono link" %><div class="text-xs text-faint"><%= t.migration_unit.project.name %></div></td>
+            <td><%= t.agent_name %></td>
+            <td class="font-mono"><%= t.payload&.dig("recording", "cases_included") || "none" %></td>
+            <td class="text-xs text-muted"><%= time_ago(t.created_at) %></td>
+            <td class="space-x-3 font-mono text-xs"><%= link_to ".md", agent_task_path(t, format: :md), class: "link", data: { turbo: false } %><%= link_to ".json", agent_task_path(t, format: :json), class: "link", data: { turbo: false } %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

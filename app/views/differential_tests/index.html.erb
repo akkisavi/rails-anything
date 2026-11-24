@@ -1,0 +1,3 @@
+<% content_for :title, "Differential Tests" %>
+<%= render "shared/page_header", title: "Differential Tests", subtitle: "Replays and fuzz runs that executed the same inputs on the original and the migrated implementation." %>
+<%= render "shared/executions_table", executions: @executions, empty: "No differential test runs yet. Submit a Ruby implementation on a unit and replay its recording." %>

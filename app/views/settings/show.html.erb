@@ -1,0 +1,22 @@
+<% content_for :title, "Settings" %>
+<%= render "shared/page_header", title: "Settings", subtitle: "Execution isolation and account. Sandbox limits are set by environment and config/initializers/portpilot.rb." %>
+<div class="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+  <section class="card"><div class="card-header"><h2 class="card-title">Sandbox</h2></div>
+    <dl class="kv card-body">
+      <dt>bubblewrap host</dt><dd><%= @sandbox[:bwrap] ? badge("available", tone: "pass") : badge("unavailable", tone: "fail") %> <span class="text-xs text-muted"><%= @sandbox[:host] %> <%= @sandbox[:bwrap_problem] %></span></dd>
+      <dt>Original (Python)</dt><dd><%= @sandbox[:bwrap_python] ? "bwrap: no network, read-only source, private namespaces" : "unavailable. Original code never runs outside the sandbox." %></dd>
+      <dt>Migrated (Ruby)</dt><dd>
+        <% if @sandbox[:bwrap_ruby] %>bwrap
+        <% elsif @sandbox[:weak_ruby_allowed] %><%= badge("weak isolation", tone: "warn") %> <span class="text-xs text-muted">Local child process with a cleared environment, temp directory and timeout. No network or filesystem isolation. Install Ruby in the bwrap host to switch to bwrap.</span>
+        <% else %><%= badge("disabled", tone: "fail") %><% end %></dd>
+      <dt>Limits</dt><dd class="font-mono text-xs">memory <%= number_to_human_size(@config.memory_limit_bytes) %> · cpu <%= @config.cpu_seconds %>s · processes <%= @config.max_processes %> · file <%= number_to_human_size(@config.max_file_bytes) %> · wall <%= @config.sandbox_timeout %>s</dd>
+      <dt>Repository root</dt><dd class="font-mono text-xs break-all"><%= @config.repo_root %></dd>
+    </dl></section>
+  <section class="card"><div class="card-header"><h2 class="card-title">Account</h2></div>
+    <dl class="kv card-body">
+      <dt>Email</dt><dd><%= current_user.email %></dd>
+      <dt>Password</dt><dd><%= link_to "Change password", edit_user_registration_path, class: "link" %></dd>
+      <dt>Organizations</dt><dd class="text-muted">Planned. Projects belong to a single user today.</dd>
+      <dt>Agent connectors</dt><dd class="text-muted">Export only (Markdown/JSON). Direct agent integrations are planned.</dd>
+    </dl></section>
+</div>
