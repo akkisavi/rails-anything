@@ -1,74 +1,83 @@
-# ruby-anything
+<h1 align="center">Ruby Anything</h1>
 
-Migrate your app to **Ruby on Rails** (Rails 8, Hotwire with Turbo and Stimulus, Tailwind CSS,
-daisyUI) one piece at a time, checked against the original at every step. The original's
-recorded behavior is the spec: a piece counts as done only when every recorded case matches and
-`gate` passes.
+<p align="center">
+<a href="https://www.npmjs.com/package/ruby-anything"><img src="https://img.shields.io/npm/v/ruby-anything?style=flat&colorA=111111&colorB=a51c1c&label=npm" alt="npm version"></a>
+<a href="https://www.npmjs.com/package/ruby-anything"><img src="https://img.shields.io/npm/d18m/ruby-anything?style=flat&colorA=111111&colorB=a51c1c&label=npm%20downloads" alt="npm downloads"></a>
+<a href="#license"><img src="https://img.shields.io/badge/license-MIT-111111?style=flat&colorA=111111&colorB=a51c1c" alt="MIT license"></a>
+</p>
 
-Source languages: TypeScript, JavaScript, Python, Go, Java (Spring Boot), Kotlin, C#, PHP, Rust,
-Swift. Routes are found for Express, Fastify, Koa, NestJS, Flask, FastAPI, Django, Spring,
-ASP.NET Core, Laravel, Gin/Echo/Fiber/net/http, Axum/Actix and Sinatra. Anything else is still
-recorded and replayed over HTTP.
+<p align="center">
+Migrate your app to Ruby on Rails, and prove it still behaves the same.
+</p>
+
+<p align="center">
+Rails 8 · Hotwire (Turbo + Stimulus) · Tailwind CSS · daisyUI<br>
+from TypeScript, JavaScript, Python, Go, Java/Spring Boot, Kotlin, C#, PHP, Rust and Swift
+</p>
 
 ## Quick start
 
-Paste this into your coding agent (Claude Code, Codex, Cursor, Gemini CLI, OpenCode):
+Paste this into your coding agent:
 
-> Install Ruby Anything with `npm i -g ruby-anything`, then run `ruby-anything setup`. Run
-> `ruby-anything go -- <command that starts this app>` and finish the port until
-> `ruby-anything gate --app` passes.
+```text
+Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
+```
 
-`setup` copies the agent skill to `~/.claude/skills`, `~/.codex/skills` and
-`~/.config/opencode/skills`, and registers the MCP server (`ruby-anything mcp`) with Claude Code,
-Codex, Cursor and Gemini CLI. `setup --remove` undoes it. `ruby-anything doctor` checks Ruby,
-Rails and the runtimes your original needs.
+Or install it yourself:
 
-Claude Code plugin instead: `claude plugin marketplace add <this repo>` then
-`claude plugin install ruby-anything@ruby-anything`.
+```sh
+npm install -g ruby-anything
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
+```
+
+> [!WARNING]
+> Recording runs the original's real code. Work on a copy, with a test database (`--db-reset "<command>"`).
 
 ## How it works
 
-```
-analyze ─► grill the user (ADRs) ─► app record ─► front door ─► route by route ─► lift
-                                    (HTTP cases)  (Rails proxies   bridge/record/diff/gate
-                                                   the rest)        per function, wire per route
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.svg">
+    <img src="docs/assets/how-it-works-light.svg" width="880" alt="analyze plans the migration; the user settles the decisions; app record captures the original's HTTP behavior; the front door puts Rails in front of the original and proxies what is not ported yet; each route is bridged, recorded, ported by your agent, diffed and gated until nothing falls back; lift leaves a pure Rails app">
+  </picture>
+</p>
 
-1. **Plan**: `ruby-anything analyze <repo>` finds languages, frameworks, routes, templates and
-   functions, puts them in waves (models, logic, routes, views, jobs), maps dependencies to gems,
-   and lists the decisions for the user.
-2. **Record**: `ruby-anything app record <repo> --http -- <start command>` runs the original twice
-   on every request and saves status, redirects, JSON and page text (noise becomes `[..]`).
-3. **Front door**: `ruby-anything app front-door <repo>` runs `rails new` with Tailwind and
-   importmap, adds daisyUI, and installs a Rack middleware that proxies every route Rails does
-   not own yet to the original. The app works from day one.
-4. **Port**: per function, `bridge` → `record` → write Ruby → `diff` (N/N) → `gate`. Per route,
-   write the controller, model and ERB + Turbo + Stimulus + daisyUI view, then `app wire` it.
-   `app replay` must stay at 100% while the fallback rate drops.
-5. **Lift**: `ruby-anything app lift <repo>` refuses until nothing falls back and every gate
-   passes, replays Rails alone, then removes the proxy.
+**What counts as done.** Behavior, not your tests. `record` runs the original on generated and given inputs and saves what each call returns, raises and prints; `app record` saves what each HTTP request answers (status, redirects, JSON, page text), running every request twice so changing values become wildcards. A piece is done when `gate` passes: every recorded case matches, and the checks for edited recordings, stubs, recorded answers pasted into the port, unrecorded error paths, fewer tests than before, rubocop and brakeman all pass. Your own `bin/rails test` runs too.
 
-`gate` blocks the usual shortcuts: an edited recording, recorded answers written into the code,
-stubs, unrecorded error paths, fewer tests than before, and lint or security warnings.
+**The app keeps running.** `app front-door` runs `rails new` with Tailwind and importmap, adds daisyUI, and puts a small Rack middleware in front that proxies every route Rails does not own yet to the original. Routes move over one at a time with `app wire`, each with a kill switch (`RUBY_ANYTHING_UNIT_<NAME>=original`). `app replay` must stay at 100% while the fallback rate drops to zero; then `app lift` removes the proxy.
 
-Everything it writes lives in `<repo>/rails/`: the Rails app, and `rails/port/` (plan, ADRs,
-glossary, rules, cases, map, handoff).
+**A new frontend, the same pages.** Pages are rebuilt as ERB views with Turbo Frames and Streams, Stimulus controllers and daisyUI components. Replay compares them by visible text, so the markup is new but every heading, label, price and empty state must still be there. JSON responses must match exactly.
+
+**Report or migrate, you pick.** `analyze` only reports: languages, frameworks, routes, templates and functions in waves (models, logic, routes, views, jobs), every dependency with its Rails equivalent, and the decisions to settle with you. It is a plain command, so the report costs no tokens. `go` migrates: each run moves to the next stage and writes the next task to `rails/port/TASK.md` for your agent.
+
+**Your agent writes the Ruby; you make the calls.** The agent skill grills you on the decisions (database, auth, equivalence bar, cut-over) and writes them down as ADRs, stops at the checkpoints you choose, and stops to ask when three attempts gain no matching case. Corrections you make become rules every later piece keeps (`ruby-anything rules --add`).
+
+**Agents.** `ruby-anything setup` adds the skill and the MCP server to Claude Code, Codex, Cursor, Gemini CLI and OpenCode. Any other MCP client can run `ruby-anything mcp`. As a Claude Code plugin: `claude plugin marketplace add <this repo>`, then `claude plugin install ruby-anything@ruby-anything`.
+
+Everything it writes lives in `<repo>/rails/`: the Rails app, and `rails/port/` with the plan, decisions, glossary, rules, recorded cases and the port map.
 
 ## Commands
 
-```
-ruby-anything setup | doctor | go [-- <start command>]
-ruby-anything analyze <repo> [--json]
-ruby-anything bridge|record|diff|gate <repo> <unit>      gate --all | --app
-ruby-anything rules <repo> [--add "<rule>"]
-ruby-anything app record|front-door|wire|replay|status|lift <repo> ...
-ruby-anything mcp
-```
+| Command | What it does |
+|---|---|
+| `ruby-anything go [-- <start command>]` | Move the migration to its next stage and write `rails/port/TASK.md` |
+| `ruby-anything analyze <repo>` | Plan: routes, templates, functions in waves, dependencies, decisions |
+| `ruby-anything bridge <repo> <unit>` | Ruby skeleton for one function in `app/services` |
+| `ruby-anything record <repo> <unit>` | Record the original function on edge cases and `--inputs` |
+| `ruby-anything diff <repo> <unit>` | Replay the cases against the Ruby port (must be N/N) |
+| `ruby-anything gate <repo> <unit> \| --all \| --app` | Done means gate passes |
+| `ruby-anything rules <repo> [--add "<rule>"]` | Behavior you corrected, kept by every later piece |
+| `ruby-anything app record <repo> --http -- <start command>` | Record the whole original over HTTP |
+| `ruby-anything app front-door <repo>` | Rails app that proxies routes not ported yet |
+| `ruby-anything app wire <repo> <unit> --route "GET /path/:id"` | Hand a route to Rails |
+| `ruby-anything app replay <repo>` | Replay every HTTP case through Rails (`--original`, `--case`) |
+| `ruby-anything app status <repo>` | Fallback rate, wired routes, units done |
+| `ruby-anything app lift <repo>` | Remove the proxy once nothing falls back |
+| `ruby-anything setup \| doctor \| mcp` | Install for agents, check runtimes, MCP server |
 
-**Recording runs the original's real code.** Work on a copy, with a test database
-(`--db-reset "<command>"`).
+## License
 
-## Development
+Licensed under [MIT](./LICENSE). Ports and generated code in your repository are yours.
 
-The recorders are PortPilot's language adapters (`../../adapters`), copied into the package
-by `npm pack` (`scripts/sync-adapters.js`). `npm test` runs the end-to-end tests.
+Inspired by [rust-anything](https://github.com/erkamyaman/rust-anything) by Erkam Yaman, which does the same for Rust. The recorders are PortPilot's language adapters.

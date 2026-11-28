@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e06c6c"/></marker>
+  </defs>
+  <rect width="880" height="300" fill="#0d1117"/>
+  <g fill="#2a1414" stroke="#e06c6c" stroke-width="1.5">
+    <rect x="20" y="40" width="130" height="64" rx="10"/>
+    <rect x="190" y="40" width="130" height="64" rx="10"/>
+    <rect x="360" y="40" width="150" height="64" rx="10"/>
+    <rect x="550" y="40" width="130" height="64" rx="10"/>
+    <rect x="720" y="40" width="140" height="64" rx="10"/>
+  </g>
+  <g fill="#f0f0f0" font-size="15" font-weight="700" text-anchor="middle">
+    <text x="85" y="68">analyze</text>
+    <text x="255" y="68">grill + ADRs</text>
+    <text x="435" y="68">app record</text>
+    <text x="615" y="68">front door</text>
+    <text x="790" y="68">lift</text>
+  </g>
+  <g fill="#a0a0a0" font-size="11.5" text-anchor="middle">
+    <text x="85" y="88">plan in waves</text>
+    <text x="255" y="88">user decides</text>
+    <text x="435" y="88">original's HTTP behavior</text>
+    <text x="615" y="88">Rails proxies the rest</text>
+    <text x="790" y="88">pure Rails app</text>
+  </g>
+  <g stroke="#e06c6c" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M150 72 H186"/>
+    <path d="M320 72 H356"/>
+    <path d="M510 72 H546"/>
+    <path d="M615 104 V150"/>
+    <path d="M760 190 C 790 190 790 140 790 108"/>
+  </g>
+  <rect x="300" y="150" width="460" height="120" rx="12" fill="#0d1117" stroke="#e06c6c" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="530" y="172" fill="#e06c6c" font-size="12.5" font-weight="700" text-anchor="middle">route by route, until the fallback rate is 0</text>
+  <g fill="#2a1414" stroke="#e06c6c" stroke-width="1.2">
+    <rect x="316" y="188" width="88" height="44" rx="8"/>
+    <rect x="414" y="188" width="88" height="44" rx="8"/>
+    <rect x="512" y="188" width="88" height="44" rx="8"/>
+    <rect x="610" y="188" width="64" height="44" rx="8"/>
+    <rect x="684" y="188" width="64" height="44" rx="8"/>
+  </g>
+  <g fill="#f0f0f0" font-size="12.5" font-weight="600" text-anchor="middle">
+    <text x="360" y="215">bridge</text>
+    <text x="458" y="215">record</text>
+    <text x="556" y="215">agent ports</text>
+    <text x="642" y="215">diff</text>
+    <text x="716" y="215">gate</text>
+  </g>
+  <text x="530" y="256" fill="#a0a0a0" font-size="11.5" text-anchor="middle">then app wire + app replay: 100% matching, fewer cases falling back</text>
+</svg>

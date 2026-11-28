@@ -27,7 +27,9 @@
     "skills",
     ".claude-plugin",
     ".mcp.json",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "docs"
   ],
   "scripts": {
     "prepack": "node scripts/sync-adapters.js",
