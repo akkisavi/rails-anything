@@ -7,13 +7,13 @@
 
 .home .wrap {
   width: 100%;
-  max-width: 1200px;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 clamp(20px, 4vw, 64px);
 }
 @media (min-width: 640px) {
   .home .wrap {
-    padding: 0 32px;
+    padding: 0 clamp(32px, 4vw, 64px);
   }
 }
 
@@ -57,7 +57,7 @@
   border-bottom: 1px solid var(--line);
 }
 .home .hero .wrap {
-  max-width: 1360px;
+  max-width: none;
 }
 .hero-grid {
   display: grid;

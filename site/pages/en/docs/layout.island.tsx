@@ -24,12 +24,12 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
       <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
         <Navbar currentPath={currentPath} locale={LOCALE} ui={m.ui} nav={localizedNav(LOCALE)} />
       </header>
-      <div className="mx-auto flex w-full max-w-[1440px]">
+      <div className="mx-auto flex w-full">
         <aside className="hidden w-64 shrink-0 lg:block">
           <Sidebar currentPath={currentPath} locale={LOCALE} />
         </aside>
         <div className="min-w-0 flex-1 px-5 pt-8 pb-16 sm:px-8 lg:px-12">
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto max-w-4xl">
             <Breadcrumb currentPath={currentPath} locale={LOCALE} />
             <Toc variant="inline" ui={m.ui} />
             <main id="main-content" className="void-md" tabIndex={-1}>

@@ -124,7 +124,7 @@ export default function Navbar({
       : currentPath.startsWith(match)
 
   return (
-    <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 sm:px-6">
+    <div className="mx-auto flex h-16 w-full items-center gap-4 px-4 sm:px-6 lg:px-16">
       <a href={L('/')} className="shrink-0 font-display text-[17px] font-bold" aria-label={ui.home}>
         <Logo size={32} />
       </a>
