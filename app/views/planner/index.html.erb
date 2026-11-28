@@ -1,9 +1,0 @@
-<% content_for :title, "Migration Planner" %>
-<%= render "shared/page_header", title: "Migration Planner", subtitle: "Units across all projects ranked by priority: feasibility, risk, dependency count and flagged performance paths." %>
-<%= form_with url: planner_path, method: :get, class: "mb-4 flex flex-wrap items-end gap-2" do %>
-  <div><%= label_tag :project_id, "Project", class: "label" %><%= select_tag :project_id, options_from_collection_for_select(current_user.projects.order(:name), :id, :name, params[:project_id]), include_blank: "All", class: "input" %></div>
-  <div><%= label_tag :risk, "Risk", class: "label" %><%= select_tag :risk, options_for_select(MigrationUnit::RISKS, params[:risk]), include_blank: "Any", class: "input" %></div>
-  <div><%= label_tag :status, "Status", class: "label" %><%= select_tag :status, options_for_select(MigrationUnit::STATUSES.map { |s| [s.humanize, s] }, params[:status]), include_blank: "Any", class: "input" %></div>
-  <%= submit_tag "Filter", class: "btn", name: nil %>
-<% end %>
-<%= render "shared/units_table", units: @units, show_project: true %>

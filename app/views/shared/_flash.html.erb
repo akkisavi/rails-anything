@@ -1,5 +1,0 @@
-<% flash.each do |type, message| %>
-  <div role="<%= type == 'alert' ? 'alert' : 'status' %>" class="mb-4 rounded-md border px-3 py-2 text-[13px] <%= type == 'alert' ? 'border-fail/30 bg-fail-soft text-fail' : 'border-pass/30 bg-pass-soft text-pass' %>">
-    <%= message %>
-  </div>
-<% end %>

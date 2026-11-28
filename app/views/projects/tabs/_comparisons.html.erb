@@ -1,2 +1,0 @@
-<%# locals: (project:) %>
-<%= render "shared/executions_table", executions: project.executions.where(kind: %w[replay fuzz]).includes(:migration_unit, :migration_attempt).recent, empty: "No differential test runs yet." %>
