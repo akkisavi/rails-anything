@@ -12,6 +12,10 @@ Migrate your app to Ruby on Rails, and prove it still behaves the same.
 </p>
 
 <p align="center">
+<b>Website and docs:</b> <a href="https://ruby-anything.vercel.app">ruby-anything.vercel.app</a>
+</p>
+
+<p align="center">
 Rails 8 · Hotwire (Turbo + Stimulus) · Tailwind CSS · daisyUI<br>
 from TypeScript, JavaScript, Python, Go, Java/Spring Boot, Kotlin, C#, PHP, Rust and Swift
 </p>

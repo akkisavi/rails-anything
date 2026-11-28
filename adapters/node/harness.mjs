@@ -11,6 +11,7 @@ import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 
 const SRC = process.env.PORTPILOT_SRC || '/work/src';
 const realWrite = process.stdout.write.bind(process.stdout);
@@ -71,7 +72,8 @@ let tsMirror = null;
 async function mirrorFor(file) {
   if (!/\.m?ts$/.test(file)) return file;
   if (!tsMirror) {
-    const ts = (await import('./node_modules/typescript/lib/typescript.js')).default;
+    // Resolved like any dependency: this folder's node_modules in development, the package's when installed.
+    const ts = createRequire(import.meta.url)('typescript');
     tsMirror = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-ts-'));
     fs.writeFileSync(path.join(tsMirror, 'package.json'), '{"type":"module"}');
     for (const src of walk(SRC)) {
