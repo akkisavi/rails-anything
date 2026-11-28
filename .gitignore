@@ -54,3 +54,4 @@
 /adapters/node/node_modules/
 
 __pycache__/
+.vercel
