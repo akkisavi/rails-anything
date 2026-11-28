@@ -33,7 +33,7 @@ export default function Footer({ locale = 'en' }: { locale?: string }) {
   ]
   return (
     <footer className="border-t border-line bg-bg text-fg">
-      <div className="mx-auto max-w-[1200px] px-5 pt-14 pb-8 sm:px-8 md:pt-20">
+      <div className="mx-auto w-full px-5 pt-14 pb-8 sm:px-8 lg:px-16 md:pt-20">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
           <div className="max-w-xs space-y-4">
             <span className="text-base">
