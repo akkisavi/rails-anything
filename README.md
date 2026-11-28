@@ -89,7 +89,7 @@ Everything it writes lives in `<repo>/rails/`: the Rails app, and `rails/port/` 
 ## In CI
 
 ```yaml
-- uses: akkisavi/rust-anything/packages/ruby-anything@master
+- uses: akkisavi/ruby-anything/packages/ruby-anything@master
   with:
     app: "true"      # also bin/rails test, rubocop, brakeman and the full replay
 ```

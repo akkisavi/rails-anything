@@ -18,12 +18,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/akkisavi/rust-anything.git",
+    "url": "git+https://github.com/akkisavi/ruby-anything.git",
     "directory": "packages/ruby-anything"
   },
-  "homepage": "https://github.com/akkisavi/rust-anything#readme",
+  "homepage": "https://github.com/akkisavi/ruby-anything#readme",
   "bugs": {
-    "url": "https://github.com/akkisavi/rust-anything/issues"
+    "url": "https://github.com/akkisavi/ruby-anything/issues"
   },
   "bin": {
     "ruby-anything": "bin/ruby-anything.js"
