@@ -16,6 +16,15 @@
     "codex"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akkisavi/rust-anything.git",
+    "directory": "packages/ruby-anything"
+  },
+  "homepage": "https://github.com/akkisavi/rust-anything#readme",
+  "bugs": {
+    "url": "https://github.com/akkisavi/rust-anything/issues"
+  },
   "bin": {
     "ruby-anything": "bin/ruby-anything.js"
   },
