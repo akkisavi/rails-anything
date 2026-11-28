@@ -52,3 +52,5 @@
 /video/tutorial/index.html
 
 /adapters/node/node_modules/
+
+__pycache__/
