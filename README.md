@@ -15,6 +15,10 @@ Rails 8 · Hotwire (Turbo + Stimulus) · Tailwind CSS · daisyUI<br>
 from TypeScript, JavaScript, Python, Go, Java/Spring Boot, Kotlin, C#, PHP, Rust and Swift
 </p>
 
+<p align="center">
+Inspired by <a href="https://github.com/erkamyaman/rust-anything">rust-anything</a> by <a href="https://github.com/erkamyaman">erkamyaman</a> 🦀 ➜ 💎
+</p>
+
 ## Quick start
 
 Paste this into your coding agent:
@@ -94,11 +98,21 @@ Everything it writes lives in `<repo>/rails/`: the Rails app, and `rails/port/` 
     app: "true"      # also bin/rails test, rubocop, brakeman and the full replay
 ```
 
+## Inspiration and credits
+
+Ruby Anything is inspired by **[rust-anything](https://github.com/erkamyaman/rust-anything)** by
+**[erkamyaman](https://github.com/erkamyaman)**, which migrates apps to Rust the same way. The
+core ideas come from it: the original's recorded behavior is the spec, a `gate` that refuses
+shortcuts, one piece at a time behind a front door, a `go` command and an agent skill that guides
+the work. Ruby Anything applies them to Ruby on Rails with Hotwire, Tailwind and daisyUI.
+If you're moving code to Rust, use rust-anything, and give it a ⭐.
+
+The recorders are PortPilot's language adapters.
+
 ## License
 
 Licensed under [MIT](packages/ruby-anything/LICENSE). Ports and generated code in your repository are yours.
 
-Inspired by [rust-anything](https://github.com/erkamyaman/rust-anything) by Erkam Yaman, which does the same for Rust. The recorders are PortPilot's language adapters.
 
 ## Repository layout
 
