@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Butun ilovangizni Ruby'da qismma-qism qayta yozing",
-    "description": "Ilovangizni Ruby'da qismma-qism qayta yozing, har qadamda asl nusxa bilan tekshirib. TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, PowerShell va C# tilidagi CLI'lar, serverlar va kutubxonalar."
+    "title": "Ilovangizni Rails'ga qismma-qism ko'chiring",
+    "description": "Ilovangizni Ruby on Rails'ga qismma-qism ko'chiring va har qadamda asl nusxa bilan tekshiring. TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust va Swift'dan."
   },
   "ui": {
     "docs": "Hujjatlar",
     "languages": "Tillar",
-    "realWorld": "Haqiqiy portlar",
+    "realWorld": "Butun ilovalar",
     "searchButton": "Hujjatlardan qidirish…",
     "searchDocs": "Hujjatlardan qidirish",
     "searchPlaceholder": "Qidiruv: record, known-diffs, front door…",
@@ -35,11 +35,21 @@
     "copyInstall": "O'rnatish buyruqlaridan nusxa olish",
     "installWith": "O'rnatish usuli",
     "skip": "Asosiy mazmunga o'tish",
-    "legal": "MIT litsenziyasi. Repozitoriyingizdagi portlar va generatsiya qilingan kod sizniki. Mustaqil loyiha, Ruby Project yoki Ruby Foundation bilan bog'liq emas va ular tomonidan qo'llab-quvvatlanmaydi. \"Ruby\" Ruby Foundation'ning savdo belgisidir.",
+    "legal": "MIT litsenziyasi. Repository'ingizdagi portlar va yaratilgan kod sizniki. Sayt dizayni Erkam Yaman'ning rust-anything loyihasidan moslashtirilgan (MIT).",
     "quickStart": "Tezkor boshlash",
+    "footerTagline": "Ilovangizni Rails'ga ko'chiring va har qadamda asl nusxa bilan tekshiring.",
+    "footerProduct": "Mahsulot",
+    "footerProject": "Loyiha",
+    "footerCommunity": "Hamjamiyat",
+    "footerLanguages": "Tillar",
+    "footerPorts": "Butun ilovalar",
+    "footerChangelog": "O'zgarishlar tarixi",
+    "footerDecisions": "Dizayn qarorlari",
+    "footerLicense": "MIT",
+    "footerEmail": "Bizga yozing",
     "cliReference": "CLI ma'lumotnomasi",
     "issues": "Issue'lar",
-    "status": "Holat",
+    "status": "FAQ",
     "sponsor": "Homiylik",
     "madeBy": "Muallif"
   },
@@ -47,10 +57,9 @@
     "groups": {
       "introduction": "Kirish",
       "concepts": "Tushunchalar",
-      "languages": "Tillar",
       "wholeApps": "Butun ilovalar",
+      "languages": "Tillar",
       "reference": "Ma'lumotnoma",
-      "realWorld": "Haqiqiy portlar",
       "project": "Loyiha"
     },
     "items": {
@@ -60,221 +69,195 @@
       "/docs/introduction/agents": "Agentingizni sozlash",
       "/docs/introduction/doctor": "Doctor",
       "/docs/concepts/the-loop": "Sikl",
-      "/docs/concepts/analyze": "Profil va tahlil",
+      "/docs/concepts/analyze": "Analyze",
       "/docs/concepts/bridge": "Bridge",
       "/docs/concepts/record": "Record",
-      "/docs/concepts/port": "Port",
-      "/docs/concepts/diff": "Diff va ma'lum farqlar",
-      "/docs/concepts/bench": "Bench",
-      "/docs/concepts/shadow": "Shadow",
+      "/docs/concepts/diff": "Diff, ma'lum farqlar va drift",
       "/docs/concepts/gate": "Gate",
-      "/docs/concepts/coverage": "Qamrov",
-      "/docs/concepts/batches": "Batch'lar va hot path'lar",
-      "/docs/concepts/float-tolerance": "Float tolerantligi",
+      "/docs/concepts/rules": "Qoidalar",
       "/docs/concepts/limits": "Nimalarni aniqlay olmaydi",
-      "/docs/languages/overview": "Umumiy ko'rinish",
-      "/docs/languages/typescript": "TypeScript/JavaScript",
-      "/docs/languages/python": "Python",
-      "/docs/languages/c": "C",
-      "/docs/languages/go": "Go",
-      "/docs/languages/ruby": "Ruby",
-      "/docs/languages/java": "Java",
-      "/docs/languages/php": "PHP",
-      "/docs/languages/csharp": "C#",
       "/docs/whole-apps/overview": "Butun ilovani port qilish",
       "/docs/whole-apps/record-replay": "Yozib olish va qayta ijro",
       "/docs/whole-apps/front-door": "Front door va wire",
-      "/docs/whole-apps/lift": "Lift",
-      "/docs/whole-apps/servers": "Serverlar",
-      "/docs/whole-apps/libraries": "Kutubxonalar",
+      "/docs/whole-apps/frontend": "Frontend",
+      "/docs/whole-apps/lift": "Lift va o'tish",
+      "/docs/languages/overview": "Umumiy ko'rinish",
+      "/docs/languages/typescript": "TypeScript/JavaScript",
+      "/docs/languages/python": "Python",
+      "/docs/languages/go": "Go",
+      "/docs/languages/java": "Java va Spring Boot",
+      "/docs/languages/kotlin": "Kotlin",
+      "/docs/languages/csharp": "C# va ASP.NET Core",
+      "/docs/languages/php": "PHP va Laravel",
+      "/docs/languages/rust": "Rust",
+      "/docs/languages/swift": "Swift",
       "/docs/reference/cli": "CLI",
       "/docs/reference/mcp-tools": "MCP vositalari",
-      "/docs/real-world/overview": "Umumiy ko'rinish",
-      "/docs/real-world/json-server": "json-server",
-      "/docs/real-world/fuse-js": "Fuse.js",
-      "/docs/real-world/vercel-ms": "vercel/ms",
-      "/docs/real-world/x18n": "x18n",
-      "/docs/real-world/six-languages": "Olti til",
-      "/docs/real-world/fixtures": "Fixture'lar va statik ishga tushirishlar",
-      "/docs/project/status": "Holat",
+      "/docs/reference/ci": "CI",
       "/docs/project/faq": "Ko'p so'raladigan savollar",
       "/docs/project/contributing": "Hissa qo'shish"
     }
   },
   "hero": {
-    "title1": "Ilovangizni Ruby'da qayta yozing.",
+    "title1": "Ilovangizni Rails'ga ko'chiring.",
     "title2": "U xuddi shunday ishlashini isbotlang.",
-    "sub": "Ruby Anything kodingiz nima qilishini yozib oladi, so'ng har bir yozib olingan holatni Ruby portiga qarshi qayta ijro etadi. Ruby kodini agentingiz yozadi. Natijalar mos kelmaguncha hech narsa chiqarilmaydi.",
-    "cta": "Tezkor boshlashni o'qing",
+    "sub": "Ruby Anything ilovangiz nima qilishini yozib oladi, so'ng har bir yozilgan so'rov va chaqiruvni Rails portida qayta ijro etadi. Ruby kodini agentingiz yozadi. Natijalar mos kelmaguncha hech narsa chiqarilmaydi.",
+    "cta": "Tez boshlashni o'qing",
     "source": "GitHub'dagi manba kodi",
+    "discord": "Discord'ga qo'shiling",
     "sourceLanguage": "Manba tili",
-    "bridge": "ko'prik",
-    "verified": "Tekshirilgan {lang} porti, {what}: {count} ta yozib olingan holat mos keladi",
-    "wholeApp": "{lang} ilovalari bugun front door'dan boshlab asl nusxaga qarshi yozib olinadi va qayta ijro etiladi."
+    "bridge": "Rails",
+    "verified": "{lang} route front door ortida Rails'ga o'tadi. Qayta ijro: {count}",
+    "tested": "{lang} ilovalari HTTP yoki CLI orqali yozib olinadi.",
+    "agentLabel": "Yoki buni dasturlash agentingizga kiriting",
+    "agentPrompt": "Ruby Anything'ni npm i -g ruby-anything bilan o'rnating, so'ng ruby-anything setup buyrug'ini ishga tushiring. ruby-anything go -- <ilovani ishga tushiradigan buyruq> ni ishga tushiring va ruby-anything gate --app o'tguncha portni tugallang.",
+    "copy": "Nusxa olish",
+    "copied": "Nusxa olindi"
   },
   "home": {
     "stats": [
       {
-        "v": "32",
-        "unit": "x",
-        "k": "50,000 string ustida har bir so'rovga Fuse.js qidiruvi, Apple M4, 10 yadro"
-      },
-      {
-        "v": "3.5",
-        "unit": "MB",
-        "k": "lift'dan keyin json-server'ning bo'sh turgandagi xotirasi, Node'da 74 MB edi"
-      },
-      {
-        "v": "514/514",
-        "unit": "",
-        "k": "toza Ruby binary'sida mos kelgan json-server HTTP holatlari"
-      },
-      {
         "v": "10",
         "unit": "",
-        "k": "languages: eight with verified ports, Kotlin and PowerShell tested end to end"
+        "k": "manba tili: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust va Swift"
+      },
+      {
+        "v": "5",
+        "unit": "",
+        "k": "bitta buyruq bilan sozlanadigan dasturlash agenti: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+      },
+      {
+        "v": "100",
+        "unit": "%",
+        "k": "qism gate'dan o'tishi uchun yozilgan holatlar mos kelishi kerak"
+      },
+      {
+        "v": "0",
+        "unit": "%",
+        "k": "app lift sof Rails ilovasini qoldirishidan oldin asl ilovaga qaytish ulushi"
       }
     ],
     "installTitle": "O'rnatish",
-    "installDesc": "CLI'ni o'rnating, so'ng MCP serverni va workflow skill'ini Claude Code, Codex, Cursor va Gemini CLI'da ro'yxatdan o'tkazing.",
-    "installNote": "macOS, Linux va Windows uchun tayyor binary fayllar har bir [GitHub release]({releases}) sahifasida.",
-    "agentPrompt": "Ruby Anything'ni o'rnat: `cargo install ruby-anything`, so'ng `ruby-anything setup` ni ishga tushir.",
-    "agentRestart": "Seni qachon qayta ishga tushirishim kerakligini ayt.",
+    "installDesc": "CLI'ni o'rnating, so'ng skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI va OpenCode'ga qo'shing.",
+    "installNote": "Yozib olish asl ilovaning haqiqiy kodini ishga tushiradi. Nusxada va test ma'lumotlar bazasi (`--db-reset \"<command>\"`) bilan ishlang.",
+    "agentPrompt": "Ruby Anything'ni o'rnating: `npm install -g ruby-anything`, so'ng `ruby-anything setup` buyrug'ini ishga tushiring.",
+    "agentRestart": "Sizni qachon qayta ishga tushirishimni ayting.",
     "loopTitle": "Port qanday bajariladi",
-    "loopDesc": "Asl nusxa haqiqat manbai bo'lib qoladi. Ruby Anything kodni tarjima qilmaydi: u agent taxmin qila olmaydigan narsalarni va port qachon tayyor ekanini aytadigan gate'ni beradi.",
+    "loopDesc": "Asl nusxa ishonchli manba bo'lib qoladi. Ruby Anything kodni tarjima qilmaydi: u xatti-harakatni yozib oladi, ilovani Rails front door ortida ishlatib turadi va gate har bir qism qachon tayyorligini aytadi.",
     "steps": [
       {
         "title": "Yozib olish",
-        "text": "`record` asl nusxani generatsiya qilingan chegaraviy holatlar, semantik tuzoqlar va o'z kirish ma'lumotlaringiz ustida ishga tushiradi hamda u nima qaytarishi yoki qanday xato tashlashini saqlaydi."
+        "text": "`app record` har bir HTTP so'rovining javobini saqlaydi: status, yo'naltirishlar, JSON va sahifa matni. Har bir so'rov ikki marta ishlaydi, shuning uchun o'zgaradigan qiymatlar wildcard bo'ladi."
       },
       {
-        "title": "Port",
-        "text": "`bridge` Ruby crate'ini va wrapper'ni generatsiya qiladi, shunda chaqiruvchilar asl API'ni saqlab qoladi. Ruby kodini siz yoki agentingiz yozadi."
+        "title": "Koʻchirish",
+        "text": "`app front-door` Rails'ni asl ilova oldiga qo'yadi va hali ko'chirilmagan qismlarni proksilaydi. Agentingiz bir vaqtda bitta route yoki unit'ni ko'chiradi."
       },
       {
         "title": "Tekshirish",
-        "text": "`diff` har bir yozib olingan holatni Ruby'ga qarshi qayta ijro etadi va ularning hammasi mos kelmaguncha hamda `gate` o'tmaguncha hech narsa chiqarilmaydi."
+        "text": "`diff` barcha yozilgan holatlarni Rails portida qayta ijro etadi; hammasi mos kelib, `gate` o'tmaguncha keyingi bosqichga o'tilmaydi."
       },
       {
         "title": "Lift",
-        "text": "Qayta ijro fallback'siz o'tganda va har bir birlik gate'dan o'tganda, `app lift` uni toza Ruby ilovasiga aylantiradi. Asl nusxaga hech qachon tegilmaydi."
+        "text": "`app replay` 100% bo'lib qolsa va qaytish ulushi nolga yetsa, `app lift` proksini olib tashlab, sof Rails ilovasini qoldiradi."
       }
     ],
-    "vizSameApi": "o'sha API",
-    "vizCheck": "Fuse.js holatlari mos keladi, birinchi build",
-    "vizGate": "gate o'tadi",
-    "vizLift": "json-server fallback, 514/514 o'tadi",
-    "vizLiftSteps": [
-      "front door",
-      "o'qishlar ulangan",
-      "har bir marshrut"
+    "howTabs": [
+      "Yozib olish",
+      "Koʻchirish",
+      "Tekshirish",
+      "Lift"
     ],
-    "demoTitle": "Yozuv nimani ushlaydi",
-    "demoDesc": "x18n'ning `fuzzyScore` funksiyasining Ruby `char` bo'yicha indekslangan birinchi porti. U oddiy testlardan o'tdi, lekin `diff` dan o'tmadi.",
+    "howYourCode": "Ilovangiz",
+    "howYourCodeSub": "Node, Python, Go, Java, PHP va boshqalar",
+    "howPort": "Rails 8 ilovasi",
+    "howPortSub": "Hotwire, Tailwind, daisyUI",
+    "howDocs": "Batafsil o'qish",
+    "howBullets": [
+      [
+        "Har bir HTTP javobi yoki CLI chiqishini yozadi",
+        "Testlaringizni holatlarga aylantiradi",
+        "Chiquvchi HTTP, email va DB satrlarini yozadi"
+      ],
+      [
+        "Tailwind va daisyUI bilan rails new ishlatadi",
+        "Ko'chirilmagan route'larni asl ilovaga proksilaydi",
+        "Har bir route o'chirish kalitiga ega"
+      ],
+      [
+        "Yozilgan barcha holatlarni qayta ijro etadi",
+        "Sahifalar ko'rinadigan matn, JSON esa aniq taqqoslanadi",
+        "Gate stublar va yopishtirilgan javoblarni bloklaydi"
+      ],
+      [
+        "Qayta ijro 100% bo'lib qoladi",
+        "Qaytish ulushi nolga tushadi",
+        "Proksi olib tashlanib, sof Rails qoladi"
+      ]
+    ],
+    "howExample": [
+      "ruby-anything app record . --http -- npm start",
+      "ruby-anything app wire . orders",
+      "ruby-anything gate . --app",
+      "ruby-anything app lift ."
+    ],
+    "demoTitle": "Yozuv nimani aniqlaydi",
+    "demoDesc": "Misol: checkout route'ining birinchi portida chek email'ini yuborish unutilgan. Sahifa to'g'ri ko'rindi, ammo qayta ijro muvaffaqiyatsiz bo'ldi.",
     "demoComments": {
-      "profile": "# vaqt qayerga ketadi va uni kim chaqiradi",
-      "write": "# src/port.rs ni yozing (yoki agentingizga yozdiring), so'ng:",
-      "first": "# diff, birinchi port",
-      "matchLine": "198/200 holat mos keladi",
-      "why": "# JS indexOf UTF-16 kod birliklarini sanaydi,\n# shuning uchun emoji ikki pozitsiyani egallaydi.",
-      "fixed": "# generatsiya qilingan utf16 yordamchilari bilan:\n# 2000/2000 holat, gate ham o'tadi"
+      "record": "# asl ilovani yon ta’sirlari bilan yozib olish",
+      "port": "# agent route’ni ko‘chiradi, so‘ng:",
+      "first": "# qayta ijro, birinchi port",
+      "matchLine": "POST /checkout: status va sahifa matni mos",
+      "why": "# asl ilova bitta email yubordi;\n# Rails porti esa yubormadi.",
+      "fixed": "# agent mailer qo‘shgach:\n# barcha holatlar mos, gate o‘tadi"
     },
-    "portsTitle": "Haqiqiy loyihalarda o'lchangan",
-    "portsDesc": "Har bir raqamning avval natijalar bir xilligini tekshiradigan benchmark'i bor. Sekin holatlar ham ko'rsatilgan: har bir kichik funksiya uchun Ruby'ni alohida chaqirish odatda JIT'dan sekinroq.",
-    "ports": [
+    "langsTitle": "Tillar",
+    "langsDesc": "Til va framework repository'dan aniqlanadi. `analyze` route, shablon va funksiyalarni to'lqinlarda hamda har bir bog'liqlikni Rails muqobili bilan sanaydi.",
+    "source": "Manba kodi",
+    "ctaTitle1": "O'zingizning",
+    "ctaTitle2": "ilovangizda sinab ko'ring.",
+    "ctaSub": "Bepul va ochiq manbali. Asl ilovangiz mezon bo'lib qoladi va bitta kalit istalgan route'ni unga qaytaradi.",
+    "ctaDocs": "Hujjatlarni o'qing",
+    "installSteps": [
       {
-        "href": "/docs/real-world/json-server",
-        "kind": "json-server · butun Node serveri",
-        "big": "514/514",
-        "text": "`app lift` dan keyin toza Ruby binary'sida (5.3 MB) HTTP holatlari 0% fallback bilan mos keladi. Oltita birlik `gate` dan o'tadi.",
-        "rows": [
-          {
-            "k": "Bo'sh turgandagi xotira, fixture bazasi",
-            "v": "74 MB → 3.5 MB"
-          },
-          {
-            "k": "Ishga tushishdan birinchi javobgacha",
-            "v": "85 / 79 ms → 9.9 / 7.9 ms"
-          },
-          {
-            "k": "10,000 postdan iborat butun ro'yxat, 1 ulanish",
-            "v": "1.2x",
-            "slow": true
-          }
-        ]
+        "title": "CLI'ni o'rnatish",
+        "text": "npm'dan bitta paket."
       },
       {
-        "href": "/docs/real-world/fuse-js",
-        "kind": "Fuse.js · string ro'yxati bo'yicha qidiruv",
-        "big": "32x",
-        "text": "50,000 string ustida har bir so'rovga tezroq (91.2 ms → 2.8 ms, Apple M4, 10 yadro). 3,414/3,414 yozib olingan holat mos keladi; 360 ta qidiruvda natijalar Fuse bilan bayt darajasida bir xil.",
-        "rows": [
-          {
-            "k": "10,000 string, barcha yadrolar",
-            "v": "27 dan 30x gacha"
-          },
-          {
-            "k": "1,000 string, barcha yadrolar",
-            "v": "18x"
-          },
-          {
-            "k": "50,000 string, bitta yadro",
-            "v": "5.3x",
-            "slow": true
-          }
-        ]
+        "title": "Agentingizda roʻyxatdan oʻtkazish",
+        "text": "`ruby-anything setup` skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI va OpenCode'ga qo'shadi."
       },
       {
-        "href": "/docs/real-world/vercel-ms",
-        "kind": "vercel/ms · kichik kutubxona",
-        "big": "975/975",
-        "text": "Holatlar mos keladi, ulardan 340 tasi kutubxonaning o'z Jest testlaridan olingan. Yaxshi port, lekin tezlik uchun yomon nishon, va `bench` buni aytadi.",
-        "rows": [
-          {
-            "k": "Har bir chaqiruvga, yozib olingan holatlar ustida",
-            "v": "0.56x",
-            "slow": true
-          },
-          {
-            "k": "Batch, parse x100,000, barcha yadrolar",
-            "v": "18x"
-          },
-          {
-            "k": "Batch, format x100,000, barcha yadrolar",
-            "v": "0.8x",
-            "slow": true
-          }
-        ]
+        "title": "Vositalarni tekshirish",
+        "text": "`ruby-anything doctor` Ruby, Rails va asl ilovangiz talab qiladigan runtime'larni tekshiradi."
       }
     ],
-    "benchTitle": "json-server benchmark'i · soniyasiga so'rovlar, 1-ishga tushirish / 2-ishga tushirish · Apple M4, Node 24.15.0",
-    "benchHead": [
-      "So'rov (fixture bazasi)",
-      "Node, 1 ulanish",
-      "Ruby, 1 ulanish",
-      "Node, 50 ulanish",
-      "Ruby, 50 ulanish"
-    ],
-    "benchPostRow": "POST /comments, 10 ulanish",
-    "benchNote": "Farq kichik bo'lgan joylar: bitta ulanish 10,000 postdan iborat butun ro'yxatni o'qiganda (1.2x) va katta bazaga yozishda (1.1 dan 1.2x gacha), chunki ikkalasi ham har bir yozuvda butun faylni qayta yozadi. [To'liq jadvallar](/docs/real-world/json-server)",
-    "langsTitle": "Tillar",
-    "langsDesc": "Til repozitoriydan aniqlanadi. C, PHP, C# va PowerShell'dan tashqari har bir til batch'larni ham oladi: elementlar ko'prikdan bir marta o'tadi va Ruby'da, barcha yadrolarda qoladi.",
-    "verified": "Tekshirilgan",
-    "wholeApps": "Butun ilovalar",
-    "langMeta": {
-      "typescript": "napi-rs yoki wasm-bindgen. json-server, Fuse.js, vercel/ms, x18n",
-      "python": "PyO3. CPython colorsys: 2,400/2,400",
-      "c": "extern \"C\". glibc fasadi: 1,859/1,859",
-      "go": "cgo va binary wire. Go path: 2,642/2,642",
-      "ruby": "magnus. shellwords: 1,617/1,617",
-      "java": "JNI va binary wire. JDK fasadi: 4,492/4,492"
-    },
-    "sponsorsTitle": "Homiylar",
-    "sponsorsDesc": "Ruby Anything bepul va ochiq manbali. Agar u ishingizga yordam bersa, iltimos, unga homiylik qilishni o'ylab ko'ring. Qo'llab-quvvatlashingiz ishlab chiqishni davom ettirishga yordam beradi.",
-    "companySponsor": "Kompaniya homiysi",
-    "domainSponsor": "Domen homiysi",
-    "peopleSponsors": "Shaxsiy homiylar",
-    "buyCoffee": "Menga qahva oling",
-    "becomeSponsor": "Homiy bo'lish"
+    "commands": [
+      {
+        "cmd": "ruby-anything go",
+        "tag": "Koʻchiradi",
+        "text": "Migratsiyani keyingi bosqichga o'tkazadi va agentingiz uchun keyingi vazifani yozadi"
+      },
+      {
+        "cmd": "ruby-anything analyze",
+        "tag": "Rejalaydi",
+        "text": "Route'lar, shablonlar, to'lqinlardagi funksiyalar, bog'liqliklar va qarorlar"
+      },
+      {
+        "cmd": "ruby-anything app record",
+        "tag": "Yozadi",
+        "text": "Har bir so'rov javobini va yon ta'sirlarni saqlaydi"
+      },
+      {
+        "cmd": "ruby-anything gate",
+        "tag": "Bloklaydi",
+        "text": "Tugallanish uchun gate o'tishi kerak: barcha holatlar, rubocop va brakeman tekshiruvlari mos"
+      },
+      {
+        "cmd": "ruby-anything app lift",
+        "tag": "Tugatadi",
+        "text": "Proksini olib tashlab, sof Rails ilovasini qoldiradi"
+      }
+    ]
   }
 }

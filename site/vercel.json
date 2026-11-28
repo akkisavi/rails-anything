@@ -21,11 +21,6 @@
       "source": "/docs",
       "destination": "/docs/introduction/what-is-ruby-anything",
       "permanent": true
-    },
-    {
-      "source": "/:loc((?!en|docs)[a-z]{2}(?:-tw)?)/docs/:path*",
-      "destination": "/docs/:path*",
-      "permanent": false
     }
   ],
   "rewrites": [

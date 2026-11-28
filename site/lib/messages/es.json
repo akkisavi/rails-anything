@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Reescribe toda tu aplicación en Ruby, pieza a pieza",
-    "description": "Reescribe tu aplicación en Ruby pieza a pieza, comprobada contra el original en cada paso. CLIs, servidores y bibliotecas en TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, PowerShell y C#."
+    "title": "Migra tu app a Rails, pieza a pieza",
+    "description": "Migra tu app a Ruby on Rails pieza a pieza, comprobada contra el original en cada paso. Desde TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust y Swift."
   },
   "ui": {
     "docs": "Docs",
     "languages": "Lenguajes",
-    "realWorld": "Portes reales",
+    "realWorld": "Apps completas",
     "searchButton": "Buscar en la documentación…",
     "searchDocs": "Buscar en la documentación",
     "searchPlaceholder": "Buscar: record, known-diffs, front door…",
@@ -32,14 +32,24 @@
     "themeSwitch": "Cambiar a",
     "copy": "Copiar",
     "copied": "Copiado",
-    "copyInstall": "Copiar comandos de instalación",
+    "copyInstall": "Copiar los comandos de instalación",
     "installWith": "Instalar con",
     "skip": "Saltar al contenido",
-    "legal": "Licencia MIT. Los portes y el código generado en tu repositorio son tuyos. Un proyecto independiente, sin relación con el Proyecto Ruby ni con la Fundación Ruby, y no respaldado por ellos. \"Ruby\" es una marca registrada de la Fundación Ruby.",
+    "legal": "Licencia MIT. Los ports y el código generado en tu repositorio son tuyos. Diseño del sitio adaptado de rust-anything, de Erkam Yaman (MIT).",
     "quickStart": "Inicio rápido",
+    "footerTagline": "Migra tu app a Rails, comprobada contra el original en cada paso.",
+    "footerProduct": "Producto",
+    "footerProject": "Proyecto",
+    "footerCommunity": "Comunidad",
+    "footerLanguages": "Lenguajes",
+    "footerPorts": "Apps completas",
+    "footerChangelog": "Changelog",
+    "footerDecisions": "Decisiones de diseño",
+    "footerLicense": "MIT",
+    "footerEmail": "Escríbenos",
     "cliReference": "Referencia de la CLI",
     "issues": "Issues",
-    "status": "Estado",
+    "status": "FAQ",
     "sponsor": "Patrocinar",
     "madeBy": "Creado por"
   },
@@ -47,234 +57,207 @@
     "groups": {
       "introduction": "Introducción",
       "concepts": "Conceptos",
+      "wholeApps": "Apps completas",
       "languages": "Lenguajes",
-      "wholeApps": "Aplicaciones completas",
       "reference": "Referencia",
-      "realWorld": "Portes reales",
       "project": "Proyecto"
     },
     "items": {
       "/docs/introduction/what-is-ruby-anything": "Qué es Ruby Anything",
       "/docs/introduction/quick-start": "Inicio rápido",
       "/docs/introduction/install": "Instalación",
-      "/docs/introduction/agents": "Configurar tu agente",
+      "/docs/introduction/agents": "Configura tu agente",
       "/docs/introduction/doctor": "Doctor",
       "/docs/concepts/the-loop": "El bucle",
-      "/docs/concepts/analyze": "Perfilar y analizar",
+      "/docs/concepts/analyze": "Analyze",
       "/docs/concepts/bridge": "Bridge",
       "/docs/concepts/record": "Record",
-      "/docs/concepts/port": "Port",
-      "/docs/concepts/diff": "Diff y diferencias conocidas",
-      "/docs/concepts/bench": "Bench",
-      "/docs/concepts/shadow": "Shadow",
+      "/docs/concepts/diff": "Diff, known diffs y drift",
       "/docs/concepts/gate": "Gate",
-      "/docs/concepts/coverage": "Cobertura",
-      "/docs/concepts/batches": "Lotes y rutas calientes",
-      "/docs/concepts/float-tolerance": "Tolerancia en flotantes",
-      "/docs/concepts/limits": "Lo que no detecta",
-      "/docs/languages/overview": "Resumen",
-      "/docs/languages/typescript": "TypeScript/JavaScript",
-      "/docs/languages/python": "Python",
-      "/docs/languages/c": "C",
-      "/docs/languages/go": "Go",
-      "/docs/languages/ruby": "Ruby",
-      "/docs/languages/java": "Java",
-      "/docs/languages/php": "PHP",
-      "/docs/languages/csharp": "C#",
-      "/docs/whole-apps/overview": "Portar una aplicación completa",
+      "/docs/concepts/rules": "Rules",
+      "/docs/concepts/limits": "Lo que no puede detectar",
+      "/docs/whole-apps/overview": "Portar una app completa",
       "/docs/whole-apps/record-replay": "Grabar y reproducir",
       "/docs/whole-apps/front-door": "Front door y wire",
-      "/docs/whole-apps/lift": "Lift",
-      "/docs/whole-apps/servers": "Servidores",
-      "/docs/whole-apps/libraries": "Bibliotecas",
+      "/docs/whole-apps/frontend": "Frontend",
+      "/docs/whole-apps/lift": "Lift y cut-over",
+      "/docs/languages/overview": "Resumen",
+      "/docs/languages/typescript": "TypeScript y JavaScript",
+      "/docs/languages/python": "Python",
+      "/docs/languages/go": "Go",
+      "/docs/languages/java": "Java y Spring Boot",
+      "/docs/languages/kotlin": "Kotlin",
+      "/docs/languages/csharp": "C# y ASP.NET Core",
+      "/docs/languages/php": "PHP y Laravel",
+      "/docs/languages/rust": "Rust",
+      "/docs/languages/swift": "Swift",
       "/docs/reference/cli": "CLI",
       "/docs/reference/mcp-tools": "Herramientas MCP",
-      "/docs/real-world/overview": "Resumen",
-      "/docs/real-world/json-server": "json-server",
-      "/docs/real-world/fuse-js": "Fuse.js",
-      "/docs/real-world/vercel-ms": "vercel/ms",
-      "/docs/real-world/x18n": "x18n",
-      "/docs/real-world/six-languages": "Seis lenguajes",
-      "/docs/real-world/fixtures": "Fixtures y ejecuciones estáticas",
-      "/docs/project/status": "Estado",
+      "/docs/reference/ci": "CI",
       "/docs/project/faq": "FAQ",
       "/docs/project/contributing": "Contribuir"
     }
   },
   "hero": {
-    "title1": "Reescribe tu aplicación en Ruby.",
+    "title1": "Migra tu app a Rails.",
     "title2": "Demuestra que se comporta igual.",
-    "sub": "Ruby Anything registra lo que hace tu código y luego reproduce cada caso registrado contra el porte en Ruby. Tu agente escribe el Ruby. Nada se publica hasta que las salidas coinciden.",
+    "sub": "Ruby Anything graba lo que hace tu app y después reproduce cada petición y llamada grabada contra el port en Rails. Tu agente escribe el Ruby. Nada sale a producción hasta que las salidas coinciden.",
     "cta": "Leer el inicio rápido",
     "source": "Código fuente en GitHub",
+    "discord": "Únete a Discord",
     "sourceLanguage": "Lenguaje de origen",
-    "bridge": "Bridge",
-    "verified": "Porte verificado de {lang}, {what}: {count} casos registrados coinciden",
-    "wholeApp": "Las aplicaciones en {lang} ya se graban y reproducen contra el original, desde el front door."
+    "bridge": "Rails",
+    "verified": "Una ruta de {lang} pasa a Rails detrás del front door. Replay: {count}",
+    "tested": "Las apps en {lang} se graban por HTTP o por la CLI.",
+    "agentLabel": "O pega esto en tu agente de código",
+    "agentPrompt": "Instala Ruby Anything con npm i -g ruby-anything y después ejecuta ruby-anything setup. Ejecuta ruby-anything go -- <comando que arranca esta app> y termina el port hasta que ruby-anything gate --app pase.",
+    "copy": "Copiar",
+    "copied": "Copiado"
   },
   "home": {
     "stats": [
       {
-        "v": "32",
-        "unit": "x",
-        "k": "búsqueda de Fuse.js por solicitud sobre 50,000 cadenas, Apple M4, 10 núcleos"
-      },
-      {
-        "v": "3.5",
-        "unit": "MB",
-        "k": "memoria en reposo de json-server tras el lift, frente a 74 MB en Node"
-      },
-      {
-        "v": "514/514",
-        "unit": "",
-        "k": "casos HTTP de json-server coinciden en un binario Ruby puro"
-      },
-      {
         "v": "10",
         "unit": "",
-        "k": "lenguajes: ocho con portes verificados, Kotlin y PowerShell probados de extremo a extremo"
+        "k": "lenguajes de origen: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust y Swift"
+      },
+      {
+        "v": "5",
+        "unit": "",
+        "k": "agentes de código configurados con un solo comando: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+      },
+      {
+        "v": "100",
+        "unit": "%",
+        "k": "de los casos grabados tienen que coincidir para que una pieza pase el gate"
+      },
+      {
+        "v": "0",
+        "unit": "%",
+        "k": "de fallback al original antes de que app lift deje una app Rails pura"
       }
     ],
     "installTitle": "Instalación",
-    "installDesc": "Instala la CLI y luego registra el servidor MCP y la skill de flujo de trabajo en Claude Code, Codex, Cursor y Gemini CLI.",
-    "installNote": "Los binarios precompilados para macOS, Linux y Windows están en cada [versión de GitHub]({releases}).",
-    "agentPrompt": "Instala Ruby Anything: ejecuta `cargo install ruby-anything` y luego `ruby-anything setup`.",
+    "installDesc": "Instala la CLI y después añade la skill y el servidor MCP a Claude Code, Codex, Cursor, Gemini CLI y OpenCode.",
+    "installNote": "La grabación ejecuta el código real del original. Trabaja sobre una copia, con una base de datos de pruebas (`--db-reset \"<command>\"`).",
+    "agentPrompt": "Instala Ruby Anything: ejecuta `npm install -g ruby-anything` y después `ruby-anything setup`.",
     "agentRestart": "Dime cuándo debo reiniciarte.",
-    "loopTitle": "Cómo se hace un porte",
-    "loopDesc": "El original sigue siendo la fuente de verdad. Ruby Anything no traduce código: aporta lo que un agente no puede adivinar y una puerta que dice cuándo un porte está terminado.",
+    "loopTitle": "Cómo se hace un port",
+    "loopDesc": "El original sigue siendo la fuente de verdad. Ruby Anything no traduce código: graba el comportamiento, mantiene la app funcionando detrás de un front door de Rails, y un gate dice cuándo está terminada cada pieza.",
     "steps": [
       {
         "title": "Grabar",
-        "text": "`record` ejecuta el original con casos límite generados, trampas semánticas y tus propias entradas, y guarda lo que devuelve o lanza."
+        "text": "`app record` guarda lo que responde cada petición HTTP: estado, redirecciones, JSON y texto de la página. Cada petición se ejecuta dos veces, así que los valores que cambian se convierten en comodines."
       },
       {
         "title": "Portar",
-        "text": "`bridge` genera el crate de Ruby y un envoltorio para que quien llama conserve la API original. Tú o tu agente escribes el Ruby."
+        "text": "`app front-door` pone Rails delante del original y hace de proxy de lo que aún no está portado. Tu agente porta una ruta o unidad cada vez."
       },
       {
-        "title": "Comprobar",
-        "text": "`diff` reproduce cada caso registrado contra el Ruby, y no se publica nada hasta que todos coinciden y `gate` pasa."
+        "title": "Verificar",
+        "text": "`diff` reproduce cada caso grabado contra el port en Rails, y nada avanza hasta que todos coinciden y `gate` pasa."
       },
       {
         "title": "Lift",
-        "text": "Cuando la reproducción pasa sin recurrir al original y cada unidad pasa `gate`, `app lift` la convierte en una aplicación de Ruby puro. El original nunca se toca."
+        "text": "Cuando `app replay` se mantiene al 100% y la tasa de fallback llega a cero, `app lift` elimina el proxy y deja una app Rails pura."
       }
     ],
-    "vizSameApi": "misma API",
-    "vizCheck": "los casos de Fuse.js coinciden, primera compilación",
-    "vizGate": "gate pasa",
-    "vizLift": "json-server sin recurrir al original, 514/514 pasan",
-    "vizLiftSteps": [
-      "Front door",
-      "lecturas conectadas",
-      "cada ruta"
+    "howTabs": [
+      "Grabar",
+      "Portar",
+      "Verificar",
+      "Lift"
     ],
-    "demoTitle": "Lo que encuentra la grabación",
-    "demoDesc": "Un primer porte de `fuzzyScore` de x18n, indexado por `char` de Ruby. Pasó las pruebas sencillas y falló en `diff`.",
+    "howYourCode": "Tu app",
+    "howYourCodeSub": "Node, Python, Go, Java, PHP y más",
+    "howPort": "App Rails 8",
+    "howPortSub": "Hotwire, Tailwind, daisyUI",
+    "howDocs": "Leer más",
+    "howBullets": [
+      [
+        "Graba cada respuesta HTTP o la salida de la CLI",
+        "Convierte tu propia suite de tests en casos",
+        "Captura el HTTP saliente, los emails y las filas de la BD"
+      ],
+      [
+        "Ejecuta rails new con Tailwind y daisyUI",
+        "Hace de proxy de las rutas no portadas hacia el original",
+        "Cada ruta tiene un interruptor de emergencia"
+      ],
+      [
+        "Reproduce cada caso grabado",
+        "Páginas comparadas por texto visible, JSON exacto",
+        "El gate bloquea stubs y respuestas pegadas"
+      ],
+      [
+        "Replay se mantiene al 100%",
+        "La tasa de fallback baja a cero",
+        "El proxy desaparece; queda Rails puro"
+      ]
+    ],
+    "howExample": [
+      "ruby-anything app record . --http -- npm start",
+      "ruby-anything app wire . orders",
+      "ruby-anything gate . --app",
+      "ruby-anything app lift ."
+    ],
+    "demoTitle": "Lo que detecta la grabación",
+    "demoDesc": "Un ejemplo: un primer port de una ruta de checkout se olvidó de enviar el email con el recibo. La página se veía bien, y replay falló.",
     "demoComments": {
-      "profile": "# dónde se va el tiempo y quién lo llama",
-      "write": "# escribe src/port.rs (o deja que lo haga el agente), luego:",
-      "first": "# diff, primer porte",
-      "matchLine": "198/200 casos coinciden",
-      "why": "# indexOf de JS cuenta unidades de código UTF-16,\n# así que un emoji ocupa dos posiciones.",
-      "fixed": "# con los ayudantes utf16 generados:\n# 2000/2000 casos, y el gate pasa"
+      "record": "# graba el original, efectos secundarios incluidos",
+      "port": "# tu agente porta la ruta, y después:",
+      "first": "# replay, primer port",
+      "matchLine": "POST /checkout: el estado y el texto de la página coinciden",
+      "why": "# el original envió un email;\n# el port en Rails no envió ninguno.",
+      "fixed": "# después de que el agente añade el mailer:\n# todos los casos coinciden y el gate pasa"
     },
-    "portsTitle": "Medido en proyectos reales",
-    "portsDesc": "Detrás de cada número hay un benchmark que primero comprueba que los resultados son idénticos. Los casos lentos también están aquí: llamar a Ruby una vez por cada función pequeña suele ser más lento que un JIT.",
-    "ports": [
+    "langsTitle": "Lenguajes",
+    "langsDesc": "El lenguaje y el framework se detectan a partir del repositorio. `analyze` lista rutas, plantillas y funciones por oleadas, y cada dependencia con su equivalente en Rails.",
+    "source": "Origen",
+    "ctaTitle1": "Pruébalo con",
+    "ctaTitle2": "tu propia app.",
+    "ctaSub": "Gratuito y de código abierto. Tu original sigue siendo el juez, y un solo interruptor devuelve cualquier ruta a él.",
+    "ctaDocs": "Leer la documentación",
+    "installSteps": [
       {
-        "href": "/docs/real-world/json-server",
-        "kind": "json-server · un servidor Node completo",
-        "big": "514/514",
-        "text": "casos HTTP coinciden tras `app lift` en un binario de Ruby puro (5.3 MB), con 0% de recurso al original. Seis unidades pasan `gate`.",
-        "rows": [
-          {
-            "k": "Memoria en reposo, base de datos de fixture",
-            "v": "74 MB → 3.5 MB"
-          },
-          {
-            "k": "Del inicio a la primera respuesta",
-            "v": "85 / 79 ms → 9.9 / 7.9 ms"
-          },
-          {
-            "k": "Lista completa de 10,000 posts, 1 conexión",
-            "v": "1.2x",
-            "slow": true
-          }
-        ]
+        "title": "Instala la CLI",
+        "text": "Un solo paquete de npm."
       },
       {
-        "href": "/docs/real-world/fuse-js",
-        "kind": "Fuse.js · búsqueda en listas de cadenas",
-        "big": "32x",
-        "text": "Más rápido por solicitud sobre 50,000 cadenas (91.2 ms → 2.8 ms, Apple M4, 10 núcleos). 3,414/3,414 casos registrados coinciden; resultados idénticos byte a byte a los de Fuse en 360 búsquedas.",
-        "rows": [
-          {
-            "k": "10,000 cadenas, todos los núcleos",
-            "v": "27 a 30x"
-          },
-          {
-            "k": "1,000 cadenas, todos los núcleos",
-            "v": "18x"
-          },
-          {
-            "k": "50,000 cadenas, un solo núcleo",
-            "v": "5.3x",
-            "slow": true
-          }
-        ]
+        "title": "Regístrala en tu agente",
+        "text": "`ruby-anything setup` añade la skill y el servidor MCP a Claude Code, Codex, Cursor, Gemini CLI y OpenCode."
       },
       {
-        "href": "/docs/real-world/vercel-ms",
-        "kind": "vercel/ms · una biblioteca diminuta",
-        "big": "975/975",
-        "text": "casos coinciden, 340 de ellos capturados de sus propias pruebas de Jest. Un buen porte y un mal objetivo de velocidad, y `bench` lo dice.",
-        "rows": [
-          {
-            "k": "Por llamada, sobre los casos registrados",
-            "v": "0.56x",
-            "slow": true
-          },
-          {
-            "k": "Lote, parse x100,000, todos los núcleos",
-            "v": "18x"
-          },
-          {
-            "k": "Lote, format x100,000, todos los núcleos",
-            "v": "0.8x",
-            "slow": true
-          }
-        ]
+        "title": "Comprueba tu toolchain",
+        "text": "`ruby-anything doctor` comprueba Ruby, Rails y los runtimes que necesita tu original."
       }
     ],
-    "benchTitle": "Benchmark de json-server · solicitudes por segundo, ejecución 1 / ejecución 2 · Apple M4, Node 24.15.0",
-    "benchHead": [
-      "Solicitud (base de datos de fixture)",
-      "Node, 1 conex.",
-      "Ruby, 1 conex.",
-      "Node, 50 conex.",
-      "Ruby, 50 conex."
-    ],
-    "benchPostRow": "POST /comments, 10 conexiones",
-    "benchNote": "Donde la diferencia es pequeña: una conexión que lee la lista completa de 10,000 posts (1.2x), y las escrituras en la base de datos grande (1.1 a 1.2x), porque ambas reescriben el archivo entero en cada escritura. [Tablas completas](/docs/real-world/json-server)",
-    "langsTitle": "Lenguajes",
-    "langsDesc": "El lenguaje se detecta a partir del repositorio. Todos los lenguajes salvo C, PHP, C# y PowerShell también obtienen lotes: los elementos cruzan una sola vez y se quedan en Ruby, en todos los núcleos.",
-    "verified": "Verificado",
-    "wholeApps": "Aplicaciones completas",
-    "langMeta": {
-      "typescript": "napi-rs o wasm-bindgen. json-server, Fuse.js, vercel/ms, x18n",
-      "python": "PyO3. colorsys de CPython: 2,400/2,400",
-      "c": "extern \"C\". fachada de glibc: 1,859/1,859",
-      "go": "cgo y un wire binario. path de Go: 2,642/2,642",
-      "ruby": "magnus. shellwords: 1,617/1,617",
-      "java": "JNI y un wire binario. fachada del JDK: 4,492/4,492"
-    },
-    "sponsorsTitle": "Patrocinadores",
-    "sponsorsDesc": "Ruby Anything es gratuito y de código abierto. Si te ayuda en tu trabajo, considera patrocinarlo. Tu apoyo mantiene el desarrollo en marcha.",
-    "companySponsor": "Patrocinador de empresa",
-    "domainSponsor": "Patrocinador del dominio",
-    "peopleSponsors": "Patrocinadores individuales",
-    "buyCoffee": "Invítame a un café",
-    "becomeSponsor": "Hazte patrocinador"
+    "commands": [
+      {
+        "cmd": "ruby-anything go",
+        "tag": "Porta",
+        "text": "Lleva la migración a su siguiente etapa y escribe la siguiente tarea para tu agente"
+      },
+      {
+        "cmd": "ruby-anything analyze",
+        "tag": "Planifica",
+        "text": "Rutas, plantillas, funciones por oleadas, dependencias y decisiones"
+      },
+      {
+        "cmd": "ruby-anything app record",
+        "tag": "Graba",
+        "text": "Guarda lo que responde cada petición, además de los efectos secundarios"
+      },
+      {
+        "cmd": "ruby-anything gate",
+        "tag": "Bloquea",
+        "text": "Terminado significa que gate pasa: todos los casos coinciden, y rubocop y brakeman pasan"
+      },
+      {
+        "cmd": "ruby-anything app lift",
+        "tag": "Publica",
+        "text": "Elimina el proxy y deja una app Rails pura"
+      }
+    ]
   }
 }

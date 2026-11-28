@@ -1,18 +1,18 @@
 {
   "meta": {
-    "title": "Перепишіть увесь застосунок на Ruby, частина за частиною",
-    "description": "Переписуйте застосунок на Ruby частина за частиною, звіряючись з оригіналом на кожному кроці. CLI, сервери та бібліотеки на TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, PowerShell і C#."
+    "title": "Мігруйте застосунок на Rails частина за частиною",
+    "description": "Мігруйте застосунок на Ruby on Rails частина за частиною, з перевіркою проти оригіналу на кожному кроці. З TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust і Swift."
   },
   "ui": {
     "docs": "Документація",
     "languages": "Мови",
-    "realWorld": "Реальні портування",
+    "realWorld": "Цілі застосунки",
     "searchButton": "Пошук у документації…",
     "searchDocs": "Пошук у документації",
     "searchPlaceholder": "Пошук: record, known-diffs, front door…",
     "searchQuery": "Пошуковий запит",
     "searchEmpty": "Почніть вводити, щоб шукати по всіх сторінках документації.",
-    "searchNone": "Жодна сторінка не підходить.",
+    "searchNone": "Нічого не знайдено.",
     "openMenu": "Відкрити меню",
     "closeMenu": "Закрити меню",
     "menu": "Меню",
@@ -21,9 +21,9 @@
     "github": "Ruby Anything на GitHub",
     "onThisPage": "На цій сторінці",
     "editPage": "Редагувати цю сторінку на GitHub",
-    "previous": "Попередня",
-    "next": "Наступна",
-    "pager": "Попередня і наступна сторінка",
+    "previous": "Назад",
+    "next": "Далі",
+    "pager": "Попередня і наступна сторінки",
     "breadcrumb": "Навігаційний ланцюжок",
     "themeDark": "Темна",
     "themeLight": "Світла",
@@ -35,11 +35,21 @@
     "copyInstall": "Скопіювати команди встановлення",
     "installWith": "Встановити через",
     "skip": "Перейти до вмісту",
-    "legal": "Ліцензія MIT. Портування та згенерований код у вашому репозиторії належать вам. Незалежний проєкт, не пов'язаний з Ruby Project чи Ruby Foundation і не схвалений ними. \"Ruby\" є торговельною маркою Ruby Foundation.",
+    "legal": "Ліцензія MIT. Порти та згенерований код у вашому репозиторії належать вам. Дизайн сайту адаптовано з rust-anything від Erkam Yaman (MIT).",
     "quickStart": "Швидкий старт",
+    "footerTagline": "Мігруйте застосунок на Rails з перевіркою проти оригіналу на кожному кроці.",
+    "footerProduct": "Продукт",
+    "footerProject": "Проєкт",
+    "footerCommunity": "Спільнота",
+    "footerLanguages": "Мови",
+    "footerPorts": "Цілі застосунки",
+    "footerChangelog": "Журнал змін",
+    "footerDecisions": "Проєктні рішення",
+    "footerLicense": "MIT",
+    "footerEmail": "Напишіть нам",
     "cliReference": "Довідник CLI",
     "issues": "Issues",
-    "status": "Статус",
+    "status": "FAQ",
     "sponsor": "Підтримати",
     "madeBy": "Автор"
   },
@@ -47,10 +57,9 @@
     "groups": {
       "introduction": "Вступ",
       "concepts": "Концепції",
-      "languages": "Мови",
       "wholeApps": "Цілі застосунки",
+      "languages": "Мови",
       "reference": "Довідник",
-      "realWorld": "Реальні портування",
       "project": "Проєкт"
     },
     "items": {
@@ -60,221 +69,129 @@
       "/docs/introduction/agents": "Налаштування агента",
       "/docs/introduction/doctor": "Doctor",
       "/docs/concepts/the-loop": "Цикл",
-      "/docs/concepts/analyze": "Профілювання й аналіз",
+      "/docs/concepts/analyze": "Analyze",
       "/docs/concepts/bridge": "Bridge",
       "/docs/concepts/record": "Record",
-      "/docs/concepts/port": "Портування",
-      "/docs/concepts/diff": "Diff і відомі розбіжності",
-      "/docs/concepts/bench": "Bench",
-      "/docs/concepts/shadow": "Shadow",
+      "/docs/concepts/diff": "Diff, відомі розбіжності та дрейф",
       "/docs/concepts/gate": "Gate",
-      "/docs/concepts/coverage": "Покриття",
-      "/docs/concepts/batches": "Пакети й гарячі шляхи",
-      "/docs/concepts/float-tolerance": "Допуск для float",
-      "/docs/concepts/limits": "Чого він не впіймає",
-      "/docs/languages/overview": "Огляд",
-      "/docs/languages/typescript": "TypeScript/JavaScript",
-      "/docs/languages/python": "Python",
-      "/docs/languages/c": "C",
-      "/docs/languages/go": "Go",
-      "/docs/languages/ruby": "Ruby",
-      "/docs/languages/java": "Java",
-      "/docs/languages/php": "PHP",
-      "/docs/languages/csharp": "C#",
+      "/docs/concepts/rules": "Правила",
+      "/docs/concepts/limits": "Чого він не помітить",
       "/docs/whole-apps/overview": "Портування цілого застосунку",
       "/docs/whole-apps/record-replay": "Запис і відтворення",
       "/docs/whole-apps/front-door": "Front door і wire",
-      "/docs/whole-apps/lift": "Lift",
-      "/docs/whole-apps/servers": "Сервери",
-      "/docs/whole-apps/libraries": "Бібліотеки",
+      "/docs/whole-apps/frontend": "Фронтенд",
+      "/docs/whole-apps/lift": "Lift і перехід",
+      "/docs/languages/overview": "Огляд",
+      "/docs/languages/typescript": "TypeScript і JavaScript",
+      "/docs/languages/python": "Python",
+      "/docs/languages/go": "Go",
+      "/docs/languages/java": "Java і Spring Boot",
+      "/docs/languages/kotlin": "Kotlin",
+      "/docs/languages/csharp": "C# і ASP.NET Core",
+      "/docs/languages/php": "PHP і Laravel",
+      "/docs/languages/rust": "Rust",
+      "/docs/languages/swift": "Swift",
       "/docs/reference/cli": "CLI",
       "/docs/reference/mcp-tools": "Інструменти MCP",
-      "/docs/real-world/overview": "Огляд",
-      "/docs/real-world/json-server": "json-server",
-      "/docs/real-world/fuse-js": "Fuse.js",
-      "/docs/real-world/vercel-ms": "vercel/ms",
-      "/docs/real-world/x18n": "x18n",
-      "/docs/real-world/six-languages": "Шість мов",
-      "/docs/real-world/fixtures": "Фікстури та статичні прогони",
-      "/docs/project/status": "Статус",
+      "/docs/reference/ci": "CI",
       "/docs/project/faq": "FAQ",
       "/docs/project/contributing": "Як долучитися"
     }
   },
   "hero": {
-    "title1": "Перепишіть застосунок на Ruby.",
+    "title1": "Мігруйте застосунок на Rails.",
     "title2": "Доведіть, що він поводиться так само.",
-    "sub": "Ruby Anything записує, що робить ваш код, а потім відтворює кожен записаний випадок на порті Ruby. Ruby пише ваш агент. Нічого не потрапляє в реліз, доки результати не збігаються.",
+    "sub": "Ruby Anything записує, що робить ваш застосунок, а потім відтворює кожен записаний запит і виклик на Rails-порті. Код на Ruby пише ваш агент. Нічого не йде в реліз, доки результати не збігаються.",
     "cta": "Читати швидкий старт",
     "source": "Код на GitHub",
-    "sourceLanguage": "Мова оригіналу",
-    "bridge": "bridge",
-    "verified": "Перевірений порт з {lang}, {what}: збігаються {count} записаних випадків",
-    "wholeApp": "Застосунки на {lang} уже сьогодні записуються й відтворюються проти оригіналу, починаючи з front door."
+    "discord": "Приєднатися до Discord",
+    "sourceLanguage": "Вихідна мова",
+    "bridge": "Rails",
+    "verified": "Маршрут {lang} переходить на Rails за front door. Відтворення: {count}",
+    "tested": "Застосунки на {lang} записуються через HTTP або CLI.",
+    "agentLabel": "Або вставте це у свого агента для кодування",
+    "agentPrompt": "Встанови Ruby Anything командою npm i -g ruby-anything, потім запусти ruby-anything setup. Запусти ruby-anything go -- <команда, що запускає цей застосунок> і доведи портування до кінця, доки ruby-anything gate --app не пройде.",
+    "copy": "Копіювати",
+    "copied": "Скопійовано"
   },
   "home": {
     "stats": [
-      {
-        "v": "32",
-        "unit": "x",
-        "k": "пошук Fuse.js на запит по 50,000 рядках, Apple M4, 10 ядер"
-      },
-      {
-        "v": "3.5",
-        "unit": "MB",
-        "k": "пам'ять json-server у простої після lift, замість 74 MB у Node"
-      },
-      {
-        "v": "514/514",
-        "unit": "",
-        "k": "HTTP-випадків json-server збігаються на чистому бінарнику Ruby"
-      },
-      {
-        "v": "10",
-        "unit": "",
-        "k": "languages: eight with verified ports, Kotlin and PowerShell tested end to end"
-      }
+      { "v": "10", "unit": "", "k": "вихідних мов: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust і Swift" },
+      { "v": "5", "unit": "", "k": "агентів для кодування налаштовує одна команда: Claude Code, Codex, Cursor, Gemini CLI, OpenCode" },
+      { "v": "100", "unit": "%", "k": "записаних кейсів мають збігтися, щоб частина пройшла gate" },
+      { "v": "0", "unit": "%", "k": "fallback до оригіналу перед lift: залишається чистий Rails-застосунок" }
     ],
     "installTitle": "Встановлення",
-    "installDesc": "Встановіть CLI, потім зареєструйте сервер MCP і навичку робочого процесу в Claude Code, Codex, Cursor і Gemini CLI.",
-    "installNote": "Готові бінарники для macOS, Linux і Windows є в кожному [релізі на GitHub]({releases}).",
-    "agentPrompt": "Встанови Ruby Anything: виконай `cargo install ruby-anything`, потім `ruby-anything setup`.",
-    "agentRestart": "Скажи мені, коли тебе перезапустити.",
-    "loopTitle": "Як робиться портування",
-    "loopDesc": "Оригінал лишається джерелом істини. Ruby Anything не перекладає код: він дає те, чого агент не може вгадати, і перевірку, яка каже, коли портування завершено.",
+    "installDesc": "Встановіть CLI, потім додайте скіл і MCP-сервер до Claude Code, Codex, Cursor, Gemini CLI та OpenCode.",
+    "installNote": "Запис виконує справжній код оригіналу. Працюйте з копією і тестовою базою даних (`--db-reset \"<command>\"`).",
+    "agentPrompt": "Встанови Ruby Anything: виконай `npm install -g ruby-anything`, потім `ruby-anything setup`.",
+    "agentRestart": "Скажи, коли мене перезапустити.",
+    "loopTitle": "Як відбувається портування",
+    "loopDesc": "Оригінал залишається джерелом істини. Ruby Anything не перекладає код: він записує поведінку, тримає застосунок робочим за Rails front door, а gate каже, коли кожна частина готова.",
     "steps": [
       {
         "title": "Запис",
-        "text": "`record` запускає оригінал на згенерованих граничних випадках, семантичних пастках і ваших власних вхідних даних і зберігає, що він повертає або кидає."
+        "text": "`app record` зберігає, що відповідає кожен HTTP-запит: статус, редиректи, JSON і текст сторінки. Кожен запит виконується двічі, тож значення, що змінюються, стають wildcard-шаблонами."
       },
       {
         "title": "Портування",
-        "text": "`bridge` генерує крейт Ruby і обгортку, тож код, що викликає, зберігає оригінальний API. Ruby пишете ви або ваш агент."
+        "text": "`app front-door` ставить Rails перед оригіналом і проксіює все, що ще не портовано. Ваш агент портує по одному маршруту чи юніту за раз."
       },
       {
         "title": "Перевірка",
-        "text": "`diff` відтворює кожен записаний випадок на Ruby, і нічого не йде в реліз, доки всі вони не збігаються і `gate` не проходить."
+        "text": "`diff` відтворює кожен записаний кейс на Rails-порті, і далі нічого не рухається, доки всі вони не збіжаться і `gate` не пройде."
       },
       {
         "title": "Lift",
-        "text": "Коли відтворення проходить без fallback і кожен модуль проходить gate, `app lift` робить із нього чистий застосунок на Ruby. Оригінал ніколи не змінюється."
+        "text": "Коли `app replay` тримається на 100%, а частка fallback падає до нуля, `app lift` прибирає проксі й залишає чистий Rails-застосунок."
       }
     ],
-    "vizSameApi": "той самий API",
-    "vizCheck": "випадків Fuse.js збігаються, перша збірка",
-    "vizGate": "gate проходить",
-    "vizLift": "fallback json-server, 514/514 проходять",
-    "vizLiftSteps": [
-      "front door",
-      "читання підключено",
-      "кожен маршрут"
+    "howTabs": ["Запис", "Портування", "Перевірка", "Lift"],
+    "howYourCode": "Ваш застосунок",
+    "howYourCodeSub": "Node, Python, Go, Java, PHP та інші",
+    "howPort": "Застосунок на Rails 8",
+    "howPortSub": "Hotwire, Tailwind, daisyUI",
+    "howDocs": "Докладніше",
+    "howBullets": [
+      ["Записує кожну HTTP-відповідь або вивід CLI", "Перетворює ваш набір тестів на кейси", "Фіксує вихідні HTTP-запити, email і рядки БД"],
+      ["Запускає rails new з Tailwind і daisyUI", "Проксіює непортовані маршрути до оригіналу", "Кожен маршрут має аварійний вимикач"],
+      ["Відтворює кожен записаний кейс", "Сторінки порівнюються за видимим текстом, JSON точно", "Gate блокує заглушки й вставлені відповіді"],
+      ["Відтворення тримається на 100%", "Частка fallback падає до нуля", "Проксі зникає, залишається чистий Rails"]
+    ],
+    "howExample": [
+      "ruby-anything app record . --http -- npm start",
+      "ruby-anything app wire . orders",
+      "ruby-anything gate . --app",
+      "ruby-anything app lift ."
     ],
     "demoTitle": "Що ловить запис",
-    "demoDesc": "Перший порт `fuzzyScore` з x18n індексував за Ruby `char`. Він пройшов прості тести і провалив `diff`.",
+    "demoDesc": "Приклад: перша версія порту маршруту оформлення замовлення забула надіслати лист із чеком. Сторінка виглядала правильно, а відтворення впало.",
     "demoComments": {
-      "profile": "# куди йде час і хто це викликає",
-      "write": "# напишіть src/port.rs (або доручіть агенту), потім:",
-      "first": "# diff, перший порт",
-      "matchLine": "198/200 випадків збігаються",
-      "why": "# indexOf у JS рахує кодові одиниці UTF-16,\n# тож емодзі займає дві позиції.",
-      "fixed": "# зі згенерованими хелперами utf16:\n# 2000/2000 випадків, і gate проходить"
+      "record": "# записуємо оригінал разом із побічними ефектами",
+      "port": "# агент портує маршрут, потім:",
+      "first": "# відтворення, перша версія порту",
+      "matchLine": "POST /checkout: статус і текст сторінки збігаються",
+      "why": "# оригінал надіслав один лист;\n# Rails-порт не надіслав жодного.",
+      "fixed": "# після того як агент додав mailer:\n# усі кейси збігаються, gate пройдено"
     },
-    "portsTitle": "Виміряно на реальних проєктах",
-    "portsDesc": "За кожним числом стоїть бенчмарк, який спершу перевіряє, що результати ідентичні. Повільні випадки теж наведено: виклик Ruby для кожної маленької функції окремо зазвичай повільніший за JIT.",
-    "ports": [
-      {
-        "href": "/docs/real-world/json-server",
-        "kind": "json-server · цілий сервер на Node",
-        "big": "514/514",
-        "text": "HTTP-випадків збігаються на чистому бінарнику Ruby (5.3 MB) після `app lift`, при 0% fallback. Шість модулів проходять `gate`.",
-        "rows": [
-          {
-            "k": "Пам'ять у простої, база даних фікстури",
-            "v": "74 MB → 3.5 MB"
-          },
-          {
-            "k": "Від запуску до першої відповіді",
-            "v": "85 / 79 ms → 9.9 / 7.9 ms"
-          },
-          {
-            "k": "Увесь список з 10,000 постів, 1 з'єднання",
-            "v": "1.2x",
-            "slow": true
-          }
-        ]
-      },
-      {
-        "href": "/docs/real-world/fuse-js",
-        "kind": "Fuse.js · пошук у списку рядків",
-        "big": "32x",
-        "text": "Швидше на запит по 50,000 рядках (91.2 ms → 2.8 ms, Apple M4, 10 ядер). 3,414/3,414 записаних випадків збігаються; результати побайтово ідентичні Fuse на 360 пошуках.",
-        "rows": [
-          {
-            "k": "10,000 рядків, усі ядра",
-            "v": "27 to 30x"
-          },
-          {
-            "k": "1,000 рядків, усі ядра",
-            "v": "18x"
-          },
-          {
-            "k": "50,000 рядків, одне ядро",
-            "v": "5.3x",
-            "slow": true
-          }
-        ]
-      },
-      {
-        "href": "/docs/real-world/vercel-ms",
-        "kind": "vercel/ms · крихітна бібліотека",
-        "big": "975/975",
-        "text": "Випадки збігаються, 340 з них захоплено з її власних тестів Jest. Добрий порт і погана ціль для прискорення, і `bench` так і каже.",
-        "rows": [
-          {
-            "k": "На виклик, по записаних випадках",
-            "v": "0.56x",
-            "slow": true
-          },
-          {
-            "k": "Пакет, parse x100,000, усі ядра",
-            "v": "18x"
-          },
-          {
-            "k": "Пакет, format x100,000, усі ядра",
-            "v": "0.8x",
-            "slow": true
-          }
-        ]
-      }
-    ],
-    "benchTitle": "Бенчмарк json-server · запитів на секунду, прогін 1 / прогін 2 · Apple M4, Node 24.15.0",
-    "benchHead": [
-      "Запит (база даних фікстури)",
-      "Node, 1 з'єдн.",
-      "Ruby, 1 з'єдн.",
-      "Node, 50 з'єдн.",
-      "Ruby, 50 з'єдн."
-    ],
-    "benchPostRow": "POST /comments, 10 з'єднань",
-    "benchNote": "Де розрив малий: одне з'єднання, що читає весь список з 10,000 постів (1.2x), і записи у велику базу (від 1.1 до 1.2x), бо обидва переписують увесь файл при кожному записі. [Повні таблиці](/docs/real-world/json-server)",
     "langsTitle": "Мови",
-    "langsDesc": "Мова визначається з репозиторію. Кожна мова, крім C, PHP, C# і PowerShell, також отримує пакети: елементи перетинають межу один раз і лишаються в Ruby, на всіх ядрах.",
-    "verified": "Перевірено",
-    "wholeApps": "Цілі застосунки",
-    "langMeta": {
-      "typescript": "napi-rs або wasm-bindgen. json-server, Fuse.js, vercel/ms, x18n",
-      "python": "PyO3. CPython colorsys: 2,400/2,400",
-      "c": "extern \"C\". фасад glibc: 1,859/1,859",
-      "go": "cgo і бінарний wire. Go path: 2,642/2,642",
-      "ruby": "magnus. shellwords: 1,617/1,617",
-      "java": "JNI і бінарний wire. фасад JDK: 4,492/4,492"
-    },
-    "sponsorsTitle": "Спонсори",
-    "sponsorsDesc": "Ruby Anything безкоштовний і з відкритим кодом. Якщо він допомагає вам у роботі, підтримайте його, будь ласка. Ваша підтримка дає змогу продовжувати розробку.",
-    "companySponsor": "Спонсор-компанія",
-    "domainSponsor": "Спонсор домену",
-    "peopleSponsors": "Приватні спонсори",
-    "buyCoffee": "Пригостити мене кавою",
-    "becomeSponsor": "Стати спонсором"
+    "langsDesc": "Мова і фреймворк визначаються з репозиторію. `analyze` перелічує маршрути, шаблони й функції за хвилями, а також кожну залежність з її відповідником у Rails.",
+    "source": "Вихідна мова",
+    "ctaTitle1": "Спробуйте на",
+    "ctaTitle2": "своєму застосунку.",
+    "ctaSub": "Безкоштовно і з відкритим кодом. Оригінал лишається суддею, а один перемикач повертає йому будь-який маршрут.",
+    "ctaDocs": "Читати документацію",
+    "installSteps": [
+      { "title": "Встановіть CLI", "text": "Один пакет з npm." },
+      { "title": "Зареєструйте його в агенті", "text": "`ruby-anything setup` додає скіл і MCP-сервер до Claude Code, Codex, Cursor, Gemini CLI та OpenCode." },
+      { "title": "Перевірте інструменти", "text": "`ruby-anything doctor` перевіряє Ruby, Rails і середовища виконання, потрібні вашому оригіналу." }
+    ],
+    "commands": [
+      { "cmd": "ruby-anything go", "tag": "Портує", "text": "Переводить міграцію на наступний етап і пише наступне завдання для вашого агента" },
+      { "cmd": "ruby-anything analyze", "tag": "Планує", "text": "Маршрути, шаблони, функції за хвилями, залежності й рішення" },
+      { "cmd": "ruby-anything app record", "tag": "Записує", "text": "Зберігає, що відповідає кожен запит, разом із побічними ефектами" },
+      { "cmd": "ruby-anything gate", "tag": "Блокує", "text": "Готово означає, що gate пройдено: кожен кейс збігається, rubocop і brakeman проходять" },
+      { "cmd": "ruby-anything app lift", "tag": "Випускає", "text": "Прибирає проксі й залишає чистий Rails-застосунок" }
+    ]
   }
 }

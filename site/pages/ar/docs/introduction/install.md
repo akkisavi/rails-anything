@@ -1,0 +1,22 @@
+---
+title: "التثبيت"
+description: "ثبّت أداة ruby-anything CLI من npm."
+---
+
+# التثبيت
+
+```sh
+npm install -g ruby-anything
+```
+
+يثبّت هذا الأمر `ruby-anything`: أداة CLI، وخادم MCP (`ruby-anything mcp`)، والـ skill الخاص
+بالوكيل.
+
+## المتطلبات
+
+- **Node.js** لتشغيل CLI.
+- **Ruby وRails 8** (الإصدار 7.2 يعمل أيضًا) للنسخة المنقولة. يفحص `ruby-anything doctor` كليهما.
+- **بيئة التشغيل الخاصة بالتطبيق الأصلي**: Python أو Node أو Go أو JDK أو .NET أو PHP أو Rust أو
+  Swift، أيًّا كان ما يحتاجه تطبيقك للعمل، لأن التسجيل يشغّله.
+
+بعد ذلك سجّله لدى وكلائك: [إعداد الوكيل](/ar/docs/introduction/agents).
