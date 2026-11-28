@@ -27,8 +27,7 @@ export function messages(locale: string): Messages {
   if (locale === DEFAULT_LOCALE || !loaded[locale]) return en
   let m = cache.get(locale)
   if (!m) {
-    // Homepage copy is English-only until it is translated for Ruby Anything.
-    m = { ...merge(en, loaded[locale]), meta: en.meta, hero: en.hero, home: en.home }
+    m = merge(en, loaded[locale])
     cache.set(locale, m)
   }
   return m

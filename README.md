@@ -107,7 +107,7 @@ shortcuts, one piece at a time behind a front door, a `go` command and an agent 
 the work. Ruby Anything applies them to Ruby on Rails with Hotwire, Tailwind and daisyUI.
 If you're moving code to Rust, use rust-anything, and give it a ⭐.
 
-The recorders are PortPilot's language adapters.
+The recorders are the language adapters in [packages/ruby-anything/adapters](packages/ruby-anything/adapters).
 
 ## License
 
@@ -119,6 +119,5 @@ Licensed under [MIT](packages/ruby-anything/LICENSE). Ports and generated code i
 | Path | What it is |
 |---|---|
 | [packages/ruby-anything](packages/ruby-anything) | The `ruby-anything` CLI, MCP server and agent skill (this README) |
-| [adapters](adapters) | Language recorders shared by ruby-anything and PortPilot |
-| [samples](samples) | Small apps in each source language, with reference Ruby ports |
-| `app/`, `config/`, ... | PortPilot, the Rails web app on the same recorders: [docs/portpilot.md](docs/portpilot.md) |
+| [packages/ruby-anything/adapters](packages/ruby-anything/adapters) | Language recorders (Python, TypeScript/JS, Go, Java, Kotlin, C#, PHP, Rust, Swift) |
+| [site](site) | Documentation website |

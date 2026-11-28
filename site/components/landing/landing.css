@@ -1374,13 +1374,6 @@
 .sponsored-by a:hover {
   text-decoration-color: var(--ruby);
 }
-.prettier-demo img {
-  display: block;
-  width: 100%;
-  max-width: 820px;
-  height: auto;
-  border: 1px solid var(--line);
-}
 .home .only-dark {
   display: none;
 }

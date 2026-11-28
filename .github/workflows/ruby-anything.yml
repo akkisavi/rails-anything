@@ -3,9 +3,9 @@ name: ruby-anything
 on:
   push:
     branches: [master]
-    paths: ["packages/ruby-anything/**", "adapters/**", ".github/workflows/ruby-anything.yml"]
+    paths: ["packages/ruby-anything/**", ".github/workflows/ruby-anything.yml"]
   pull_request:
-    paths: ["packages/ruby-anything/**", "adapters/**", ".github/workflows/ruby-anything.yml"]
+    paths: ["packages/ruby-anything/**", ".github/workflows/ruby-anything.yml"]
 
 permissions:
   contents: read

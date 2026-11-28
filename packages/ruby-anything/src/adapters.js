@@ -1,5 +1,5 @@
 'use strict'
-// Runs PortPilot's language adapters (the recorders) on the original code.
+// Runs the language adapters (the recorders) on the original code.
 // Recording EXECUTES the original: work on a copy, with a test database.
 const fs = require('node:fs')
 const path = require('node:path')
@@ -8,9 +8,6 @@ const { PKG, python, which, runHarness, canon } = require('./util')
 const POLYGLOT = { go: 'go', java: 'javac', kotlin: 'kotlinc', csharp: 'dotnet', php: 'php', rust: 'rustc', swift: 'swiftc', ruby: 'ruby' }
 
 function adaptersDir() {
-  // Inside the PortPilot repo the live adapters win over a copy left by `npm pack`.
-  const dev = path.resolve(PKG, '..', '..', 'adapters')
-  if (fs.existsSync(path.join(dev, 'polyglot', 'harness.py'))) return dev
   const bundled = path.join(PKG, 'adapters')
   if (fs.existsSync(path.join(bundled, 'polyglot'))) return bundled
   throw new Error('language adapters missing: reinstall ruby-anything')

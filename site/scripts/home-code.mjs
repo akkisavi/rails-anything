@@ -3,19 +3,18 @@ import { codeToHtml } from '@pierre/highlights'
 import { githubDark } from '@pierre/highlights/themes'
 
 const BASH = [
-  'cargo install ruby-anything',
   'npm install -g ruby-anything',
   'ruby-anything setup',
-  'ruby-anything profile . -- node bench.mjs',
-  'ruby-anything bridge . src/fuzzy.ts --batch fuzzyScore:text',
-  'ruby-anything record ruby/fuzzy-rs',
-  'ruby-anything build ruby/fuzzy-rs',
-  'ruby-anything diff ruby/fuzzy-rs',
-  'ruby-anything bench ruby/fuzzy-rs',
-  'ruby-anything gate ruby/fuzzy-rs',
-  'ruby-anything bridge . src/words.ts',
+  'ruby-anything app record . --http -- npm start',
+  'ruby-anything app record . --http --effect-env SMTP_HOST=smtp_host -- npm start',
+  'ruby-anything app front-door .',
+  'ruby-anything app wire . orders',
+  'ruby-anything app wire . checkout',
+  'ruby-anything app replay .',
+  'ruby-anything gate . --app',
+  'ruby-anything app lift .',
 ]
-const JSON_LINES = ['{"fn":"wordCount","args":["a\\u00a0b"],"ok":1}']
+const JSON_LINES = []
 
 const dec = new TextDecoder()
 const inner = (code, lang) => {

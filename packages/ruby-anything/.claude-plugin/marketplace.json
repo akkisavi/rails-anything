@@ -1,6 +1,6 @@
 {
   "name": "ruby-anything",
-  "owner": { "name": "PortPilot" },
+  "owner": { "name": "akkisavi" },
   "description": "ruby-anything: migrate any app to Ruby on Rails one piece at a time, and prove it still behaves the same.",
   "plugins": [
     {

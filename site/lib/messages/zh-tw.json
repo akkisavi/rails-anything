@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "用 Ruby 逐步重寫整個應用程式",
-    "description": "用 Ruby 逐步重寫你的應用程式，每一步都與原始版本比對驗證。支援 TypeScript/JavaScript、Python、C、Go、Ruby、Java、Kotlin、PHP、PowerShell 與 C# 的 CLI、伺服器與函式庫。"
+    "title": "把你的應用程式逐步遷移到 Rails",
+    "description": "把你的應用程式逐步遷移到 Ruby on Rails，每一步都與原程式對照驗證。支援 TypeScript、JavaScript、Python、Go、Java、Kotlin、C#、PHP、Rust 和 Swift。"
   },
   "ui": {
     "docs": "文件",
     "languages": "語言",
-    "realWorld": "實際移植案例",
+    "realWorld": "完整應用程式",
     "searchButton": "搜尋文件…",
     "searchDocs": "搜尋文件",
-    "searchPlaceholder": "搜尋：record、known-diffs、入口…",
-    "searchQuery": "搜尋關鍵字",
-    "searchEmpty": "輸入文字以搜尋所有文件頁面。",
+    "searchPlaceholder": "搜尋：record、known-diffs、front door…",
+    "searchQuery": "搜尋內容",
+    "searchEmpty": "輸入關鍵字搜尋所有文件頁面。",
     "searchNone": "沒有符合的頁面。",
     "openMenu": "開啟選單",
     "closeMenu": "關閉選單",
@@ -27,19 +27,29 @@
     "breadcrumb": "導覽路徑",
     "themeDark": "深色",
     "themeLight": "淺色",
-    "themeSystem": "系統",
+    "themeSystem": "跟隨系統",
     "theme": "主題",
     "themeSwitch": "切換為",
     "copy": "複製",
     "copied": "已複製",
     "copyInstall": "複製安裝指令",
     "installWith": "安裝方式",
-    "skip": "跳至主要內容",
-    "legal": "採用 MIT 授權。你儲存庫中的移植版本與產生的程式碼歸你所有。本專案為獨立專案，與 Ruby Project 或 Ruby Foundation 無關，亦未獲其背書。「Ruby」是 Ruby Foundation 的商標。",
+    "skip": "跳至內容",
+    "legal": "MIT 授權。你儲存庫中的移植程式碼與產生的程式碼歸你所有。網站設計改編自 Erkam Yaman 的 rust-anything（MIT）。",
     "quickStart": "快速開始",
+    "footerTagline": "把你的應用程式遷移到 Rails，每一步都與原程式對照驗證。",
+    "footerProduct": "產品",
+    "footerProject": "專案",
+    "footerCommunity": "社群",
+    "footerLanguages": "語言",
+    "footerPorts": "完整應用程式",
+    "footerChangelog": "更新紀錄",
+    "footerDecisions": "設計決策",
+    "footerLicense": "MIT",
+    "footerEmail": "寄信給我們",
     "cliReference": "CLI 參考",
-    "issues": "Issues",
-    "status": "狀態",
+    "issues": "問題回報",
+    "status": "常見問題",
     "sponsor": "贊助",
     "madeBy": "作者"
   },
@@ -47,234 +57,207 @@
     "groups": {
       "introduction": "簡介",
       "concepts": "概念",
+      "wholeApps": "完整應用程式",
       "languages": "語言",
-      "wholeApps": "整個應用程式",
       "reference": "參考",
-      "realWorld": "實際移植案例",
       "project": "專案"
     },
     "items": {
       "/docs/introduction/what-is-ruby-anything": "什麼是 Ruby Anything",
       "/docs/introduction/quick-start": "快速開始",
       "/docs/introduction/install": "安裝",
-      "/docs/introduction/agents": "設定你的 AI 代理",
-      "/docs/introduction/doctor": "Doctor 健康檢查",
+      "/docs/introduction/agents": "設定你的代理",
+      "/docs/introduction/doctor": "環境檢查（Doctor）",
       "/docs/concepts/the-loop": "工作循環",
-      "/docs/concepts/analyze": "效能剖析與分析",
+      "/docs/concepts/analyze": "分析",
       "/docs/concepts/bridge": "橋接",
       "/docs/concepts/record": "錄製",
-      "/docs/concepts/port": "移植",
-      "/docs/concepts/diff": "比對與已知差異",
-      "/docs/concepts/bench": "基準測試",
-      "/docs/concepts/shadow": "影子模式",
-      "/docs/concepts/gate": "閘門",
-      "/docs/concepts/coverage": "覆蓋率",
-      "/docs/concepts/batches": "批次與熱路徑",
-      "/docs/concepts/float-tolerance": "浮點容差",
-      "/docs/concepts/limits": "它抓不到的問題",
-      "/docs/languages/overview": "總覽",
-      "/docs/languages/typescript": "TypeScript/JavaScript",
-      "/docs/languages/python": "Python",
-      "/docs/languages/c": "C",
-      "/docs/languages/go": "Go",
-      "/docs/languages/ruby": "Ruby",
-      "/docs/languages/java": "Java",
-      "/docs/languages/php": "PHP",
-      "/docs/languages/csharp": "C#",
-      "/docs/whole-apps/overview": "移植整個應用程式",
+      "/docs/concepts/diff": "差異、已知差異與漂移",
+      "/docs/concepts/gate": "關卡",
+      "/docs/concepts/rules": "規則",
+      "/docs/concepts/limits": "它抓不到什麼",
+      "/docs/whole-apps/overview": "移植完整應用程式",
       "/docs/whole-apps/record-replay": "錄製與重播",
-      "/docs/whole-apps/front-door": "入口與線路協定",
-      "/docs/whole-apps/lift": "提升（lift）",
-      "/docs/whole-apps/servers": "伺服器",
-      "/docs/whole-apps/libraries": "函式庫",
+      "/docs/whole-apps/front-door": "前門與接線",
+      "/docs/whole-apps/frontend": "前端",
+      "/docs/whole-apps/lift": "剝離與切換",
+      "/docs/languages/overview": "概覽",
+      "/docs/languages/typescript": "TypeScript 與 JavaScript",
+      "/docs/languages/python": "Python",
+      "/docs/languages/go": "Go",
+      "/docs/languages/java": "Java 與 Spring Boot",
+      "/docs/languages/kotlin": "Kotlin",
+      "/docs/languages/csharp": "C# 與 ASP.NET Core",
+      "/docs/languages/php": "PHP 與 Laravel",
+      "/docs/languages/rust": "Rust",
+      "/docs/languages/swift": "Swift",
       "/docs/reference/cli": "CLI",
       "/docs/reference/mcp-tools": "MCP 工具",
-      "/docs/real-world/overview": "總覽",
-      "/docs/real-world/json-server": "json-server",
-      "/docs/real-world/fuse-js": "Fuse.js",
-      "/docs/real-world/vercel-ms": "vercel/ms",
-      "/docs/real-world/x18n": "x18n",
-      "/docs/real-world/six-languages": "六種語言",
-      "/docs/real-world/fixtures": "Fixture 與靜態執行",
-      "/docs/project/status": "狀態",
+      "/docs/reference/ci": "CI",
       "/docs/project/faq": "常見問題",
       "/docs/project/contributing": "參與貢獻"
     }
   },
   "hero": {
-    "title1": "用 Ruby 重寫你的應用程式。",
-    "title2": "並證明它的行為完全相同。",
-    "sub": "Ruby Anything 會錄製你的程式碼做了什麼，再將每個已錄製的案例拿來重播比對 Ruby 移植版本。Ruby 程式碼由你的 AI 代理撰寫。在輸出完全一致之前，什麼都不會出貨。",
+    "title1": "把你的應用程式遷移到 Rails。",
+    "title2": "並證明行為完全一致。",
+    "sub": "Ruby Anything 錄製你的應用程式的行為，再把每個錄製的請求與呼叫在 Rails 移植版上重播。由你的代理撰寫 Ruby 程式碼。輸出不一致，就不上線。",
     "cta": "閱讀快速開始",
     "source": "GitHub 原始碼",
+    "discord": "加入 Discord",
     "sourceLanguage": "來源語言",
-    "bridge": "橋接",
-    "verified": "已驗證的 {lang} 移植版本，{what}：{count} 個已錄製案例全部一致",
-    "wholeApp": "{lang} 應用程式現在已可從入口開始，與原始版本進行錄製與重播比對。"
+    "bridge": "Rails",
+    "verified": "{lang} 路由在前門之後遷移到 Rails。重播：{count}",
+    "tested": "{lang} 應用程式透過 HTTP 或 CLI 錄製。",
+    "agentLabel": "或把這段話貼給你的程式設計代理",
+    "agentPrompt": "用 npm i -g ruby-anything 安裝 Ruby Anything，然後執行 ruby-anything setup。執行 ruby-anything go -- <啟動此應用程式的指令>，並完成移植，直到 ruby-anything gate --app 通過。",
+    "copy": "複製",
+    "copied": "已複製"
   },
   "home": {
     "stats": [
       {
-        "v": "32",
-        "unit": "x",
-        "k": "Fuse.js 在 50,000 個字串上的單次搜尋加速，Apple M4，10 核心"
-      },
-      {
-        "v": "3.5",
-        "unit": "MB",
-        "k": "json-server 提升後的閒置記憶體，Node 上為 74 MB"
-      },
-      {
-        "v": "514/514",
-        "unit": "",
-        "k": "json-server 在純 Ruby 執行檔上一致的 HTTP 案例"
-      },
-      {
         "v": "10",
         "unit": "",
-        "k": "languages: eight with verified ports, Kotlin and PowerShell tested end to end"
+        "k": "種來源語言：TypeScript、JavaScript、Python、Go、Java、Kotlin、C#、PHP、Rust 和 Swift"
+      },
+      {
+        "v": "5",
+        "unit": "",
+        "k": "個程式設計代理一個指令設定完成：Claude Code、Codex、Cursor、Gemini CLI、OpenCode"
+      },
+      {
+        "v": "100",
+        "unit": "%",
+        "k": "的錄製案例必須全部符合，一個部分才能通過關卡"
+      },
+      {
+        "v": "0",
+        "unit": "%",
+        "k": "回退到原程式：降到零之後，應用程式剝離才會留下純 Rails 應用程式"
       }
     ],
     "installTitle": "安裝",
-    "installDesc": "安裝 CLI，接著在 Claude Code、Codex、Cursor 與 Gemini CLI 中註冊 MCP 伺服器與工作流程技能。",
-    "installNote": "macOS、Linux 與 Windows 的預先建置執行檔可在每個 [GitHub release]({releases}) 下載。",
-    "agentPrompt": "安裝 Ruby Anything：執行 `cargo install ruby-anything`，然後執行 `ruby-anything setup`。",
+    "installDesc": "安裝 CLI，然後把技能和 MCP 伺服器加入 Claude Code、Codex、Cursor、Gemini CLI 和 OpenCode。",
+    "installNote": "錄製會執行原程式的真實程式碼。請在副本上操作，並使用測試資料庫（`--db-reset \"<command>\"`）。",
+    "agentPrompt": "安裝 Ruby Anything：執行 `npm install -g ruby-anything`，然後執行 `ruby-anything setup`。",
     "agentRestart": "需要重新啟動你的時候告訴我。",
-    "loopTitle": "一次移植如何完成",
-    "loopDesc": "原始版本始終是唯一可信來源。Ruby Anything 不翻譯程式碼：它提供 AI 代理猜不到的資訊，以及一道判定移植何時完成的閘門。",
+    "loopTitle": "移植是怎麼完成的",
+    "loopDesc": "原程式始終是唯一依據。Ruby Anything 不翻譯程式碼：它錄製行為，讓應用程式在 Rails 前門之後持續運作，並由關卡判定每個部分何時完成。",
     "steps": [
       {
         "title": "錄製",
-        "text": "`record` 會以自動產生的邊界案例、語意陷阱以及你自己的輸入執行原始程式，並儲存它回傳的值或擲出的例外。"
+        "text": "`app record` 儲存每個 HTTP 請求的回應：狀態碼、重新導向、JSON 和頁面文字。每個請求執行兩次，會變動的值會成為萬用字元。"
       },
       {
         "title": "移植",
-        "text": "`bridge` 會產生 Ruby crate 與包裝層，讓呼叫端繼續使用原本的 API。Ruby 程式碼由你或你的 AI 代理撰寫。"
+        "text": "`app front-door` 把 Rails 放在原程式前面，代理尚未移植的部分。你的代理一次移植一個路由或單元。"
       },
       {
-        "title": "檢查",
-        "text": "`diff` 會將每個已錄製的案例拿來重播比對 Ruby 版本，在全部一致且 `gate` 通過之前，什麼都不會出貨。"
+        "title": "驗證",
+        "text": "`diff` 在 Rails 移植版上重播每個錄製案例，只有全部符合且 `gate` 通過後才繼續。"
       },
       {
-        "title": "提升",
-        "text": "當重播在沒有回退的情況下通過，且每個單元都通過 gate，`app lift` 就會把它變成純 Ruby 應用程式。原始版本完全不會被更動。"
+        "title": "剝離",
+        "text": "當 `app replay` 維持 100% 且回退率降到零時，`app lift` 移除代理，留下純 Rails 應用程式。"
       }
     ],
-    "vizSameApi": "相同 API",
-    "vizCheck": "Fuse.js 案例一致，第一次建置",
-    "vizGate": "gate 通過",
-    "vizLift": "json-server 回退，514/514 通過",
-    "vizLiftSteps": [
-      "入口",
-      "讀取已接線",
-      "所有路由"
+    "howTabs": [
+      "錄製",
+      "移植",
+      "驗證",
+      "剝離"
     ],
-    "demoTitle": "錄製內容抓到了什麼",
-    "demoDesc": "x18n 的 `fuzzyScore` 第一版移植以 Ruby `char` 作為索引。它通過了簡單的測試，卻沒通過 `diff`。",
+    "howYourCode": "你的應用程式",
+    "howYourCodeSub": "Node、Python、Go、Java、PHP 等",
+    "howPort": "Rails 8 應用程式",
+    "howPortSub": "Hotwire、Tailwind、daisyUI",
+    "howDocs": "了解更多",
+    "howBullets": [
+      [
+        "錄製每個 HTTP 回應或 CLI 輸出",
+        "把你自己的測試套件轉成案例",
+        "擷取對外 HTTP、電子郵件和資料庫列"
+      ],
+      [
+        "以 Tailwind 和 daisyUI 執行 rails new",
+        "把未移植的路由代理到原程式",
+        "每個路由都有一個緊急開關"
+      ],
+      [
+        "重播每個錄製案例",
+        "頁面依可見文字比對，JSON 精確比對",
+        "關卡擋下樁程式碼和貼上的答案"
+      ],
+      [
+        "重播維持 100%",
+        "回退率降到零",
+        "代理移除，只留下純 Rails"
+      ]
+    ],
+    "howExample": [
+      "ruby-anything app record . --http -- npm start",
+      "ruby-anything app wire . orders",
+      "ruby-anything gate . --app",
+      "ruby-anything app lift ."
+    ],
+    "demoTitle": "錄製能抓到什麼",
+    "demoDesc": "一個例子：結帳路由的第一版移植忘了寄出收據郵件。頁面看起來沒問題，但重播失敗了。",
     "demoComments": {
-      "profile": "# 時間花在哪裡，以及誰呼叫了它",
-      "write": "# 撰寫 src/port.rs（或交給你的 AI 代理），然後：",
-      "first": "# diff，第一版移植",
-      "matchLine": "198/200 cases match",
-      "why": "# JS 的 indexOf 以 UTF-16 程式碼單元計算，\n# 所以一個 emoji 佔兩個位置。",
-      "fixed": "# 使用自動產生的 utf16 輔助函式後：\n# 2000/2000 個案例，且 gate 通過"
+      "record": "# 錄製原程式，包含副作用",
+      "port": "# 你的代理移植路由，然後：",
+      "first": "# 重播第一版移植",
+      "matchLine": "POST /checkout：狀態碼和頁面文字一致",
+      "why": "# 原程式寄出了一封郵件；\n# Rails 移植版一封也沒寄。",
+      "fixed": "# 代理加入 mailer 之後：\n# 所有案例都符合，關卡通過"
     },
-    "portsTitle": "在真實專案上實測",
-    "portsDesc": "每個數字都有對應的基準測試，且會先確認結果完全相同。較慢的案例也一併列出：對每個小函式各呼叫一次 Ruby，通常比 JIT 還慢。",
-    "ports": [
+    "langsTitle": "語言",
+    "langsDesc": "語言與框架會從儲存庫自動偵測。`analyze` 分批列出路由、範本和函式，以及每個相依套件與其 Rails 對應方案。",
+    "source": "原始碼",
+    "ctaTitle1": "在你自己的應用程式上",
+    "ctaTitle2": "試試看。",
+    "ctaSub": "免費且開源。原程式始終是裁判，一個開關就能把任何路由切回原程式。",
+    "ctaDocs": "閱讀文件",
+    "installSteps": [
       {
-        "href": "/docs/real-world/json-server",
-        "kind": "json-server · 整個 Node 伺服器",
-        "big": "514/514",
-        "text": "經過 `app lift` 後，HTTP 案例在純 Ruby 執行檔（5.3 MB）上全部一致，回退率 0%。六個單元通過 `gate`。",
-        "rows": [
-          {
-            "k": "閒置記憶體，fixture 資料庫",
-            "v": "74 MB → 3.5 MB"
-          },
-          {
-            "k": "啟動到第一個回應",
-            "v": "85 / 79 ms → 9.9 / 7.9 ms"
-          },
-          {
-            "k": "完整 10,000 篇文章列表，1 個連線",
-            "v": "1.2x",
-            "slow": true
-          }
-        ]
+        "title": "安裝 CLI",
+        "text": "來自 npm 的一個套件。"
       },
       {
-        "href": "/docs/real-world/fuse-js",
-        "kind": "Fuse.js · 字串列表搜尋",
-        "big": "32x",
-        "text": "在 50,000 個字串上單次搜尋更快（91.2 ms → 2.8 ms，Apple M4，10 核心）。3,414/3,414 個已錄製案例一致；360 次搜尋的結果與 Fuse 逐位元組相同。",
-        "rows": [
-          {
-            "k": "10,000 個字串，所有核心",
-            "v": "27 to 30x"
-          },
-          {
-            "k": "1,000 個字串，所有核心",
-            "v": "18x"
-          },
-          {
-            "k": "50,000 個字串，單一核心",
-            "v": "5.3x",
-            "slow": true
-          }
-        ]
+        "title": "註冊到你的代理",
+        "text": "`ruby-anything setup` 把技能和 MCP 伺服器加入 Claude Code、Codex、Cursor、Gemini CLI 和 OpenCode。"
       },
       {
-        "href": "/docs/real-world/vercel-ms",
-        "kind": "vercel/ms · 一個很小的函式庫",
-        "big": "975/975",
-        "text": "案例全部一致，其中 340 個擷取自它自己的 Jest 測試。這是個好的移植，卻不是好的加速目標，而 `bench` 也如實指出這點。",
-        "rows": [
-          {
-            "k": "單次呼叫，以已錄製案例計算",
-            "v": "0.56x",
-            "slow": true
-          },
-          {
-            "k": "批次，parse x100,000，所有核心",
-            "v": "18x"
-          },
-          {
-            "k": "批次，format x100,000，所有核心",
-            "v": "0.8x",
-            "slow": true
-          }
-        ]
+        "title": "檢查你的工具鏈",
+        "text": "`ruby-anything doctor` 檢查 Ruby、Rails 以及原程式需要的執行環境。"
       }
     ],
-    "benchTitle": "json-server 基準測試 · 每秒請求數，第 1 次 / 第 2 次執行 · Apple M4，Node 24.15.0",
-    "benchHead": [
-      "請求（fixture 資料庫）",
-      "Node，1 個連線",
-      "Ruby，1 個連線",
-      "Node，50 個連線",
-      "Ruby，50 個連線"
-    ],
-    "benchPostRow": "POST /comments，10 個連線",
-    "benchNote": "差距較小的情況：單一連線讀取完整 10,000 篇文章列表（1.2x），以及在大型資料庫上寫入（1.1 到 1.2x），因為兩者每次寫入都會重寫整個檔案。[完整表格](/docs/real-world/json-server)",
-    "langsTitle": "語言",
-    "langsDesc": "語言會從儲存庫自動偵測。除了 C、PHP、C# 和 PowerShell 以外，每種語言都支援批次：資料只跨越一次邊界，之後留在 Ruby 中，使用所有核心處理。",
-    "verified": "已驗證",
-    "wholeApps": "整個應用程式",
-    "langMeta": {
-      "typescript": "napi-rs 或 wasm-bindgen。json-server、Fuse.js、vercel/ms、x18n",
-      "python": "PyO3。CPython colorsys：2,400/2,400",
-      "c": "extern \"C\"。glibc 外觀層：1,859/1,859",
-      "go": "cgo 與二進位線路協定。Go path：2,642/2,642",
-      "ruby": "magnus。shellwords：1,617/1,617",
-      "java": "JNI 與二進位線路協定。JDK 外觀層：4,492/4,492"
-    },
-    "sponsorsTitle": "贊助者",
-    "sponsorsDesc": "Ruby Anything 是免費的開源軟體。如果它對你的工作有幫助，請考慮贊助。你的支持能讓開發持續下去。",
-    "companySponsor": "企業贊助者",
-    "domainSponsor": "網域贊助者",
-    "peopleSponsors": "個人贊助者",
-    "buyCoffee": "請我喝杯咖啡",
-    "becomeSponsor": "成為贊助者"
+    "commands": [
+      {
+        "cmd": "ruby-anything go",
+        "tag": "移植",
+        "text": "把遷移推進到下一階段，並為你的代理寫好下一個任務"
+      },
+      {
+        "cmd": "ruby-anything analyze",
+        "tag": "規劃",
+        "text": "路由、範本、分批的函式、相依套件與決策"
+      },
+      {
+        "cmd": "ruby-anything app record",
+        "tag": "錄製",
+        "text": "儲存每個請求的回應以及副作用"
+      },
+      {
+        "cmd": "ruby-anything gate",
+        "tag": "把關",
+        "text": "關卡通過才算完成：所有案例符合，rubocop 和 brakeman 通過"
+      },
+      {
+        "cmd": "ruby-anything app lift",
+        "tag": "上線",
+        "text": "移除代理，留下純 Rails 應用程式"
+      }
+    ]
   }
 }

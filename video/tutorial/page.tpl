@@ -9,10 +9,23 @@
 @font-face{font-family:"Manrope";src:url("assets/fonts/Manrope.ttf") format("truetype");font-weight:200 800}
 @font-face{font-family:"Instrument Serif";src:url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype");font-style:italic}
 @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800}
-:root{--canvas:#F6F6F4;--grid:#ECECE7;--ink:#1B1C1E;--muted:#63656B;--accent:#0E6B5C;--pass:#137A48;--fail:#B4282E;--line:#E2E2DD}
+/* Color-Coded Mechanism merge: warm flat ground, one flat colour per subsystem, accent only for the fault */
+:root{--canvas:#F3F0EA;--neutral:#DDD8CF;--ink:#25282D;--muted:#7A7770;--line:#D6D0C5;
+  --read:#E6B94F;--readD:#9C7A2A;--rew:#79B09F;--rewD:#4A7A6A;--prove:#8A97D4;--proveD:#55609C;--fail:#E8472A;--failD:#A8301B;
+  --sys:#E6B94F;--sysD:#9C7A2A;--accent:var(--sysD)}
 body{margin:0;background:var(--canvas);font-family:"Manrope",sans-serif;color:var(--ink)}
-#root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--canvas);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px}
+#root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--canvas)}
+#legend{right:72px;top:104px;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.lg{display:flex;align-items:center;gap:12px;font:600 22px/1 "Manrope",sans-serif;color:var(--muted);letter-spacing:-.01em}
+.lg i{width:18px;height:18px;border-radius:50%;background:var(--neutral);box-shadow:0 0 0 2px #C9C2B6 inset;display:block}
+.lg small{font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#A39E94}
+#fig{left:72px;top:1030px;font:500 15px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8E897F;height:18px;width:600px}
+#fig span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}
+.lab{position:absolute;opacity:0;white-space:nowrap;font:650 30px/1 "Manrope",sans-serif;color:var(--ink);letter-spacing:-.01em}
+.lab .dot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:12px;vertical-align:2px}
+.lab em{display:block;font:500 15px/1 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 0 0 28px}
+.lead{position:absolute;height:3px;opacity:0;transform-origin:0 50%}
+.pin{position:absolute;opacity:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
 .abs{position:absolute}
 .hud{top:44px;font:500 20px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#4A4C52}
 .hud b{color:var(--accent);font-weight:500}
@@ -21,8 +34,8 @@ body{margin:0;background:var(--canvas);font-family:"Manrope",sans-serif;color:va
 #caps{left:72px;width:1440px;top:104px;height:90px}
 .cap{position:absolute;left:0;right:0;top:0;text-align:left;font:700 54px/1.2 "Manrope",sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .w{display:inline-block;margin:0 .26em 0 0;opacity:0}
-.k{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--accent);letter-spacing:0;font-size:62px}
-#card{left:72px;top:196px;width:1440px;height:816px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 70px rgba(27,28,30,.13);overflow:hidden;opacity:0}
+.k{font-weight:800;color:var(--sysD);letter-spacing:-.02em;box-shadow:inset 0 -14px 0 color-mix(in srgb,var(--sys) 38%,transparent)}
+#card{left:72px;top:196px;width:1440px;height:816px;background:#fff;border:3px solid var(--sysD);border-radius:14px;box-shadow:0 26px 30px -22px rgba(37,40,45,.20);overflow:hidden;opacity:0}
 .bar{height:36px;border-bottom:1px solid #EEEEEA;display:flex;align-items:center;gap:7px;padding:0 16px;background:#fff;position:relative}
 .bar s{width:10px;height:10px;border-radius:50%;background:#DDDDD7;display:block}
 .url{position:absolute;left:500px;top:7px;width:440px;height:22px;border-radius:7px;background:#F1F1EE}
@@ -30,13 +43,15 @@ body{margin:0;background:var(--canvas);font-family:"Manrope",sans-serif;color:va
 #vp{position:absolute;left:0;top:36px;width:1440px;height:780px;overflow:hidden;background:#F6F6F4}
 #cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 #cam img{position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:0}
-.hl{position:absolute;border:3px solid var(--accent);border-radius:10px;background:rgba(14,107,92,.06);opacity:0;box-shadow:0 0 0 6px rgba(14,107,92,.13)}
-.hl.bad{border-color:var(--fail);background:rgba(180,40,46,.06);box-shadow:0 0 0 6px rgba(180,40,46,.14)}
+.hl{position:absolute;border:4px solid var(--sysD);border-radius:10px;background:color-mix(in srgb,var(--sys) 16%,transparent);opacity:0;box-shadow:0 0 0 7px color-mix(in srgb,var(--sys) 45%,transparent);
+  background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--sys) 22%,transparent) 0 2px,transparent 2px 14px)}
+.hl.bad{border-color:var(--failD);background-color:rgba(232,71,42,.12);box-shadow:0 0 0 7px rgba(232,71,42,.40);
+  background-image:repeating-linear-gradient(45deg,rgba(232,71,42,.22) 0 2px,transparent 2px 14px)}
 #cursor{position:absolute;left:0;top:0;width:44px;height:44px;opacity:0}
 #cring{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:4px solid var(--accent);opacity:0}
-#subs{left:72px;width:1440px;top:1022px;height:44px}
-.sub{position:absolute;left:0;right:0;text-align:center;font:500 28px/44px "Manrope",sans-serif;color:var(--ink);opacity:0;white-space:nowrap}
-.sub b{color:var(--accent);font-weight:700}
+#subs{left:720px;width:1130px;top:1018px;height:44px}
+.sub{position:absolute;left:0;right:0;text-align:right;font:500 26px/44px "Manrope",sans-serif;color:var(--ink);opacity:0;white-space:nowrap}
+.sub b{color:var(--ink);font-weight:800}
 /* ---- guide bot */
 #bot{left:1560px;top:580px;transform:scale(.88);transform-origin:50% 100%;width:330px;height:440px}
 #bubble{position:absolute;left:10px;top:0;width:310px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-sizing:border-box;box-shadow:0 14px 34px rgba(27,28,30,.10);opacity:0}
@@ -69,6 +84,12 @@ body{margin:0;background:var(--canvas);font-family:"Manrope",sans-serif;color:va
   <div class="abs hud" id="hudR" data-layout-ignore>Record · Rewrite · Prove</div>
   <div class="abs" id="hudline"></div>
   <div class="abs" id="caps"></div>
+  <div class="abs" id="legend" data-layout-ignore>
+    <div class="lg" id="lgread"><small>sys 1</small>Read &amp; record<i></i></div>
+    <div class="lg" id="lgrew"><small>sys 2</small>Rewrite<i></i></div>
+    <div class="lg" id="lgprove"><small>sys 3</small>Prove &amp; ship<i></i></div>
+  </div>
+  <div class="abs" id="fig" data-layout-ignore></div>
 
   <div class="abs" id="card">
     <div class="bar"><s></s><s></s><s></s><div class="url" id="url" data-layout-ignore></div></div>
@@ -76,7 +97,7 @@ body{margin:0;background:var(--canvas);font-family:"Manrope",sans-serif;color:va
       __IMGS__
       <div id="overlays"></div>
       <div id="cring"></div>
-      <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2.5l15.5 8.6-7 1.9-3.6 6.9z" fill="#1B1C1E" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2.5l15.5 8.6-7 1.9-3.6 6.9z" fill="#25282D" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
     </div></div>
   </div>
 
@@ -93,19 +114,19 @@ body{margin:0;background:var(--canvas);font-family:"Manrope",sans-serif;color:va
     <div id="bubble"><div class="n" id="bstep"></div><div class="t" id="btxt"></div></div>
     <svg id="botsvg" viewBox="0 0 220 280">
       <g id="botAll">
-        <ellipse cx="110" cy="272" rx="62" ry="7" fill="#1B1C1E" opacity=".08"/>
-        <g id="antenna"><line x1="110" y1="38" x2="110" y2="14" stroke="#1B1C1E" stroke-width="4" stroke-linecap="round"/><circle id="ant" cx="110" cy="11" r="8" fill="#0E6B5C"/></g>
-        <g id="armL" style="transform-origin:42px 176px"><rect x="18" y="168" width="26" height="62" rx="13" fill="#fff" stroke="#1B1C1E" stroke-width="4"/></g>
-        <g id="armR" style="transform-origin:178px 176px"><rect x="176" y="168" width="26" height="62" rx="13" fill="#fff" stroke="#1B1C1E" stroke-width="4"/></g>
-        <rect x="46" y="158" width="128" height="96" rx="26" fill="#fff" stroke="#1B1C1E" stroke-width="4"/>
-        <rect x="88" y="190" width="44" height="30" rx="8" fill="#E2F1ED"/>
-        <path d="M100 205h20" stroke="#0E6B5C" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="110" cy="272" rx="62" ry="7" fill="#25282D" opacity=".08"/>
+        <g id="antenna"><line x1="110" y1="38" x2="110" y2="14" stroke="#25282D" stroke-width="4" stroke-linecap="round"/><circle id="ant" cx="110" cy="11" r="8" style="fill:var(--sysD)"/></g>
+        <g id="armL" style="transform-origin:42px 176px"><rect x="18" y="168" width="26" height="62" rx="13" fill="#fff" stroke="#25282D" stroke-width="4"/></g>
+        <g id="armR" style="transform-origin:178px 176px"><rect x="176" y="168" width="26" height="62" rx="13" fill="#fff" stroke="#25282D" stroke-width="4"/></g>
+        <rect x="46" y="158" width="128" height="96" rx="26" fill="#fff" stroke="#25282D" stroke-width="4"/>
+        <rect x="88" y="190" width="44" height="30" rx="8" style="fill:color-mix(in srgb,var(--sys) 30%,#fff)"/>
+        <path d="M100 205h20" style="stroke:var(--sysD)" stroke-width="4" stroke-linecap="round"/>
         <g id="head">
-          <rect x="30" y="38" width="160" height="118" rx="34" fill="#fff" stroke="#1B1C1E" stroke-width="4"/>
-          <rect x="46" y="54" width="128" height="86" rx="22" fill="#1B1C1E"/>
-          <rect id="eyeL" x="72" y="76" width="20" height="26" rx="10" fill="#3CC6A8" style="transform-origin:82px 89px"/>
-          <rect id="eyeR" x="128" y="76" width="20" height="26" rx="10" fill="#3CC6A8" style="transform-origin:138px 89px"/>
-          <rect id="mouth" x="94" y="112" width="32" height="12" rx="6" fill="#3CC6A8" style="transform-origin:110px 118px"/>
+          <rect x="30" y="38" width="160" height="118" rx="34" fill="#fff" stroke="#25282D" stroke-width="4"/>
+          <rect x="46" y="54" width="128" height="86" rx="22" fill="#25282D"/>
+          <rect id="eyeL" x="72" y="76" width="20" height="26" rx="10" style="fill:var(--sys);transform-origin:82px 89px"/>
+          <rect id="eyeR" x="128" y="76" width="20" height="26" rx="10" style="fill:var(--sys);transform-origin:138px 89px"/>
+          <rect id="mouth" x="94" y="112" width="32" height="12" rx="6" style="fill:var(--sys);transform-origin:110px 118px"/>
         </g>
       </g>
     </svg>
@@ -180,6 +201,47 @@ function hl(t, box, d, pad = 8, bad = false) {
 const card = $('#card');
 function cardIn(t) { tl.fromTo(card, { opacity: 0, y: 40, scale: 0.97, filter: 'blur(8px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.8, ease: E }, t); }
 
+
+// ---------- colour-coded systems (Color-Coded Mechanism merge)
+const SYS = { read: ['#E6B94F', '#9C7A2A'], rew: ['#79B09F', '#4A7A6A'], prove: ['#8A97D4', '#55609C'] };
+const root = $('#root');
+function sys(t, k, d = 0.6) {
+  tl.to(root, { '--sys': SYS[k][0], '--sysD': SYS[k][1], duration: d, ease: 'power1.inOut' }, t);
+  Object.keys(SYS).forEach(o => {   // focus mode: only the active system keeps its colour
+    const on = o === k;
+    tl.to('#lg' + o + ' i', { backgroundColor: on ? SYS[o][0] : '#DDD8CF', boxShadow: '0 0 0 2px ' + (on ? SYS[o][1] : '#C9C2B6') + ' inset', scale: on ? 1.25 : 1, duration: 0.4 }, t);
+    tl.to('#lg' + o, { color: on ? '#25282D' : '#A39E94', duration: 0.4 }, t);
+  });
+}
+function lab(t, box, name, line, d, side = 'r', bad = false) {
+  const col = bad ? ['#E8472A', '#A8301B'] : null;
+  const ax = side === 'r' ? box.x + box.w + 8 : box.x - 8, ay = box.y + Math.min(40, box.h / 2);
+  const len = 90, lx = side === 'r' ? ax : ax - len;
+  const pin = document.createElement('div'); pin.className = 'pin'; Object.assign(pin.style, { left: ax + 'px', top: ay + 'px', background: col ? col[1] : 'var(--sysD)' });
+  const ld = document.createElement('div'); ld.className = 'lead'; Object.assign(ld.style, { left: lx + 'px', top: ay - 1.5 + 'px', width: len + 'px', background: col ? col[1] : 'var(--sysD)', transformOrigin: side === 'r' ? '0 50%' : '100% 50%' });
+  const lb = document.createElement('div'); lb.className = 'lab';
+  lb.innerHTML = '<span class="dot" style="background:' + (col ? col[0] : 'var(--sys)') + ';box-shadow:0 0 0 2px ' + (col ? col[1] : 'var(--sysD)') + ' inset"></span>' + name + (line ? '<em>' + line + '</em>' : '');
+  Object.assign(lb.style, { top: ay - 16 + 'px', background: 'rgba(243,240,234,.94)', padding: '12px 16px', borderRadius: '8px' });
+  if (side === 'r') lb.style.left = ax + len + 6 + 'px'; else lb.style.right = (1920 - (ax - len - 6)) + 'px';
+  if (side === 'u' || side === 'd') {   // vertical leader, label above / below the part
+    const px = box.x + 40, py = side === 'u' ? box.y - 8 : box.y + box.h + 8, L = 46;
+    Object.assign(pin.style, { left: px + 'px', top: py + 'px' });
+    Object.assign(ld.style, { left: px - 1.5 + 'px', top: (side === 'u' ? py - L : py) + 'px', width: '3px', height: L + 'px', transformOrigin: side === 'u' ? '50% 100%' : '50% 0' });
+    lb.style.left = px - 24 + 'px'; lb.style.right = ''; lb.style.top = (side === 'u' ? py - L - 78 : py + L) + 'px';
+    ov.append(ld, pin, lb);
+    tl.fromTo(pin, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: 'back.out(3)', immediateRender: false }, t);
+    tl.fromTo(ld, { scaleY: 0, opacity: 1 }, { scaleY: 1, opacity: 1, duration: 0.35, ease: E, immediateRender: false }, t + 0.1);
+    tl.fromTo(lb, { opacity: 0, y: side === 'u' ? 12 : -12 }, { opacity: 1, y: 0, duration: 0.4, ease: E, immediateRender: false }, t + 0.3);
+    tl.to([pin, ld, lb], { opacity: 0, duration: 0.3 }, t + d);
+    return;
+  }
+  ov.append(ld, pin, lb);
+  tl.fromTo(pin, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: 'back.out(3)', immediateRender: false }, t);
+  tl.fromTo(ld, { scaleX: 0, opacity: 1 }, { scaleX: 1, opacity: 1, duration: 0.35, ease: E, immediateRender: false }, t + 0.1);
+  tl.fromTo(lb, { opacity: 0, x: side === 'r' ? -14 : 14 }, { opacity: 1, x: 0, duration: 0.4, ease: E, immediateRender: false }, t + 0.3);
+  tl.to([pin, ld, lb], { opacity: 0, duration: 0.3 }, t + d);
+}
+
 // ---------- bot
 const DUR = D.total;
 tl.fromTo('#bot', { y: 30 }, { y: 0, duration: 0.7, ease: 'back.out(1.6)' }, 0.1);
@@ -237,7 +299,7 @@ hl(S('s2') + 0.4, { x: B.detect.x + 10, y: B.detect.y + 50, w: 560, h: 60 }, 6.5
 tl.fromTo('#counter', { opacity: 0, y: 30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: E }, W('11', S('s2')) - 0.5);
 const cnt = { v: 0 };
 tl.to(cnt, { v: 11, duration: 0.9, ease: 'power2.out', onUpdate: () => { $('#cnum').textContent = Math.round(cnt.v); } }, W('11', S('s2')) - 0.3);
-tl.to('#counter .row', { color: '#1B1C1E', duration: 0.3 }, W('everything', S('s2')));
+tl.to('#counter .row', { color: '#25282D', duration: 0.3 }, W('everything', S('s2')));
 tl.fromTo('#counter .row i', { backgroundColor: 'rgba(14,107,92,0)' }, { backgroundColor: 'rgba(14,107,92,0.18)', duration: 0.4, yoyo: true, repeat: 3 }, W('everything', S('s2')) + 0.2);
 focus(W('everything', S('s2')) - 0.2, { x: B.detect.x + 400, y: B.detect.y, w: 900, h: B.detect.h }, 1.3, 1.2);
 tl.to('#counter', { opacity: 0, y: -20, duration: 0.4 }, S('s3') - 0.4);
@@ -295,14 +357,27 @@ focus(S('s10') - 0.2, null, 1, 1.4);
 tl.to(card, { y: -110, scale: 0.46, transformOrigin: '50% 0%', duration: 1.1, ease: 'power3.inOut' }, S('s10') + 0.2);
 reveal(words($('#end1'), 'Prove *every* change.'), S('s10') + 1.6, 0.25);
 const rec = $('#recap');
-[['01', 'Record'], ['02', 'Rewrite'], ['03', 'Prove'], ['04', 'Ship']].forEach(([n, l], i) => {
-  const c = document.createElement('div'); c.className = 'chip'; c.innerHTML = '<em data-layout-ignore>' + n + '</em>' + l; rec.appendChild(c);
+[['01', 'Record', 'read'], ['02', 'Rewrite', 'rew'], ['03', 'Prove', 'prove'], ['04', 'Ship', 'prove']].forEach(([n, l, k], i) => {
+  const c = document.createElement('div'); c.className = 'chip'; c.style.border = '3px solid ' + SYS[k][1]; c.innerHTML = '<span style="width:18px;height:18px;border-radius:50%;background:' + SYS[k][0] + ';box-shadow:0 0 0 2px ' + SYS[k][1] + ' inset"></span><em data-layout-ignore style="color:' + SYS[k][1] + '">' + n + '</em>' + l; rec.appendChild(c);
   tl.fromTo(c, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, W(l.toLowerCase(), S('s10')));
 });
 tl.fromTo('#cmd', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, S('s10') + 2.6);
 wave(S('s10') + 3.2);
 
 
+
+
+// ---------- colour logic per scene + leader labels
+sys(0, 'read', 0.01);
+sys(S('s5') - 0.3, 'rew'); sys(S('s8') - 0.3, 'prove');
+tl.to(root, { '--sys': '#E8472A', '--sysD': '#A8301B', duration: 0.25 }, W('minus', S('s7')) - 0.3);   // the fault takes the accent
+tl.to(root, { '--sys': SYS.rew[0], '--sysD': SYS.rew[1], duration: 0.5 }, W('fix', S('s7')));
+stack($('#fig'), D.figs);
+lab(S('s1') + 1.6, { x: B.detect.x + 10, y: B.detect.y + 50, w: 440, h: 120 }, 'Detected stack', 'languages · frameworks', 2.6, 'd');
+lab(W('waves', S('s3')) + 0.7, B.wave2, 'Wave 2', 'calls wave 1 helpers', 3.0, 'u');
+lab(W('generated', S('s4')), { x: B.recording.x + 10, y: B.recording.y + 520, w: B.recording.w - 20, h: 300 }, 'Edge cases', 'generated · run twice', 2.4, 'u');
+lab(W('minus', S('s7')) + 0.2, B.diff, 'Behaviour changed', 'expected raise · got -1', 2.8, 'd', true);
+lab(W('raise', S('s8')) + 0.2, { x: B.gate.x + 10, y: B.gate.y + 140, w: B.gate.w - 20, h: 190 }, 'Gate checks', 'raise · warnings · size', 2.2, 'd');
 
 // ---------- in-shot accents (deliver gate: real motion inside shots, ~1 per scene)
 focus(S('s1') + 2.6, { x: B.detect.x, y: B.detect.y + 40, w: 520, h: 120 }, 1.9, 0.3);

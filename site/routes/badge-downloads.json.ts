@@ -5,15 +5,6 @@ const DAY = 86_400_000
 
 const day = (t: number) => new Date(t).toISOString().slice(0, 10)
 
-async function cratesTotal(): Promise<number> {
-  const res = await fetch('https://crates.io/api/v1/crates/ruby-anything', {
-    headers: { 'User-Agent': 'ruby-anything.vercel.app downloads badge (https://ruby-anything.vercel.app)' },
-  })
-  if (!res.ok) throw new Error(`crates.io ${res.status}`)
-  const body = (await res.json()) as { crate: { downloads: number } }
-  return body.crate.downloads
-}
-
 async function npmTotal(): Promise<number> {
   let total = 0
   const end = Date.now()
@@ -34,12 +25,12 @@ export function compact(n: number): string {
 
 export const GET = defineHandler(async (c) => {
   try {
-    const [crates, npm] = await Promise.all([cratesTotal(), npmTotal()])
+    const npm = await npmTotal()
     c.header('Cache-Control', 'public, max-age=3600')
     return c.json({
       schemaVersion: 1,
       label: 'downloads',
-      message: compact(crates + npm),
+      message: compact(npm),
       labelColor: '111111',
       color: 'b34a1a',
     })

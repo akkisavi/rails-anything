@@ -1,18 +1,18 @@
 {
   "meta": {
-    "title": "Бүкіл қолданбаңызды Ruby тілінде бөлік-бөлігімен қайта жазыңыз",
-    "description": "Қолданбаңызды Ruby тілінде бөлік-бөлігімен қайта жазыңыз, әр қадамда түпнұсқамен салыстырып тексеріледі. TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, PowerShell және C# тіліндегі CLI-лар, серверлер мен кітапханалар."
+    "title": "Қолданбаңызды Rails-ке бөлік-бөлігімен көшіріңіз",
+    "description": "Қолданбаңызды Ruby on Rails-ке бөлік-бөлігімен көшіріңіз, әр қадамда түпнұсқамен тексеріледі. TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust және Swift тілдерінен."
   },
   "ui": {
     "docs": "Құжаттама",
     "languages": "Тілдер",
-    "realWorld": "Нақты порттар",
+    "realWorld": "Тұтас қолданбалар",
     "searchButton": "Құжаттамадан іздеу…",
     "searchDocs": "Құжаттамадан іздеу",
     "searchPlaceholder": "Іздеу: record, known-diffs, front door…",
-    "searchQuery": "Іздеу сұранысы",
+    "searchQuery": "Іздеу сұрауы",
     "searchEmpty": "Барлық құжаттама беттерінен іздеу үшін теріңіз.",
-    "searchNone": "Сәйкес бет табылмады.",
+    "searchNone": "Сәйкес бет жоқ.",
     "openMenu": "Мәзірді ашу",
     "closeMenu": "Мәзірді жабу",
     "menu": "Мәзір",
@@ -26,255 +26,238 @@
     "pager": "Алдыңғы және келесі бет",
     "breadcrumb": "Навигация жолы",
     "themeDark": "Қараңғы",
-    "themeLight": "Ашық",
+    "themeLight": "Жарық",
     "themeSystem": "Жүйелік",
     "theme": "Тақырып",
-    "themeSwitch": "Ауыстыру:",
+    "themeSwitch": "Ауысу",
     "copy": "Көшіру",
     "copied": "Көшірілді",
     "copyInstall": "Орнату командаларын көшіру",
     "installWith": "Орнату құралы",
     "skip": "Мазмұнға өту",
-    "legal": "MIT лицензиясы. Репозиторийіңіздегі порттар мен генерацияланған код сіздікі. Тәуелсіз жоба, Ruby Project немесе Ruby Foundation ұйымдарымен байланысты емес және олар тарапынан мақұлданбаған. «Ruby» Ruby Foundation ұйымының сауда белгісі.",
+    "legal": "MIT лицензиясы. Репозиторийіңіздегі порттар мен жасалған код сіздікі. Сайт дизайны Erkam Yaman-ның rust-anything жобасынан бейімделген (MIT).",
     "quickStart": "Жылдам бастау",
-    "cliReference": "CLI анықтамалығы",
+    "footerTagline": "Қолданбаңызды Rails-ке көшіріңіз, әр қадамда түпнұсқамен тексеріледі.",
+    "footerProduct": "Өнім",
+    "footerProject": "Жоба",
+    "footerCommunity": "Қауымдастық",
+    "footerLanguages": "Тілдер",
+    "footerPorts": "Тұтас қолданбалар",
+    "footerChangelog": "Өзгерістер журналы",
+    "footerDecisions": "Дизайн шешімдері",
+    "footerLicense": "MIT",
+    "footerEmail": "Бізге жазыңыз",
+    "cliReference": "CLI анықтамасы",
     "issues": "Issues",
-    "status": "Күйі",
-    "sponsor": "Демеу",
+    "status": "Жиі қойылатын сұрақтар",
+    "sponsor": "Демеушілік",
     "madeBy": "Авторы"
   },
   "nav": {
     "groups": {
       "introduction": "Кіріспе",
-      "concepts": "Негізгі ұғымдар",
+      "concepts": "Ұғымдар",
+      "wholeApps": "Тұтас қолданбалар",
       "languages": "Тілдер",
-      "wholeApps": "Бүкіл қолданбалар",
-      "reference": "Анықтамалық",
-      "realWorld": "Нақты порттар",
+      "reference": "Анықтама",
       "project": "Жоба"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "ruby-anything деген не",
+      "/docs/introduction/what-is-ruby-anything": "Ruby Anything дегеніміз не",
       "/docs/introduction/quick-start": "Жылдам бастау",
       "/docs/introduction/install": "Орнату",
-      "/docs/introduction/agents": "Агентті баптау",
+      "/docs/introduction/agents": "Агентіңізді баптаңыз",
       "/docs/introduction/doctor": "Doctor",
       "/docs/concepts/the-loop": "Цикл",
-      "/docs/concepts/analyze": "Профайлдау және талдау",
-      "/docs/concepts/bridge": "Bridge",
+      "/docs/concepts/analyze": "Талдау",
+      "/docs/concepts/bridge": "Көпір",
       "/docs/concepts/record": "Жазып алу",
-      "/docs/concepts/port": "Порт",
-      "/docs/concepts/diff": "Diff және known diffs",
-      "/docs/concepts/bench": "Bench",
-      "/docs/concepts/shadow": "Shadow",
+      "/docs/concepts/diff": "Diff, белгілі айырмашылықтар және ауытқу",
       "/docs/concepts/gate": "Gate",
-      "/docs/concepts/coverage": "Қамту",
-      "/docs/concepts/batches": "Batch-тар және hot path-тар",
-      "/docs/concepts/float-tolerance": "Float рұқсат ауытқуы",
-      "/docs/concepts/limits": "Ол нені ұстай алмайды",
-      "/docs/languages/overview": "Шолу",
-      "/docs/languages/typescript": "TypeScript/JavaScript",
-      "/docs/languages/python": "Python",
-      "/docs/languages/c": "C",
-      "/docs/languages/go": "Go",
-      "/docs/languages/ruby": "Ruby",
-      "/docs/languages/java": "Java",
-      "/docs/languages/php": "PHP",
-      "/docs/languages/csharp": "C#",
-      "/docs/whole-apps/overview": "Бүкіл қолданбаны порттау",
+      "/docs/concepts/rules": "Ережелер",
+      "/docs/concepts/limits": "Нені ұстай алмайды",
+      "/docs/whole-apps/overview": "Тұтас қолданбаны порттау",
       "/docs/whole-apps/record-replay": "Жазып алу және қайта ойнату",
       "/docs/whole-apps/front-door": "Front door және wire",
-      "/docs/whole-apps/lift": "Lift",
-      "/docs/whole-apps/servers": "Серверлер",
-      "/docs/whole-apps/libraries": "Кітапханалар",
+      "/docs/whole-apps/frontend": "Frontend",
+      "/docs/whole-apps/lift": "Lift және ауысу",
+      "/docs/languages/overview": "Шолу",
+      "/docs/languages/typescript": "TypeScript және JavaScript",
+      "/docs/languages/python": "Python",
+      "/docs/languages/go": "Go",
+      "/docs/languages/java": "Java және Spring Boot",
+      "/docs/languages/kotlin": "Kotlin",
+      "/docs/languages/csharp": "C# және ASP.NET Core",
+      "/docs/languages/php": "PHP және Laravel",
+      "/docs/languages/rust": "Rust",
+      "/docs/languages/swift": "Swift",
       "/docs/reference/cli": "CLI",
       "/docs/reference/mcp-tools": "MCP құралдары",
-      "/docs/real-world/overview": "Шолу",
-      "/docs/real-world/json-server": "json-server",
-      "/docs/real-world/fuse-js": "Fuse.js",
-      "/docs/real-world/vercel-ms": "vercel/ms",
-      "/docs/real-world/x18n": "x18n",
-      "/docs/real-world/six-languages": "Алты тіл",
-      "/docs/real-world/fixtures": "Fixture-лер және статикалық іске қосулар",
-      "/docs/project/status": "Күйі",
+      "/docs/reference/ci": "CI",
       "/docs/project/faq": "Жиі қойылатын сұрақтар",
       "/docs/project/contributing": "Үлес қосу"
     }
   },
   "hero": {
-    "title1": "Қолданбаңызды Ruby тілінде қайта жазыңыз.",
-    "title2": "Оның дәл солай жұмыс істейтінін дәлелдеңіз.",
-    "sub": "Ruby Anything кодыңыздың не істейтінін жазып алады, содан кейін әр жазылған кейсті Ruby портына қарсы қайта ойнатады. Ruby кодын агентіңіз жазады. Нәтижелер сәйкес келмейінше, ештеңе шығарылмайды.",
-    "cta": "Жылдам бастауды оқу",
-    "source": "Бастапқы код GitHub-та",
+    "title1": "Қолданбаңызды Rails-ке көшіріңіз.",
+    "title2": "Дәл солай жұмыс істейтінін дәлелдеңіз.",
+    "sub": "Ruby Anything қолданбаңыздың не істейтінін жазып алады, содан кейін әрбір жазылған сұрау мен шақыруды Rails портында қайта ойнатады. Ruby кодын агентіңіз жазады. Нәтижелер сәйкес келмейінше ештеңе шығарылмайды.",
+    "cta": "Жылдам бастауды оқыңыз",
+    "source": "GitHub-тағы бастапқы код",
+    "discord": "Discord-қа қосылыңыз",
     "sourceLanguage": "Бастапқы тіл",
-    "bridge": "bridge",
-    "verified": "Тексерілген {lang} порты, {what}: {count} жазылған кейс сәйкес келеді",
-    "wholeApp": "{lang} қолданбалары бүгін-ақ түпнұсқаға қарсы жазып алынып, қайта ойнатылады, front door-дан бастап ішке қарай."
+    "bridge": "Rails",
+    "verified": "{lang} маршруты front door артында Rails-ке ауысады. Қайта ойнату: {count}",
+    "tested": "{lang} қолданбалары HTTP немесе CLI арқылы жазылады.",
+    "agentLabel": "Немесе мұны кодтау агентіңізге қойыңыз",
+    "agentPrompt": "Ruby Anything-ті npm i -g ruby-anything арқылы орнат, содан кейін ruby-anything setup іске қос. ruby-anything go -- <осы қолданбаны іске қосатын команда> іске қос және ruby-anything gate --app өткенше портты аяқта.",
+    "copy": "Көшіру",
+    "copied": "Көшірілді"
   },
   "home": {
     "stats": [
       {
-        "v": "32",
-        "unit": "x",
-        "k": "Fuse.js іздеуі, 50,000 жолдағы бір сұранысқа, Apple M4, 10 ядро"
-      },
-      {
-        "v": "3.5",
-        "unit": "MB",
-        "k": "lift-тен кейінгі json-server бос тұрғандағы жады, Node-тағы 74 MB-тан"
-      },
-      {
-        "v": "514/514",
-        "unit": "",
-        "k": "таза Ruby бинарлық файлында сәйкес келетін json-server HTTP кейстері"
-      },
-      {
         "v": "10",
         "unit": "",
-        "k": "languages: eight with verified ports, Kotlin and PowerShell tested end to end"
+        "k": "бастапқы тіл: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust және Swift"
+      },
+      {
+        "v": "5",
+        "unit": "",
+        "k": "кодтау агенті бір командамен бапталады: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+      },
+      {
+        "v": "100",
+        "unit": "%",
+        "k": "жазылған жағдайлар бөлік gate-тен өтпес бұрын сәйкес келуі керек"
+      },
+      {
+        "v": "0",
+        "unit": "%",
+        "k": "түпнұсқаға қайту, содан кейін app lift таза Rails қолданбасын қалдырады"
       }
     ],
     "installTitle": "Орнату",
-    "installDesc": "CLI-ды орнатыңыз, содан кейін MCP серверді және workflow skill-ін Claude Code, Codex, Cursor және Gemini CLI ішінде тіркеңіз.",
-    "installNote": "macOS, Linux және Windows үшін дайын бинарлық файлдар әр [GitHub release]({releases}) бетінде.",
-    "agentPrompt": "Ruby Anything орнат: `cargo install ruby-anything`, содан кейін `ruby-anything setup` іске қос.",
+    "installDesc": "CLI-ді орнатыңыз, содан кейін skill пен MCP серверін Claude Code, Codex, Cursor, Gemini CLI және OpenCode-қа қосыңыз.",
+    "installNote": "Жазып алу түпнұсқаның нақты кодын іске қосады. Көшірмемен, сынақ дерекқорымен жұмыс істеңіз (`--db-reset \"<command>\"`).",
+    "agentPrompt": "Ruby Anything-ті орнат: `npm install -g ruby-anything`, содан кейін `ruby-anything setup` іске қос.",
     "agentRestart": "Сені қашан қайта іске қосу керектігін айт.",
-    "loopTitle": "Порт қалай жасалады",
-    "loopDesc": "Түпнұсқа ақиқаттың көзі болып қала береді. Ruby Anything кодты аудармайды: ол агент болжай алмайтын нәрселерді және порттың қашан дайын екенін айтатын gate-ті береді.",
+    "loopTitle": "Порт қалай аяқталады",
+    "loopDesc": "Түпнұсқа ақиқат көзі болып қала береді. Ruby Anything кодты аудармайды: ол мінез-құлықты жазып алады, қолданбаны Rails front door артында жұмыс күйінде ұстайды, ал gate әр бөліктің қашан дайын екенін айтады.",
     "steps": [
       {
         "title": "Жазып алу",
-        "text": "`record` түпнұсқаны генерацияланған шеткі кейстерде, семантикалық тұзақтарда және өз кірістеріңізде іске қосып, оның не қайтаратынын немесе не лақтыратынын сақтайды."
+        "text": "`app record` әрбір HTTP сұрауының жауабын сақтайды: статус, бағыттаулар, JSON және бет мәтіні. Әр сұрау екі рет орындалады, сондықтан өзгермелі мәндер үлгі таңбасына айналады."
       },
       {
-        "title": "Порттау",
-        "text": "`bridge` Ruby crate-ін және wrapper-ді генерациялайды, сондықтан шақырушылар түпнұсқа API-ді сақтайды. Ruby кодын сіз немесе агентіңіз жазады."
+        "title": "Порт",
+        "text": "`app front-door` Rails-ті түпнұсқаның алдына қояды және әлі порттталмағандарды прокси арқылы жібереді. Агентіңіз бір уақытта бір маршрутты немесе бірлікті порттайды."
       },
       {
         "title": "Тексеру",
-        "text": "`diff` әр жазылған кейсті Ruby-қа қарсы қайта ойнатады, және барлығы сәйкес келіп, `gate` өтпейінше ештеңе шығарылмайды."
+        "text": "`diff` әрбір жазылған жағдайды Rails портында қайта ойнатады, және бәрі сәйкес келіп `gate` өтпейінше ештеңе алға жылжымайды."
       },
       {
         "title": "Lift",
-        "text": "Қайта ойнату fallback-сіз өтіп, әр бірлік gate-тен өткенде, `app lift` оны таза Ruby қолданбасына айналдырады. Түпнұсқаға ешқашан қол тигізілмейді."
+        "text": "`app replay` 100%-да тұрып, қайту деңгейі нөлге жеткенде, `app lift` проксиді алып тастап, таза Rails қолданбасын қалдырады."
       }
     ],
-    "vizSameApi": "сол API",
-    "vizCheck": "Fuse.js кейстері сәйкес, алғашқы құрастыру",
-    "vizGate": "gate өтеді",
-    "vizLift": "json-server fallback, 514/514 өтіп жатыр",
-    "vizLiftSteps": [
-      "front door",
-      "оқулар қосылды",
-      "әр маршрут"
+    "howTabs": [
+      "Жазып алу",
+      "Порт",
+      "Тексеру",
+      "Lift"
+    ],
+    "howYourCode": "Сіздің қолданбаңыз",
+    "howYourCodeSub": "Node, Python, Go, Java, PHP және басқалар",
+    "howPort": "Rails 8 қолданбасы",
+    "howPortSub": "Hotwire, Tailwind, daisyUI",
+    "howDocs": "Толығырақ оқыңыз",
+    "howBullets": [
+      [
+        "Әрбір HTTP жауабын немесе CLI шығысын жазып алады",
+        "Өз тест жинағыңызды жағдайларға айналдырады",
+        "Шығыс HTTP, электрондық пошта және DB жолдарын ұстайды"
+      ],
+      [
+        "Tailwind және daisyUI-мен rails new іске қосады",
+        "Порттталмаған маршруттарды түпнұсқаға прокси арқылы жібереді",
+        "Әр маршруттың өшіру ауыстырғышы бар"
+      ],
+      [
+        "Әрбір жазылған жағдайды қайта ойнатады",
+        "Беттер көрінетін мәтін бойынша, JSON дәл салыстырылады",
+        "Gate stub-тарды және қойылған жауаптарды бұғаттайды"
+      ],
+      [
+        "Қайта ойнату 100%-да қалады",
+        "Қайту деңгейі нөлге түседі",
+        "Прокси кетеді; таза Rails қалады"
+      ]
+    ],
+    "howExample": [
+      "ruby-anything app record . --http -- npm start",
+      "ruby-anything app wire . orders",
+      "ruby-anything gate . --app",
+      "ruby-anything app lift ."
     ],
     "demoTitle": "Жазба нені ұстайды",
-    "demoDesc": "x18n-нің `fuzzyScore` функциясының Ruby `char` бойынша индекстелген алғашқы порты. Ол қарапайым тесттерден өтті, бірақ `diff`-тен құлады.",
+    "demoDesc": "Мысал: төлем маршрутының алғашқы порты түбіртек хатын жіберуді ұмытты. Бет дұрыс көрінді, бірақ қайта ойнату сәтсіз болды.",
     "demoComments": {
-      "profile": "# уақыт қайда кетеді және оны кім шақырады",
-      "write": "# src/port.rs жазыңыз (немесе агентіңізге тапсырыңыз), содан кейін:",
-      "first": "# diff, алғашқы порт",
-      "matchLine": "198/200 кейс сәйкес келеді",
-      "why": "# JS indexOf UTF-16 код бірліктерін санайды,\n# сондықтан эмодзи екі позиция алады.",
-      "fixed": "# генерацияланған utf16 көмекшілерімен:\n# 2000/2000 кейс, және gate өтеді"
+      "record": "# түпнұсқаны жазып ал, жанама әсерлерімен бірге",
+      "port": "# агентіңіз маршрутты порттайды, содан кейін:",
+      "first": "# қайта ойнату, алғашқы порт",
+      "matchLine": "POST /checkout: статус пен бет мәтіні сәйкес",
+      "why": "# түпнұсқа бір хат жіберді;\n# Rails порты ешқайсысын жібермеді.",
+      "fixed": "# агент mailer қосқаннан кейін:\n# барлық жағдай сәйкес, gate өтеді"
     },
-    "portsTitle": "Нақты жобаларда өлшенген",
-    "portsDesc": "Әр санның алдымен нәтижелердің бірдей екенін тексеретін бенчмаркы бар. Баяу кейстер де көрсетілген: әр кішкентай функция үшін Ruby-ты бір рет шақыру әдетте JIT-тен баяуырақ.",
-    "ports": [
+    "langsTitle": "Тілдер",
+    "langsDesc": "Тіл мен framework репозиторийден анықталады. `analyze` маршруттарды, үлгілерді және функцияларды толқындар бойынша, ал әрбір тәуелділікті оның Rails баламасымен тізімдейді.",
+    "source": "Бастапқы",
+    "ctaTitle1": "Байқап көріңіз",
+    "ctaTitle2": "өз қолданбаңызда.",
+    "ctaSub": "Тегін және ашық бастапқы кодты. Түпнұсқаңыз төреші болып қалады, ал бір ауыстырғыш кез келген маршрутты оған қайтарады.",
+    "ctaDocs": "Құжаттаманы оқыңыз",
+    "installSteps": [
       {
-        "href": "/docs/real-world/json-server",
-        "kind": "json-server · бүкіл Node сервері",
-        "big": "514/514",
-        "text": "`app lift`-тен кейін таза Ruby бинарлық файлында (5.3 MB) HTTP кейстері сәйкес келеді, 0% fallback. Алты бірлік `gate`-тен өтеді.",
-        "rows": [
-          {
-            "k": "Бос тұрғандағы жады, fixture дерекқоры",
-            "v": "74 MB → 3.5 MB"
-          },
-          {
-            "k": "Іске қосудан алғашқы жауапқа дейін",
-            "v": "85 / 79 ms → 9.9 / 7.9 ms"
-          },
-          {
-            "k": "10,000 жазбаның толық тізімі, 1 қосылым",
-            "v": "1.2x",
-            "slow": true
-          }
-        ]
+        "title": "CLI-ді орнатыңыз",
+        "text": "npm-нен бір пакет."
       },
       {
-        "href": "/docs/real-world/fuse-js",
-        "kind": "Fuse.js · жолдар тізімінен іздеу",
-        "big": "32x",
-        "text": "50,000 жолда бір сұранысқа жылдамырақ (91.2 ms → 2.8 ms, Apple M4, 10 ядро). 3,414/3,414 жазылған кейс сәйкес келеді; 360 іздеуде нәтижелер Fuse-пен байт деңгейінде бірдей.",
-        "rows": [
-          {
-            "k": "10,000 жол, барлық ядро",
-            "v": "27-ден 30x-ке дейін"
-          },
-          {
-            "k": "1,000 жол, барлық ядро",
-            "v": "18x"
-          },
-          {
-            "k": "50,000 жол, бір ядро",
-            "v": "5.3x",
-            "slow": true
-          }
-        ]
+        "title": "Оны агентіңізге тіркеңіз",
+        "text": "`ruby-anything setup` skill пен MCP серверін Claude Code, Codex, Cursor, Gemini CLI және OpenCode-қа қосады."
       },
       {
-        "href": "/docs/real-world/vercel-ms",
-        "kind": "vercel/ms · кішкентай кітапхана",
-        "big": "975/975",
-        "text": "Кейстер сәйкес келеді, олардың 340-ы өзінің Jest тесттерінен алынған. Жақсы порт, бірақ жылдамдық үшін нашар нысана, және `bench` мұны айтады.",
-        "rows": [
-          {
-            "k": "Бір шақыруға, жазылған кейстер бойынша",
-            "v": "0.56x",
-            "slow": true
-          },
-          {
-            "k": "Batch, parse x100,000, барлық ядро",
-            "v": "18x"
-          },
-          {
-            "k": "Batch, format x100,000, барлық ядро",
-            "v": "0.8x",
-            "slow": true
-          }
-        ]
+        "title": "Құралдарыңызды тексеріңіз",
+        "text": "`ruby-anything doctor` Ruby, Rails және түпнұсқаңызға қажет runtime-дарды тексереді."
       }
     ],
-    "benchTitle": "json-server бенчмаркы · секундына сұраныстар, 1-іске қосу / 2-іске қосу · Apple M4, Node 24.15.0",
-    "benchHead": [
-      "Сұраныс (fixture дерекқоры)",
-      "Node, 1 қосыл.",
-      "Ruby, 1 қосыл.",
-      "Node, 50 қосыл.",
-      "Ruby, 50 қосыл."
-    ],
-    "benchPostRow": "POST /comments, 10 қосылым",
-    "benchNote": "Айырмашылық аз жерлер: бір қосылыммен 10,000 жазбаның толық тізімін оқу (1.2x) және үлкен дерекқорға жазу (1.1-ден 1.2x-ке дейін), өйткені екеуі де әр жазу сайын бүкіл файлды қайта жазады. [Толық кестелер](/docs/real-world/json-server)",
-    "langsTitle": "Тілдер",
-    "langsDesc": "Тіл репозиторийден анықталады. C, PHP, C# және PowerShell-ден басқа әр тілде batch-тар да бар: элементтер бір рет өтіп, Ruby ішінде барлық ядроларда қалады.",
-    "verified": "Тексерілген",
-    "wholeApps": "Бүкіл қолданбалар",
-    "langMeta": {
-      "typescript": "napi-rs немесе wasm-bindgen. json-server, Fuse.js, vercel/ms, x18n",
-      "python": "PyO3. CPython colorsys: 2,400/2,400",
-      "c": "extern \"C\". glibc facade: 1,859/1,859",
-      "go": "cgo және бинарлық wire. Go path: 2,642/2,642",
-      "ruby": "magnus. shellwords: 1,617/1,617",
-      "java": "JNI және бинарлық wire. JDK facade: 4,492/4,492"
-    },
-    "sponsorsTitle": "Демеушілер",
-    "sponsorsDesc": "Ruby Anything тегін және ашық бастапқы кодты. Егер ол жұмысыңызға көмектессе, демеуші болуды қарастырыңыз. Сіздің қолдауыңыз әзірлеуді жалғастыруға көмектеседі.",
-    "companySponsor": "Компания демеушісі",
-    "domainSponsor": "Домен демеушісі",
-    "peopleSponsors": "Жеке демеушілер",
-    "buyCoffee": "Маған кофе сатып ал",
-    "becomeSponsor": "Демеуші болу"
+    "commands": [
+      {
+        "cmd": "ruby-anything go",
+        "tag": "Порттайды",
+        "text": "Көшіруді келесі кезеңге өткізеді және агентіңізге келесі тапсырманы жазады"
+      },
+      {
+        "cmd": "ruby-anything analyze",
+        "tag": "Жоспарлайды",
+        "text": "Маршруттар, үлгілер, толқындар бойынша функциялар, тәуелділіктер және шешімдер"
+      },
+      {
+        "cmd": "ruby-anything app record",
+        "tag": "Жазады",
+        "text": "Әр сұраудың жауабын және жанама әсерлерді сақтайды"
+      },
+      {
+        "cmd": "ruby-anything gate",
+        "tag": "Бұғаттайды",
+        "text": "Дайын дегеніміз gate өтеді: барлық жағдай сәйкес, rubocop және brakeman өтеді"
+      },
+      {
+        "cmd": "ruby-anything app lift",
+        "tag": "Шығарады",
+        "text": "Проксиді алып тастап, таза Rails қолданбасын қалдырады"
+      }
+    ]
   }
 }

@@ -1,3 +1,0 @@
-[project]
-name="x"
-dependencies = ["fastapi>=0.110", "sqlalchemy", "pydantic"]

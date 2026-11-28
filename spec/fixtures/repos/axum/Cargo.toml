@@ -1,7 +1,0 @@
-[package]
-name = "x"
-
-[dependencies]
-axum = "0.7"
-tokio = { version = "1" }
-serde = "1"

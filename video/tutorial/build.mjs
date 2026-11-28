@@ -54,10 +54,13 @@ const urls = [[0.3, 'localhost:3000/units/10'], [S.s1, 'localhost:3000/projects/
   [S.s7, 'localhost:3000/executions/52'], [S.s8, 'localhost:3000/executions/54'], [at('gate', S.s8) - 0.1, 'localhost:3000/units/10#gate'],
   [S.s9, 'localhost:3000/units/10#rollout'], [at('audit', S.s9) - 0.4, 'localhost:3000/projects/2?tab=history']];
 
+const figs = [[0.2, 'FIG. 0 · the original'], [S.s1, 'FIG. 1 · sys 1 · detect'], [S.s2, 'FIG. 2 · sys 1 · support'], [S.s3, 'FIG. 3 · sys 1 · waves'],
+  [S.s4, 'FIG. 4 · sys 1 · record'], [S.s5, 'FIG. 5 · sys 2 · agent task'], [S.s6, 'FIG. 6 · sys 2 · replay'], [S.s7, 'FIG. 7 · fault · diff'],
+  [S.s8, 'FIG. 8 · sys 3 · gate'], [S.s9, 'FIG. 9 · sys 3 · ship'], [S.s10, 'FIG. 10 · all systems']];
 const imgs = fs.readdirSync('assets/shots').filter(f => f.endsWith('.png')).sort()
   .map(f => `<img id="i${f.slice(0, 2)}" src="assets/shots/${f}" alt="">`).join('\n      ');
 
-const data = { total: DUR, starts: S, words: words.map(w => ({ text: w.text, start: w.start, end: w.end })), subs: subData, B, caps, bubble, urls };
+const data = { total: DUR, starts: S, words: words.map(w => ({ text: w.text, start: w.start, end: w.end })), subs: subData, B, caps, bubble, urls, figs };
 
 // SFX cues
 const sfx = [];

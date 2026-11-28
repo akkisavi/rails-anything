@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "アプリ全体を一つずつ Ruby で書き直す",
-    "description": "アプリを一つずつ Ruby で書き直し、すべての段階で元の実装と照合します。TypeScript/JavaScript、Python、C、Go、Ruby、Java、Kotlin、PHP、PowerShell、C# の CLI、サーバー、ライブラリに対応。"
+    "title": "アプリを少しずつ Rails に移行する",
+    "description": "アプリを少しずつ Ruby on Rails に移行し、各ステップで元のアプリと照合します。TypeScript、JavaScript、Python、Go、Java、Kotlin、C#、PHP、Rust、Swift に対応。"
   },
   "ui": {
     "docs": "ドキュメント",
-    "languages": "対応言語",
-    "realWorld": "実プロジェクトの移植",
+    "languages": "言語",
+    "realWorld": "アプリ全体",
     "searchButton": "ドキュメントを検索…",
     "searchDocs": "ドキュメントを検索",
-    "searchPlaceholder": "検索: record、known-diffs、フロントドア…",
-    "searchQuery": "検索クエリ",
-    "searchEmpty": "入力するとすべてのドキュメントページを検索します。",
+    "searchPlaceholder": "検索：record、known-diffs、front door…",
+    "searchQuery": "検索キーワード",
+    "searchEmpty": "入力するとすべてのドキュメントを検索します。",
     "searchNone": "一致するページはありません。",
     "openMenu": "メニューを開く",
     "closeMenu": "メニューを閉じる",
@@ -29,252 +29,235 @@
     "themeLight": "ライト",
     "themeSystem": "システム",
     "theme": "テーマ",
-    "themeSwitch": "切り替え:",
+    "themeSwitch": "切り替え先",
     "copy": "コピー",
     "copied": "コピーしました",
     "copyInstall": "インストールコマンドをコピー",
     "installWith": "インストール方法",
     "skip": "本文へスキップ",
-    "legal": "MIT ライセンス。あなたのリポジトリ内の移植版と生成コードはあなたのものです。独立したプロジェクトであり、Ruby Project や Ruby Foundation とは提携しておらず、承認も受けていません。\"Ruby\" は Ruby Foundation の商標です。",
+    "legal": "MIT ライセンス。リポジトリ内の移植コードと生成コードはあなたのものです。サイトデザインは Erkam Yaman 氏の rust-anything（MIT）を元にしています。",
     "quickStart": "クイックスタート",
+    "footerTagline": "アプリを Rails に移行し、各ステップで元のアプリと照合します。",
+    "footerProduct": "プロダクト",
+    "footerProject": "プロジェクト",
+    "footerCommunity": "コミュニティ",
+    "footerLanguages": "言語",
+    "footerPorts": "アプリ全体",
+    "footerChangelog": "変更履歴",
+    "footerDecisions": "設計上の判断",
+    "footerLicense": "MIT",
+    "footerEmail": "メールで問い合わせ",
     "cliReference": "CLI リファレンス",
-    "issues": "Issues",
-    "status": "ステータス",
+    "issues": "Issue",
+    "status": "よくある質問",
     "sponsor": "スポンサー",
-    "madeBy": "作者"
+    "madeBy": "作成者"
   },
   "nav": {
     "groups": {
       "introduction": "はじめに",
       "concepts": "コンセプト",
-      "languages": "対応言語",
       "wholeApps": "アプリ全体",
+      "languages": "言語",
       "reference": "リファレンス",
-      "realWorld": "実プロジェクトの移植",
       "project": "プロジェクト"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "ruby-anything とは",
+      "/docs/introduction/what-is-ruby-anything": "Ruby Anything とは",
       "/docs/introduction/quick-start": "クイックスタート",
       "/docs/introduction/install": "インストール",
       "/docs/introduction/agents": "エージェントの設定",
-      "/docs/introduction/doctor": "Doctor",
-      "/docs/concepts/the-loop": "移植ループ",
-      "/docs/concepts/analyze": "プロファイルと分析",
+      "/docs/introduction/doctor": "環境チェック（Doctor）",
+      "/docs/concepts/the-loop": "ループ",
+      "/docs/concepts/analyze": "分析",
       "/docs/concepts/bridge": "ブリッジ",
       "/docs/concepts/record": "記録",
-      "/docs/concepts/port": "移植",
-      "/docs/concepts/diff": "差分と既知の差分",
-      "/docs/concepts/bench": "ベンチマーク",
-      "/docs/concepts/shadow": "シャドウ",
+      "/docs/concepts/diff": "差分、既知の差分、ドリフト",
       "/docs/concepts/gate": "ゲート",
-      "/docs/concepts/coverage": "カバレッジ",
-      "/docs/concepts/batches": "バッチとホットパス",
-      "/docs/concepts/float-tolerance": "浮動小数点の許容誤差",
-      "/docs/concepts/limits": "検出できないもの",
+      "/docs/concepts/rules": "ルール",
+      "/docs/concepts/limits": "検出できないこと",
+      "/docs/whole-apps/overview": "アプリ全体を移植する",
+      "/docs/whole-apps/record-replay": "記録と再生",
+      "/docs/whole-apps/front-door": "フロントドアと配線",
+      "/docs/whole-apps/frontend": "フロントエンド",
+      "/docs/whole-apps/lift": "リフトと切り替え",
       "/docs/languages/overview": "概要",
-      "/docs/languages/typescript": "TypeScript/JavaScript",
+      "/docs/languages/typescript": "TypeScript と JavaScript",
       "/docs/languages/python": "Python",
-      "/docs/languages/c": "C",
       "/docs/languages/go": "Go",
-      "/docs/languages/ruby": "Ruby",
-      "/docs/languages/java": "Java",
-      "/docs/languages/php": "PHP",
-      "/docs/languages/csharp": "C#",
-      "/docs/whole-apps/overview": "アプリ全体の移植",
-      "/docs/whole-apps/record-replay": "記録とリプレイ",
-      "/docs/whole-apps/front-door": "フロントドアとワイヤリング",
-      "/docs/whole-apps/lift": "リフト",
-      "/docs/whole-apps/servers": "サーバー",
-      "/docs/whole-apps/libraries": "ライブラリ",
+      "/docs/languages/java": "Java と Spring Boot",
+      "/docs/languages/kotlin": "Kotlin",
+      "/docs/languages/csharp": "C# と ASP.NET Core",
+      "/docs/languages/php": "PHP と Laravel",
+      "/docs/languages/rust": "Rust",
+      "/docs/languages/swift": "Swift",
       "/docs/reference/cli": "CLI",
       "/docs/reference/mcp-tools": "MCP ツール",
-      "/docs/real-world/overview": "概要",
-      "/docs/real-world/json-server": "json-server",
-      "/docs/real-world/fuse-js": "Fuse.js",
-      "/docs/real-world/vercel-ms": "vercel/ms",
-      "/docs/real-world/x18n": "x18n",
-      "/docs/real-world/six-languages": "6 つの言語",
-      "/docs/real-world/fixtures": "フィクスチャと静的実行",
-      "/docs/project/status": "ステータス",
+      "/docs/reference/ci": "CI",
       "/docs/project/faq": "よくある質問",
       "/docs/project/contributing": "コントリビュート"
     }
   },
   "hero": {
-    "title1": "アプリを Ruby で書き直す。",
-    "title2": "同じ挙動であることを証明する。",
-    "sub": "Ruby Anything はコードの挙動を記録し、記録したすべてのケースを Ruby の移植版に対してリプレイします。Ruby を書くのはエージェントです。出力が一致するまで何も出荷されません。",
+    "title1": "アプリを Rails に移行する。",
+    "title2": "同じ動作をすることを証明する。",
+    "sub": "Ruby Anything はアプリの動作を記録し、記録したすべてのリクエストと呼び出しを Rails 版で再生します。Ruby を書くのはあなたのエージェント。出力が一致するまで何もリリースされません。",
     "cta": "クイックスタートを読む",
-    "source": "GitHub のソースコード",
-    "sourceLanguage": "移植元の言語",
-    "bridge": "bridge",
-    "verified": "検証済みの {lang} 移植、{what}: {count} 件の記録ケースが一致",
-    "wholeApp": "{lang} アプリは現在、フロントドアから元の実装に対して記録とリプレイができます。"
+    "source": "GitHub のソース",
+    "discord": "Discord に参加",
+    "sourceLanguage": "移行元の言語",
+    "bridge": "Rails",
+    "verified": "{lang} のルートがフロントドアの背後で Rails に移行。再生：{count}",
+    "tested": "{lang} アプリは HTTP または CLI で記録します。",
+    "agentLabel": "またはコーディングエージェントにこれを貼り付け",
+    "agentPrompt": "npm i -g ruby-anything で Ruby Anything をインストールし、ruby-anything setup を実行してください。ruby-anything go -- <このアプリを起動するコマンド> を実行し、ruby-anything gate --app が通るまで移植を完了してください。",
+    "copy": "コピー",
+    "copied": "コピーしました"
   },
   "home": {
     "stats": [
       {
-        "v": "32",
-        "unit": "x",
-        "k": "50,000 文字列に対する Fuse.js の 1 クエリあたりの検索、Apple M4、10 コア"
-      },
-      {
-        "v": "3.5",
-        "unit": "MB",
-        "k": "リフト後の json-server のアイドル時メモリ、Node では 74 MB"
-      },
-      {
-        "v": "514/514",
-        "unit": "",
-        "k": "純粋な Ruby バイナリで一致した json-server の HTTP ケース"
-      },
-      {
         "v": "10",
         "unit": "",
-        "k": "languages: eight with verified ports, Kotlin and PowerShell tested end to end"
+        "k": "の移行元言語：TypeScript、JavaScript、Python、Go、Java、Kotlin、C#、PHP、Rust、Swift"
+      },
+      {
+        "v": "5",
+        "unit": "",
+        "k": "つのコーディングエージェントを 1 コマンドで設定：Claude Code、Codex、Cursor、Gemini CLI、OpenCode"
+      },
+      {
+        "v": "100",
+        "unit": "%",
+        "k": "の記録ケースが一致して初めて、その部分がゲートを通過"
+      },
+      {
+        "v": "0",
+        "unit": "%",
+        "k": "の元アプリへのフォールバック：ゼロになると、app lift で純粋な Rails アプリが残る"
       }
     ],
     "installTitle": "インストール",
-    "installDesc": "CLI をインストールし、MCP サーバーとワークフロースキルを Claude Code、Codex、Cursor、Gemini CLI に登録します。",
-    "installNote": "macOS、Linux、Windows 向けのビルド済みバイナリは各 [GitHub リリース]({releases}) にあります。",
-    "agentPrompt": "Ruby Anything をインストールして: `cargo install ruby-anything` を実行し、次に `ruby-anything setup` を実行してください。",
-    "agentRestart": "再起動が必要なタイミングを教えてください。",
-    "loopTitle": "移植はこうして完了する",
-    "loopDesc": "元の実装が常に正解の基準です。Ruby Anything はコードを翻訳しません。エージェントが推測できない情報と、移植の完了を判定するゲートを提供します。",
+    "installDesc": "CLI をインストールし、スキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode に追加します。",
+    "installNote": "記録時は元アプリの実際のコードが動きます。コピー上で、テスト用データベース（`--db-reset \"<command>\"`）を使って作業してください。",
+    "agentPrompt": "Ruby Anything をインストールしてください：`npm install -g ruby-anything` を実行し、続けて `ruby-anything setup` を実行します。",
+    "agentRestart": "再起動が必要なときは教えてください。",
+    "loopTitle": "移植の進め方",
+    "loopDesc": "元のアプリが常に正解です。Ruby Anything はコードを翻訳しません。動作を記録し、Rails のフロントドアの背後でアプリを動かし続け、各部分の完了はゲートが判定します。",
     "steps": [
       {
         "title": "記録",
-        "text": "`record` は生成したエッジケース、セマンティックトラップ、あなた自身の入力で元の実装を実行し、返り値や例外を保存します。"
+        "text": "`app record` は各 HTTP リクエストの応答を保存します：ステータス、リダイレクト、JSON、ページのテキスト。各リクエストを 2 回実行し、変化する値はワイルドカードになります。"
       },
       {
         "title": "移植",
-        "text": "`bridge` は Ruby クレートとラッパーを生成するので、呼び出し元は元の API をそのまま使えます。Ruby を書くのはあなたかエージェントです。"
+        "text": "`app front-door` は元アプリの前に Rails を置き、未移植の部分をプロキシします。エージェントは一度に 1 つのルートまたはユニットを移植します。"
       },
       {
         "title": "検証",
-        "text": "`diff` は記録したすべてのケースを Ruby に対してリプレイします。すべて一致して `gate` に合格するまで何も出荷されません。"
+        "text": "`diff` は記録したすべてのケースを Rails 版で再生し、すべて一致して `gate` が通るまで次に進みません。"
       },
       {
         "title": "リフト",
-        "text": "フォールバックなしでリプレイに合格し、すべてのユニットが gate に合格すると、`app lift` がアプリを純粋な Ruby アプリにします。元の実装には一切手を加えません。"
+        "text": "`app replay` が 100% を保ち、フォールバック率がゼロになると、`app lift` がプロキシを外し、純粋な Rails アプリが残ります。"
       }
     ],
-    "vizSameApi": "同じ API",
-    "vizCheck": "Fuse.js のケースが一致、最初のビルドで",
-    "vizGate": "gate に合格",
-    "vizLift": "json-server のフォールバック、514/514 合格",
-    "vizLiftSteps": [
-      "フロントドア",
-      "読み取りを接続",
-      "すべてのルート"
+    "howTabs": [
+      "記録",
+      "移植",
+      "検証",
+      "リフト"
     ],
-    "demoTitle": "記録が捕まえるもの",
-    "demoDesc": "x18n の `fuzzyScore` の最初の移植版は Ruby の `char` でインデックスしていました。簡単なテストには合格しましたが、`diff` で失敗しました。",
+    "howYourCode": "あなたのアプリ",
+    "howYourCodeSub": "Node、Python、Go、Java、PHP など",
+    "howPort": "Rails 8 アプリ",
+    "howPortSub": "Hotwire、Tailwind、daisyUI",
+    "howDocs": "詳しく見る",
+    "howBullets": [
+      [
+        "すべての HTTP 応答や CLI 出力を記録",
+        "既存のテストスイートをケースに変換",
+        "外部への HTTP、メール、DB の行を取得"
+      ],
+      [
+        "Tailwind と daisyUI 付きで rails new を実行",
+        "未移植のルートを元アプリにプロキシ",
+        "ルートごとにキルスイッチ"
+      ],
+      [
+        "記録したすべてのケースを再生",
+        "ページは表示テキスト、JSON は完全一致で比較",
+        "ゲートがスタブや貼り付けた回答をブロック"
+      ],
+      [
+        "再生は 100% を維持",
+        "フォールバック率はゼロに",
+        "プロキシが外れ、純粋な Rails が残る"
+      ]
+    ],
+    "howExample": [
+      "ruby-anything app record . --http -- npm start",
+      "ruby-anything app wire . orders",
+      "ruby-anything gate . --app",
+      "ruby-anything app lift ."
+    ],
+    "demoTitle": "記録が見つけるもの",
+    "demoDesc": "例：チェックアウトのルートの最初の移植で、領収書メールの送信が抜けていました。ページは正しく見えましたが、再生は失敗しました。",
     "demoComments": {
-      "profile": "# どこに時間がかかり、誰が呼んでいるか",
-      "write": "# src/port.rs を書く（またはエージェントに書かせる）。その後:",
-      "first": "# diff、最初の移植版",
-      "matchLine": "198/200 cases match",
-      "why": "# JS の indexOf は UTF-16 コードユニットで数えるため、\n# 絵文字は 2 つの位置になる。",
-      "fixed": "# 生成された utf16 ヘルパーを使うと:\n# 2000/2000 ケース、gate も合格"
+      "record": "# 副作用も含めて元アプリを記録",
+      "port": "# エージェントがルートを移植したら：",
+      "first": "# 最初の移植を再生",
+      "matchLine": "POST /checkout：ステータスとページのテキストは一致",
+      "why": "# 元アプリはメールを 1 通送信；\n# Rails 版は 1 通も送信していない。",
+      "fixed": "# エージェントが mailer を追加した後：\n# すべてのケースが一致し、ゲートを通過"
     },
-    "portsTitle": "実プロジェクトでの計測",
-    "portsDesc": "すべての数値には、まず結果が同一であることを確認するベンチマークがあります。遅くなるケースも載せています: 小さな関数ごとに Ruby を 1 回呼ぶと、たいてい JIT より遅くなります。",
-    "ports": [
+    "langsTitle": "言語",
+    "langsDesc": "言語とフレームワークはリポジトリから自動検出されます。`analyze` はルート、テンプレート、関数を段階ごとに一覧にし、すべての依存関係とその Rails での代替も示します。",
+    "source": "ソース",
+    "ctaTitle1": "あなたのアプリで",
+    "ctaTitle2": "試してみよう。",
+    "ctaSub": "無料のオープンソース。元のアプリが常に審判で、スイッチ 1 つでどのルートも元に戻せます。",
+    "ctaDocs": "ドキュメントを読む",
+    "installSteps": [
       {
-        "href": "/docs/real-world/json-server",
-        "kind": "json-server · Node サーバー全体",
-        "big": "514/514",
-        "text": "`app lift` 後の純粋な Ruby バイナリ（5.3 MB）で HTTP ケースが一致、フォールバック 0%。6 つのユニットが `gate` に合格。",
-        "rows": [
-          {
-            "k": "アイドル時メモリ、フィクスチャデータベース",
-            "v": "74 MB → 3.5 MB"
-          },
-          {
-            "k": "起動から最初のレスポンスまで",
-            "v": "85 / 79 ms → 9.9 / 7.9 ms"
-          },
-          {
-            "k": "10,000 件の投稿リスト全体、1 接続",
-            "v": "1.2x",
-            "slow": true
-          }
-        ]
+        "title": "CLI をインストール",
+        "text": "npm のパッケージ 1 つだけ。"
       },
       {
-        "href": "/docs/real-world/fuse-js",
-        "kind": "Fuse.js · 文字列リスト検索",
-        "big": "32x",
-        "text": "50,000 文字列で 1 クエリあたり高速化（91.2 ms → 2.8 ms、Apple M4、10 コア）。3,414/3,414 件の記録ケースが一致し、360 回の検索で結果が Fuse とバイト単位で同一。",
-        "rows": [
-          {
-            "k": "10,000 文字列、全コア",
-            "v": "27 to 30x"
-          },
-          {
-            "k": "1,000 文字列、全コア",
-            "v": "18x"
-          },
-          {
-            "k": "50,000 文字列、1 コア",
-            "v": "5.3x",
-            "slow": true
-          }
-        ]
+        "title": "エージェントに登録",
+        "text": "`ruby-anything setup` がスキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode に追加します。"
       },
       {
-        "href": "/docs/real-world/vercel-ms",
-        "kind": "vercel/ms · 小さなライブラリ",
-        "big": "975/975",
-        "text": "ケースが一致し、そのうち 340 件は自身の Jest テストから取得。移植としては良好ですが高速化の対象としては不向きで、`bench` もそう判定します。",
-        "rows": [
-          {
-            "k": "呼び出しごと、記録ケース全体",
-            "v": "0.56x",
-            "slow": true
-          },
-          {
-            "k": "バッチ、parse x100,000、全コア",
-            "v": "18x"
-          },
-          {
-            "k": "バッチ、format x100,000、全コア",
-            "v": "0.8x",
-            "slow": true
-          }
-        ]
+        "title": "ツールチェーンを確認",
+        "text": "`ruby-anything doctor` が Ruby、Rails、元アプリに必要なランタイムをチェックします。"
       }
     ],
-    "benchTitle": "json-server ベンチマーク · 1 秒あたりのリクエスト数、1 回目 / 2 回目 · Apple M4、Node 24.15.0",
-    "benchHead": [
-      "リクエスト（フィクスチャデータベース）",
-      "Node、1 接続",
-      "Ruby、1 接続",
-      "Node、50 接続",
-      "Ruby、50 接続"
-    ],
-    "benchPostRow": "POST /comments、10 接続",
-    "benchNote": "差が小さいケース: 1 接続で 10,000 件の投稿リスト全体を読む場合（1.2x）と、大きなデータベースへの書き込み（1.1 から 1.2x）です。どちらも書き込みのたびにファイル全体を書き直すためです。[完全な表](/docs/real-world/json-server)",
-    "langsTitle": "対応言語",
-    "langsDesc": "言語はリポジトリから検出されます。C、PHP、C#、PowerShell 以外のすべての言語でバッチも使えます: 要素は一度だけ境界を越えて Ruby 側に留まり、全コアで処理されます。",
-    "verified": "検証済み",
-    "wholeApps": "アプリ全体",
-    "langMeta": {
-      "typescript": "napi-rs または wasm-bindgen。json-server、Fuse.js、vercel/ms、x18n",
-      "python": "PyO3。CPython colorsys: 2,400/2,400",
-      "c": "extern \"C\"。glibc ファサード: 1,859/1,859",
-      "go": "cgo とバイナリワイヤ。Go path: 2,642/2,642",
-      "ruby": "magnus。shellwords: 1,617/1,617",
-      "java": "JNI とバイナリワイヤ。JDK ファサード: 4,492/4,492"
-    },
-    "sponsorsTitle": "スポンサー",
-    "sponsorsDesc": "Ruby Anything は無料のオープンソースです。お役に立ちましたら、ぜひスポンサーをご検討ください。皆様のご支援が開発を支えます。",
-    "companySponsor": "企業スポンサー",
-    "domainSponsor": "ドメインスポンサー",
-    "peopleSponsors": "個人スポンサー",
-    "buyCoffee": "コーヒーをおごる",
-    "becomeSponsor": "スポンサーになる"
+    "commands": [
+      {
+        "cmd": "ruby-anything go",
+        "tag": "移植",
+        "text": "移行を次の段階に進め、エージェントへの次のタスクを書き出します"
+      },
+      {
+        "cmd": "ruby-anything analyze",
+        "tag": "計画",
+        "text": "ルート、テンプレート、段階ごとの関数、依存関係、判断事項"
+      },
+      {
+        "cmd": "ruby-anything app record",
+        "tag": "記録",
+        "text": "すべてのリクエストの応答と副作用を保存"
+      },
+      {
+        "cmd": "ruby-anything gate",
+        "tag": "ブロック",
+        "text": "完了とはゲート通過：すべてのケースが一致し、rubocop と brakeman も通過"
+      },
+      {
+        "cmd": "ruby-anything app lift",
+        "tag": "リリース",
+        "text": "プロキシを外し、純粋な Rails アプリを残します"
+      }
+    ]
   }
 }
