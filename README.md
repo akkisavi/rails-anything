@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://ruby-anything.vercel.app">
+    <img src="packages/ruby-anything/docs/assets/logo.png" width="140" height="140" alt="The Ruby Anything gem">
+  </a>
+</p>
+
 <h1 align="center">Ruby Anything</h1>
 
 <p align="center">
