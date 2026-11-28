@@ -1,0 +1,3 @@
+{"name":"create order","method":"POST","path":"/orders","body":{"email":"ada@example.com","cents":1250}}
+{"name":"invalid order","method":"POST","path":"/orders","body":{"email":"","cents":0}}
+{"name":"list orders","method":"GET","path":"/orders"}

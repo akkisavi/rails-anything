@@ -1,0 +1,56 @@
+name: ruby-anything gate
+description: Fail the pull request unless every ruby-anything port still matches the original's recorded behavior.
+branding:
+  icon: check-circle
+  color: red
+
+inputs:
+  path:
+    description: Repository being migrated (the folder that contains rails/).
+    default: "."
+  units:
+    description: Unit ids to gate, one per line. Empty gates every bridged unit (gate --all).
+    default: ""
+  app:
+    description: Also run the whole-app gate (bin/rails test, rubocop, brakeman, HTTP replay).
+    default: "false"
+  version:
+    description: ruby-anything version from npm.
+    default: latest
+  no-lint:
+    description: Skip rubocop in the unit gate.
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Install ruby-anything
+      shell: bash
+      run: npm install -g "ruby-anything@${{ inputs.version }}"
+    - name: Check runtimes
+      shell: bash
+      run: ruby-anything doctor || true
+    - name: Gate units
+      shell: bash
+      working-directory: ${{ inputs.path }}
+      env:
+        UNITS: ${{ inputs.units }}
+        NO_LINT: ${{ inputs.no-lint }}
+      run: |
+        flags=()
+        [ "$NO_LINT" = "true" ] && flags+=(--no-lint)
+        if [ -z "$UNITS" ]; then
+          ruby-anything gate . --all "${flags[@]}"
+        else
+          status=0
+          while IFS= read -r unit; do
+            [ -z "$unit" ] && continue
+            ruby-anything gate . "$unit" "${flags[@]}" || status=1
+          done <<< "$UNITS"
+          exit $status
+        fi
+    - name: Gate the app
+      if: inputs.app == 'true'
+      shell: bash
+      working-directory: ${{ inputs.path }}
+      run: ruby-anything gate . --app

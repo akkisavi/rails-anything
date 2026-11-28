@@ -95,6 +95,34 @@ token in `headers`), and the error paths (bad input, missing records, forbidden,
 failures). Every GET runs twice: values that change between runs become `[..]` wildcards. Ask the
 user about each one: is the order part of the contract?
 
+**Side effects.** If the app calls other APIs, sends email or writes a database, record those too,
+or a port that forgets to charge the card or send the receipt would pass:
+
+```sh
+ruby-anything app record <repo> --http --inputs ... \
+  --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
+  --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
+```
+
+`--effect-env NAME=KIND` points the app's own setting at a local stand-in: `http` (a URL that
+records every call and answers 200 `{}`, or what `rails/port/app-cases/effect-replies.json`
+says: `[{"method", "path", "status", "body"}]`), `smtp` (an `smtp://host:port` URL), `smtp_host`
+and `smtp_port`. Find the variable names in the app's config; ask the user when it hardcodes a
+URL. `--db-dump` runs after every non-GET request and its rows are part of the case. Replay sets
+the same variables for the Rails app, so Rails must read them too: the payment client's base URL
+from the same env var, Action Mailer's `smtp_settings` from `SMTP_HOST`/`SMTP_PORT` (with
+`delivery_method :smtp` in development), and the same database the dump reads.
+
+**CLI apps.** For a command-line tool there is no server: list invocations in
+`rails/port/app-cases/cli.jsonl` (`{"name", "args": [...], "stdin", "env"}`: every command and
+flag, `--help`, bad input, each error exit code) and record with
+`ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py`
+(or `ruby-anything go --cli -- python tool.py`). Each invocation runs twice in a throwaway copy of
+the repo; exit code, stdout, stderr and the files it writes are the case. The front door is
+`rails/bin/<name>`: a command wired with `app wire <repo> <unit> --command <name>` (`*` for the
+default) runs `Cli::<Unit>.call(argv)` from `rails/app/cli/<unit>.rb` inside the Rails app and
+returns the exit code; every other invocation execs the original.
+
 ## 4. Build the front door
 
 ```sh
@@ -154,7 +182,15 @@ ruby-anything app lift <repo>          # refuses until nothing falls back; repla
 
 ## 7. Prove it, then cut over
 
-Run `ruby-anything app replay <repo>` and `bin/rails test` in CI. A mismatch is a bug in the
+Run `ruby-anything app replay <repo>` and `bin/rails test` in CI, plus `ruby-anything drift <repo>`
+while the original is still developed. In GitHub Actions, the bundled action runs the gate on
+every pull request:
+
+```yaml
+- uses: <owner>/<repo>/packages/ruby-anything@master   # or the published copy
+  with:
+    app: "true"
+``` A mismatch is a bug in the
 port, never in the cases: change a case only with the user's approval, recorded in an ADR.
 
 After the lift the Rails app no longer has to mirror the original's structure. Offer a reshape

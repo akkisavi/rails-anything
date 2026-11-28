@@ -285,7 +285,28 @@ async function target(req) {
   if (typeof fn !== 'function') { emit('fatal', { message: `${req.function} is not an exported function of ${req.module_file}` }); process.exit(2); }
   return { fn, file };
 }
+// Opt-in (req.pin_clock): the clock reads 2026-01-01T00:00:00Z and Math.random restarts from seed 0
+// before every run, so time- and random-dependent results are reproducible.
+const PIN_MS = 1767225600000;
+let rngState = 0;
+function reseed() { rngState = 0; }
+function pinClock() {
+  const RealDate = Date;
+  class PinnedDate extends RealDate {
+    constructor(...a) { if (a.length === 0) super(PIN_MS); else super(...a); }
+    static now() { return PIN_MS; }
+  }
+  globalThis.Date = PinnedDate;
+  Math.random = () => { // mulberry32
+    rngState = (rngState + 0x6D2B79F5) | 0;
+    let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 async function record(req) {
+  const pinned = !!req.pin_clock;
+  if (pinned) pinClock();
   const { fn, file } = await target(req);
   const raw = fs.readFileSync(file, 'utf8'); const start = locate(raw, req.function, /ts$/.test(file));
   const params = paramsOf((start >= 0 ? sliceFunction(raw, start) : Function.prototype.toString.call(fn)).replace(/^\s*export\s+(default\s+)?/, '').replace(/^(async\s+)?function\s*\*?\s*[\w$]*/, ''));
@@ -296,7 +317,10 @@ async function record(req) {
   emit('plan', { total: cases.length, runtime: `node ${process.versions.node}` });
   const obs = r => JSON.stringify([r.outcome, r.stdout, r.stderr, r.effects]);
   for (const [index, c] of cases.entries()) {
-    const first = await runCase(fn, file, c); const second = await runCase(fn, file, c);
+    if (pinned) reseed();
+    const first = await runCase(fn, file, c);
+    if (pinned) reseed();
+    const second = await runCase(fn, file, c);
     emit('case', { index, ref: c.ref ?? null, origin: c.origin || 'manual', args: c.args || [], kwargs: c.kwargs || {}, stable: obs(first) === obs(second), ...first });
   }
   emit('done');

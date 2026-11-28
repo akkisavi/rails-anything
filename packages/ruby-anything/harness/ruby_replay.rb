@@ -65,6 +65,17 @@ def snapshot(root)
 end
 
 request = JSON.parse($stdin.read)
+
+# Recorded with --pin-clock: the original saw 2026-01-01T00:00:00Z, so the port sees it too.
+# (Random numbers cannot be pinned across languages: pass them in as arguments instead.)
+if request["pin_clock"]
+  require "date"
+  PIN_TIME = Time.at(1_767_225_600).utc.freeze
+  Time.singleton_class.prepend(Module.new { def now(**) = PIN_TIME.dup })
+  Date.singleton_class.prepend(Module.new { def today(*) = Date.new(2026, 1, 1) })
+  DateTime.singleton_class.prepend(Module.new { def now(*) = DateTime.new(2026, 1, 1, 0, 0, 0) })
+end
+
 $stdout = StringIO.new
 begin
   if request["rails_root"]

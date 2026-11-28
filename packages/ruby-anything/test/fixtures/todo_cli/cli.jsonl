@@ -1,0 +1,6 @@
+{"name":"no args","args":[]}
+{"name":"list empty","args":["list"]}
+{"name":"add","args":["add","buy","milk"]}
+{"name":"add without text","args":["add"]}
+{"name":"import","args":["import"],"stdin":"call mom\nwrite report\n"}
+{"name":"unknown","args":["fly"]}

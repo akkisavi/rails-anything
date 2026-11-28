@@ -16,10 +16,10 @@ function nextRoute(L) {
   const plan = readJSON(L.planJson, { routes: [] })
   const st = app.cmdAppStatus
   void st
-  const cases = app.caseFiles(L).map((f) => readJSON(f))
+  const cases = app.loadCases(L)
   const fr = app.fallbackRate(L, cases)
   const firstCase = cases.find((c) => fr.names.includes(c.name))
-  const route = firstCase
+  const route = firstCase && firstCase.request
     ? (plan.routes || []).find((r) => {
         const re = new RegExp('^' + r.path.replace(/:\w+/g, '[^/]+') + '/?$')
         return (r.method === firstCase.request.method || r.method === 'ANY') && re.test(firstCase.request.path.split('?')[0])
@@ -35,7 +35,7 @@ function task(L, stage, body) {
 }
 
 async function cmdGo(argv) {
-  const a = parseArgs(argv)
+  const a = parseArgs(argv, ['cli'])
   const L = layout(a.repo || a._[0] || '.')
   const repo = relTo(process.cwd(), L.root) || '.'
   const command = a.rest
@@ -60,7 +60,7 @@ The plan is in \`rails/port/PLAN.md\`. Do not port anything yet.
   }
 
   // 2. record the whole app
-  if (!app.caseFiles(L).length) {
+  if (!app.loadCases(L).length) {
     if (!command.length) {
       task(L, 'record the original', `
 Record what the original does from the outside, so every later step is held to it.
@@ -73,6 +73,19 @@ records, unauthenticated) as JSON lines \`{"method","path","headers","body"}\` i
 Recording runs the real code: use a copy of the database (\`--db-reset "<command>"\`).`)
       return 0
     }
+    const cliInputs = path.join(L.appCases, 'cli.jsonl')
+    if (a.cli || fs.existsSync(cliInputs)) {
+      if (!fs.existsSync(cliInputs)) {
+        task(L, 'collect CLI invocations', `Write one JSON line per invocation to \`rails/port/app-cases/cli.jsonl\`: {"name", "args": [...], "stdin", "env"}. Cover every command and flag, --help, bad input and each error exit code. Then run \`ruby-anything go --cli -- ${command.join(' ') || '<command>'}\` again.`)
+        return 0
+      }
+      const code = await app.cmdAppRecord([L.root, '--cli', '--inputs', cliInputs, '--', ...command])
+      if (code !== 0) return code
+      if ((await app.cmdAppReplay([L.root, '--original'])) !== 0) {
+        task(L, 'stabilise the recording', 'The original does not replay its own recording 100%: add [..] wildcards for noise in rails/port/app-cases/cli/*.json, then `ruby-anything app replay --original`.')
+        return 1
+      }
+    } else {
     const inputs = path.join(L.appCases, 'inputs.jsonl')
     const args = [L.root, '--http', ...(fs.existsSync(inputs) ? ['--inputs', inputs] : []), ...(a.dbReset ? ['--db-reset', a.dbReset] : []), '--', ...command]
     const code = await app.cmdAppRecord(args)
@@ -81,6 +94,7 @@ Recording runs the real code: use a copy of the database (\`--db-reset "<command
     if (orig !== 0) {
       task(L, 'stabilise the recording', 'The original does not replay its own recording 100%. Add [..] wildcards for noise (timestamps, ids) in the case files, or pin it with inputs, then `ruby-anything app replay --original` until it passes.')
       return 1
+    }
     }
   }
 
@@ -114,6 +128,18 @@ the full replay. Never edit a recorded case without the user's yes (record why i
       return 1
     }
     task(L, 'lift', `Fallback rate 0 and the gate passes. Ask the user, then run \`ruby-anything app lift ${repo}\`.`)
+    return 0
+  }
+  if (app.settings(L).kind === 'cli') {
+    const c = app.loadCases(L).find((x) => fr.names.includes(x.name))
+    const cmd = c.input.args[0] || '(no arguments)'
+    task(L, `port the ${cmd} command`, `
+Fallback rate: ${fr.fallback}/${fr.total}. Next invocation still answered by the original: **${[app.settings(L).cli_name, ...c.input.args].join(' ')}**.
+
+1. Claim it in \`rails/port/MAP.md\`; run \`ruby-anything rules ${repo}\`.
+2. Port the functions it calls (bridge, record, diff, gate per unit).
+3. \`ruby-anything app wire ${repo} <unit> --command ${c.input.args[0] || '*'}\` creates \`rails/app/cli/<unit>.rb\`: write \`Cli::<Unit>.call(argv)\` (read $stdin, print to $stdout/$stderr, return the exit code; same files written).
+4. \`ruby-anything app replay ${repo}\`: 100% again, lower fallback rate.`)
     return 0
   }
   const plan = readJSON(L.planJson, { units: [] })

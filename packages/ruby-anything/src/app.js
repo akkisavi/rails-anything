@@ -9,6 +9,15 @@ const {
   PKG, IS_WIN, layout, loadState, saveState, readJSON, writeJSON, writeFile, writeIfMissing, parseArgs, parseJSON, plain,
   canon, runSync, which, slug, camel, green, red, yellow, bold, dim, relTo,
 } = require('./util')
+const { startEffects, dbDump, sleep } = require('./effects')
+const cliApp = require('./cli_app')
+
+// Canned answers for outgoing HTTP calls: rails/port/app-cases/effect-replies.json
+// [{"method", "path", "status", "body"}], or --effect-replies <file>.
+function replies(L, s) {
+  const f = s.effect_replies ? path.resolve(L.root, s.effect_replies) : path.join(L.appCases, 'effect-replies.json')
+  return readJSON(f, [])
+}
 
 // ------------------------------------------------------------------ processes and ports
 function freePort() {
@@ -114,6 +123,35 @@ async function send(base, r) {
   return out
 }
 
+// One request plus what it caused: outgoing HTTP calls and emails (fx sinks) and, after a write,
+// the database dump.
+async function exchange(base, req, ctx = {}) {
+  const { fx, dbDumpCmd, cwd } = ctx
+  if (fx) fx.take()
+  const out = await send(base, req)
+  if (fx && fx.active) {
+    await sleep(300) // async mailers and webhooks
+    const effects = fx.take().sort((x, y) => (canon([x.kind, x.method || '', x.path || '', x.to || '']) < canon([y.kind, y.method || '', y.path || '', y.to || '']) ? -1 : 1))
+    if (effects.length) out.effects = effects
+  }
+  if (dbDumpCmd && req.method !== 'GET') out.db = dbDump(dbDumpCmd, cwd)
+  return out
+}
+
+function compareEffects(rec, got) {
+  const a = rec.effects || []
+  const b = got.effects || []
+  if (a.length !== b.length) return `${a.length} side effects expected (${a.map((e) => e.kind + ' ' + (e.path || e.subject || '')).join(', ') || 'none'}), got ${b.length}`
+  for (let i = 0; i < a.length; i++) {
+    if (!matches(a[i], b[i])) return `side effect ${i + 1} (${a[i].kind} ${a[i].method || ''} ${a[i].path || a[i].subject || ''}) differs: ${canon(b[i]).slice(0, 140)}`
+  }
+  if (rec.db && !matches(rec.db, got.db || [])) {
+    const missing = rec.db.find((l) => !(got.db || []).some((g) => matches(l, g)))
+    return `database differs after the request${missing ? `, first missing row: ${String(missing).slice(0, 100)}` : ''}`
+  }
+  return null
+}
+
 // Where two runs of the original disagree, the value becomes a [..] wildcard.
 function mergeNoise(a, b) {
   if (canon(a) === canon(b)) return a
@@ -150,6 +188,8 @@ function matches(expected, actual) {
 
 function compareResponse(rec, got, mode) {
   if (rec.status !== got.status) return `status ${rec.status} vs ${got.status}`
+  const fxDiff = compareEffects(rec, got)
+  if (fxDiff) return fxDiff
   if ((rec.location || '') !== (got.location || '') && !matches(rec.location || '', got.location || '')) return `redirect ${rec.location} vs ${got.location}`
   if (mode === 'status') return null
   if (rec.json !== undefined) {
@@ -171,6 +211,11 @@ function settings(L) {
   return readJSON(L.settings, { mode: 'text', original: null, original_cwd: null, port: null, db_reset: null, inputs: [] })
 }
 
+// HTTP or CLI cases, whichever this app was recorded as.
+function loadCases(L) {
+  return settings(L).kind === 'cli' ? cliApp.cliCases(L) : caseFiles(L).map((f) => readJSON(f))
+}
+
 function caseFiles(L) {
   const dir = path.join(L.appCases, 'http')
   if (!fs.existsSync(dir)) return []
@@ -188,8 +233,12 @@ function discoveredRequests(L) {
 
 // ------------------------------------------------------------------ app record
 async function cmdAppRecord(argv) {
-  const a = parseArgs(argv, ['http', 'noDiscover'])
+  const a = parseArgs(argv, ['http', 'noDiscover', 'cli', 'ignoreStderr'])
   const L = layout(a._[0])
+  if (a.cli) {
+    if (!a.rest.length) throw new Error('usage: ruby-anything app record <repo> --cli --inputs cli.jsonl -- <command that runs the original>')
+    return cliApp.recordCli(L, a, settings(L), mergeNoise)
+  }
   if (!a.rest.length && !a.url) throw new Error('usage: ruby-anything app record <repo> --http [--inputs requests.jsonl] -- <command that starts the original, reading PORT or {port}>')
   const s = settings(L)
   const inputs = a.inputs ? fs.readFileSync(path.resolve(a.inputs), 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l)) : []
@@ -201,11 +250,16 @@ async function cmdAppRecord(argv) {
   })
   let child = null
   let base = a.url
+  if (a.effectEnv !== undefined) s.effect_env = a.effectEnv || null
+  if (a.dbDump !== undefined) s.db_dump = a.dbDump || null
+  if (a.effectReplies) s.effect_replies = a.effectReplies
+  const fx = await startEffects(s.effect_env, { replies: replies(L, s) })
+  const ctx = { fx, dbDumpCmd: s.db_dump, cwd: L.root }
   if (!base) {
     const port = a.port ? Number(a.port) : await freePort()
     if (a.dbReset) runSync(a.dbReset, [], { cwd: L.root, shell: true })
     console.error(dim(`starting the original on port ${port}: ${a.rest.join(' ')}`))
-    child = startServer(a.rest, { cwd: L.root, port })
+    child = startServer(a.rest, { cwd: L.root, port, env: fx.env })
     await waitForPort(port, Number(a.timeout || 60) * 1000, child)
     base = `http://127.0.0.1:${port}`
     s.original = a.rest
@@ -223,14 +277,14 @@ async function cmdAppRecord(argv) {
       const req = { method: (r.method || 'GET').toUpperCase(), path: r.path, headers: r.headers || {}, body: r.body }
       let first
       try {
-        first = await send(base, req)
+        first = await exchange(base, req, ctx)
       } catch (e) {
         console.log(yellow(`  ${req.method} ${req.path}: ${e.message}`))
         continue
       }
       let response = first
       if (req.method === 'GET') {
-        const second = await send(base, req)
+        const second = await exchange(base, req, ctx)
         const strip = (x) => ({ ...x, ms: 0 })
         response = mergeNoise(strip(first), strip(second))
         response.type = first.type
@@ -240,10 +294,12 @@ async function cmdAppRecord(argv) {
       n++
       const name = `${String(n).padStart(3, '0')}-${slug(r.name || `${req.method} ${req.path}`).slice(0, 50)}`
       writeFile(path.join(dir, `${name}.json`), JSON.stringify({ name, request: req, response: plainKeep(response) }, null, 2) + '\n')
-      console.log(`  ${req.method} ${req.path} -> ${first.status} ${first.type}`)
+      const fxNote = [first.effects ? `${first.effects.length} side effects` : '', first.db ? 'db dumped' : ''].filter(Boolean).join(', ')
+      console.log(`  ${req.method} ${req.path} -> ${first.status} ${first.type}${fxNote ? dim(`  (${fxNote})`) : ''}`)
     }
   } finally {
     stopServer(child)
+    fx.stop()
   }
   writeJSON(L.settings, s)
   console.log(`${n} HTTP cases -> ${relTo(L.root, dir)}`)
@@ -279,19 +335,20 @@ function routeMatches(route, method, p) {
 }
 
 function fallbackRate(L, cases) {
+  if (cases[0] && cases[0].kind === 'cli') return cliApp.fallbackCli(L, cases)
   if (isLifted(L)) return { fallback: 0, total: cases.length, names: [] }
   const wired = wiredRoutes(L)
   const fallback = cases.filter((c) => !wired.some((r) => routeMatches(r, c.request.method, c.request.path)))
   return { fallback: fallback.length, total: cases.length, names: fallback.map((c) => c.name) }
 }
 
-async function replayAgainst(L, base, cases, mode, only) {
+async function replayAgainst(L, base, cases, mode, only, ctx = {}) {
   const results = []
   for (const c of cases) {
     if (only && !c.name.includes(only)) continue
     let got
     try {
-      got = await send(base, c.request)
+      got = await exchange(base, c.request, ctx)
     } catch (e) {
       results.push({ name: c.name, ok: false, why: e.message })
       continue
@@ -306,17 +363,22 @@ async function cmdAppReplay(argv) {
   const a = parseArgs(argv, ['original', 'json', 'redact', 'noOriginal'])
   const L = layout(a._[0])
   const s = settings(L)
-  const cases = caseFiles(L).map((f) => readJSON(f))
+  const cases = loadCases(L)
   if (!cases.length) throw new Error(`no app cases: ruby-anything app record ${L.root} --http -- <command>`)
   const mode = a.mode || s.mode || 'text'
+  const isCli = s.kind === 'cli'
   const procs = []
+  const fx = await startEffects(s.effect_env, { replies: replies(L, s) })
+  const ctx = { fx, dbDumpCmd: s.db_dump, cwd: L.root }
   let base = a.url
   try {
-    if (!base && a.original) {
+    if (isCli) {
+      // CLI cases run one invocation at a time; no servers
+    } else if (!base && a.original) {
       if (!s.original) throw new Error('the original command is unknown: record again')
       const port = await freePort()
       if (s.db_reset) runSync(s.db_reset, [], { cwd: L.root, shell: true })
-      const p = startServer(s.original, { cwd: path.join(L.root, s.original_cwd || '.'), port })
+      const p = startServer(s.original, { cwd: path.join(L.root, s.original_cwd || '.'), port, env: fx.env })
       procs.push(p)
       await waitForPort(port, 60000, p)
       base = `http://127.0.0.1:${port}`
@@ -327,7 +389,7 @@ async function cmdAppReplay(argv) {
       if (fr.fallback && s.original && !a.noOriginal && !isLifted(L)) {
         const op = await freePort()
         if (s.db_reset) runSync(s.db_reset, [], { cwd: L.root, shell: true })
-        const p = startServer(s.original, { cwd: path.join(L.root, s.original_cwd || '.'), port: op })
+        const p = startServer(s.original, { cwd: path.join(L.root, s.original_cwd || '.'), port: op, env: fx.env })
         procs.push(p)
         await waitForPort(op, 60000, p)
         env.RUBY_ANYTHING_ORIGINAL_URL = `http://127.0.0.1:${op}`
@@ -335,12 +397,13 @@ async function cmdAppReplay(argv) {
       const port = await freePort()
       const cmd = a.build ? String(a.build).split(' ') : ['bundle', 'exec', 'rails', 'server', '-b', '127.0.0.1', '-p', '{port}']
       if (!fs.existsSync(path.join(L.rails, 'Gemfile')) && !a.build) throw new Error(`no Rails app yet: ruby-anything app front-door ${a._[0] || '.'}`)
-      const p = startServer(cmd, { cwd: L.rails, port, env })
+      const p = startServer(cmd, { cwd: L.rails, port, env: { ...fx.env, ...env } })
       procs.push(p)
       await waitForPort(port, 120000, p)
       base = `http://127.0.0.1:${port}`
     }
-    const results = await replayAgainst(L, base, cases, mode, a.case)
+    if (!isCli && s.db_reset && !a.original) runSync(s.db_reset, [], { cwd: L.root, shell: true })
+    const results = isCli ? cliApp.replayCli(L, a, s, cases, matches) : await replayAgainst(L, base, cases, mode, a.case, ctx)
     const ok = results.filter((r) => r.ok).length
     const fr = fallbackRate(L, cases)
     const report = { target: a.original ? 'original' : a.url || 'rails', matched: ok, total: results.length, fallback: fr.fallback, cases: results.length, mode, failures: results.filter((r) => !r.ok) }
@@ -368,6 +431,7 @@ async function cmdAppReplay(argv) {
     return ok === results.length ? 0 : 1
   } finally {
     procs.reverse().forEach(stopServer)
+    fx.stop()
   }
 }
 
@@ -466,6 +530,7 @@ wired: []
 `
 
 function isLifted(L) {
+  if (settings(L).kind === 'cli') return !!(cliApp && readJSON(path.join(L.rails, 'config', 'ruby_anything.yml'), {}).lifted)
   return !fs.existsSync(path.join(L.rails, 'lib', 'ruby_anything', 'front_door.rb')) && fs.existsSync(path.join(L.rails, 'Gemfile'))
 }
 
@@ -503,9 +568,12 @@ async function cmdAppFrontDoor(argv) {
       console.log(yellow(`daisyUI not downloaded (${e.message}); add app/assets/tailwind/daisyui.mjs by hand, see the skill's frontend.md`))
     }
   }
-  writeFile(path.join(L.rails, 'lib', 'ruby_anything', 'front_door.rb'), FRONT_DOOR_RB)
-  writeFile(path.join(L.rails, 'config', 'initializers', 'ruby_anything.rb'), INITIALIZER_RB)
-  writeIfMissing(path.join(L.rails, 'config', 'ruby_anything.yml'), CONFIG_YML)
+  if (settings(L).kind === 'cli') cliApp.frontDoorCli(L, settings(L))
+  else {
+    writeFile(path.join(L.rails, 'lib', 'ruby_anything', 'front_door.rb'), FRONT_DOOR_RB)
+    writeFile(path.join(L.rails, 'config', 'initializers', 'ruby_anything.rb'), INITIALIZER_RB)
+    writeIfMissing(path.join(L.rails, 'config', 'ruby_anything.yml'), CONFIG_YML)
+  }
   for (const [f, t] of [
     [L.decisions, '# Decisions\n\nOne ADR per decision, numbered in order, never renumbered.\n'],
     [L.glossary, '# Glossary\n\n| Original term | Meaning | Ruby name |\n|---|---|---|\n'],
@@ -514,8 +582,8 @@ async function cmdAppFrontDoor(argv) {
   const st = loadState(L)
   st.app = { ...(st.app || {}), front_door: true }
   saveState(L, st)
-  console.log(`front door ready in ${relTo(process.cwd(), L.rails)}: Rails proxies every route not in config/ruby_anything.yml to the original.`)
-  console.log(`next: ruby-anything app replay ${a._[0] || '.'}   (must match 100% before any route moves)`)
+  if (settings(L).kind !== 'cli') console.log(`front door ready in ${relTo(process.cwd(), L.rails)}: Rails proxies every route not in config/ruby_anything.yml to the original.`)
+  console.log(`next: ruby-anything app replay ${a._[0] || '.'}   (must match 100% before anything moves)`)
   return 0
 }
 
@@ -525,6 +593,14 @@ function cmdAppWire(argv) {
   const L = layout(a._[0])
   const unit = a._[1]
   const route = a.route
+  if (unit && a.command) {
+    cliApp.wireCommand(L, unit, String(a.command), a.remove)
+    const fr = fallbackRate(L, loadCases(L))
+    console.log(`${a.remove ? 'unwired' : 'wired'} command ${a.command} (${slug(unit)}). Fallback rate: ${fr.fallback}/${fr.total}.`)
+    console.log(`kill switch: RUBY_ANYTHING_UNIT_${slug(unit).toUpperCase()}=original
+next: ruby-anything app replay ${a._[0] || '.'}`)
+    return 0
+  }
   if (!unit || !route) throw new Error('usage: ruby-anything app wire <repo> <unit-name> --route "GET /users/:id"   (--remove to unwire)')
   const m = String(route).match(/^(GET|POST|PUT|PATCH|DELETE|ANY|\*)\s+(\/\S*|\*)$/i)
   if (!m) throw new Error('route looks like "GET /users/:id", "ANY /admin/*" or "* *"')
@@ -539,7 +615,7 @@ function cmdAppWire(argv) {
     text = text.replace(/\n*$/, '\n') + entry
   }
   fs.writeFileSync(f, text)
-  const cases = caseFiles(L).map((x) => readJSON(x))
+  const cases = loadCases(L)
   const fr = fallbackRate(L, cases)
   console.log(`${a.remove ? 'unwired' : 'wired'} ${m[1].toUpperCase()} ${m[2]} (${slug(unit)}). Fallback rate: ${fr.fallback}/${fr.total}.`)
   console.log(`kill switch: RUBY_ANYTHING_UNIT_${slug(unit).toUpperCase()}=original\nnext: ruby-anything app replay ${a._[0] || '.'}`)
@@ -551,7 +627,7 @@ function cmdAppStatus(argv) {
   const a = parseArgs(argv, ['json', 'write'])
   const L = layout(a._[0])
   const st = loadState(L)
-  const cases = caseFiles(L).map((x) => readJSON(x))
+  const cases = loadCases(L)
   const fr = fallbackRate(L, cases)
   const wired = wiredRoutes(L)
   const plan = readJSON(L.planJson, { units: [], routes: [], templates: [] })
@@ -605,7 +681,7 @@ async function appGate(L, a) {
   const checks = []
   const add = (name, ok, fix) => checks.push({ name, ok, fix: ok ? undefined : fix })
   const repo = path.relative(process.cwd(), L.root) || '.'
-  const cases = caseFiles(L).map((x) => readJSON(x))
+  const cases = loadCases(L)
   add('app recorded', cases.length > 0, `ruby-anything app record ${repo} --http -- <command>`)
   const st = loadState(L)
   const pending = Object.entries(st.units || {}).filter(([, u]) => u.status !== 'done')
@@ -655,7 +731,7 @@ async function cmdAppGate(argv) {
 async function cmdAppLift(argv) {
   const a = parseArgs(argv, ['force'])
   const L = layout(a._[0])
-  const cases = caseFiles(L).map((x) => readJSON(x))
+  const cases = loadCases(L)
   const fr = fallbackRate(L, cases)
   const blockers = []
   if (!cases.length) blockers.push('no app cases recorded')
@@ -674,7 +750,8 @@ async function cmdAppLift(argv) {
     console.log(red('lift refused: Rails alone does not match every case (report above)'))
     return 1
   }
-  for (const f of [path.join(L.rails, 'lib', 'ruby_anything', 'front_door.rb'), path.join(L.rails, 'config', 'initializers', 'ruby_anything.rb'), path.join(L.rails, 'config', 'ruby_anything.yml')]) fs.rmSync(f, { force: true })
+  if (settings(L).kind === 'cli') cliApp.liftCli(L)
+  else for (const f of [path.join(L.rails, 'lib', 'ruby_anything', 'front_door.rb'), path.join(L.rails, 'config', 'initializers', 'ruby_anything.rb'), path.join(L.rails, 'config', 'ruby_anything.yml')]) fs.rmSync(f, { force: true })
   try {
     fs.rmdirSync(path.join(L.rails, 'lib', 'ruby_anything'))
   } catch {}
@@ -689,9 +766,9 @@ async function cmdAppLift(argv) {
 async function cmdApp(argv) {
   const sub = argv[0]
   const rest = argv.slice(1)
-  const table = { record: cmdAppRecord, replay: cmdAppReplay, 'front-door': cmdAppFrontDoor, wire: cmdAppWire, status: cmdAppStatus, lift: cmdAppLift, gate: cmdAppGate }
+  const table = { drift: (r) => require('./drift').cmdDrift(r), record: cmdAppRecord, replay: cmdAppReplay, 'front-door': cmdAppFrontDoor, wire: cmdAppWire, status: cmdAppStatus, lift: cmdAppLift, gate: cmdAppGate }
   if (!table[sub]) throw new Error(`usage: ruby-anything app <${Object.keys(table).join('|')}> <repo> ...`)
   return table[sub](rest)
 }
 
-module.exports = { cmdApp, cmdAppRecord, cmdAppReplay, cmdAppFrontDoor, cmdAppWire, cmdAppStatus, cmdAppLift, cmdAppGate, appGate, htmlText, compareResponse, mergeNoise, matches, caseFiles, fallbackRate, isLifted, settings }
+module.exports = { loadCases, cmdApp, cmdAppRecord, cmdAppReplay, cmdAppFrontDoor, cmdAppWire, cmdAppStatus, cmdAppLift, cmdAppGate, appGate, htmlText, compareResponse, mergeNoise, matches, caseFiles, fallbackRate, isLifted, settings }

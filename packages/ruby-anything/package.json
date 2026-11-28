@@ -38,11 +38,12 @@
     ".mcp.json",
     "README.md",
     "LICENSE",
-    "docs"
+    "docs",
+    "action.yml"
   ],
   "scripts": {
     "prepack": "node scripts/sync-adapters.js",
-    "test": "node test/run.js"
+    "test": "node scripts/test.js"
   },
   "engines": {
     "node": ">=18"

@@ -3,15 +3,16 @@
 // Recording EXECUTES the original: work on a copy, with a test database.
 const fs = require('node:fs')
 const path = require('node:path')
-const { PKG, python, which, runHarness } = require('./util')
+const { PKG, python, which, runHarness, canon } = require('./util')
 
 const POLYGLOT = { go: 'go', java: 'javac', kotlin: 'kotlinc', csharp: 'dotnet', php: 'php', rust: 'rustc', swift: 'swiftc', ruby: 'ruby' }
 
 function adaptersDir() {
+  // Inside the PortPilot repo the live adapters win over a copy left by `npm pack`.
+  const dev = path.resolve(PKG, '..', '..', 'adapters')
+  if (fs.existsSync(path.join(dev, 'polyglot', 'harness.py'))) return dev
   const bundled = path.join(PKG, 'adapters')
   if (fs.existsSync(path.join(bundled, 'polyglot'))) return bundled
-  const dev = path.resolve(PKG, '..', '..', 'adapters') // inside the PortPilot repo
-  if (fs.existsSync(dev)) return dev
   throw new Error('language adapters missing: reinstall ruby-anything')
 }
 
@@ -47,10 +48,12 @@ async function analyzeUnits(root, lang) {
   }
 }
 
-async function record(root, lang, { moduleFile, fn, cases = [], count = 40, seed = 1, mode = 'edge', onEvent }) {
+async function record(root, lang, { moduleFile, fn, cases = [], count = 40, seed = 1, mode = 'edge', pinClock = false, onEvent }) {
   const h = harnessFor(lang)
-  const req = { command: 'record', module_file: moduleFile, function: fn, cases, generate: count ? { count, seed, mode } : null }
-  const { events } = await runHarness(h.argv, req, { env: { ...h.env, PORTPILOT_SRC: root }, cwd: root, onEvent })
+  const req = { command: 'record', module_file: moduleFile, function: fn, cases: '__CASES__', generate: count ? { count, seed, mode } : null, pin_clock: !!pinClock }
+  // cases keep their int/float kinds ({ $n } values) on the way in
+  const raw = JSON.stringify(req).replace('"__CASES__"', canon(cases))
+  const { events } = await runHarness(h.argv, raw, { env: { ...h.env, PORTPILOT_SRC: root }, cwd: root, onEvent })
   return {
     runtime: events.find((e) => e.event === 'plan')?.runtime,
     cases: events.filter((e) => e.event === 'case'),

@@ -1,0 +1,38 @@
+name: ruby-anything release
+
+# Push a tag like ruby-anything-v0.2.0 (matching package.json) to publish to npm.
+# Needs the NPM_TOKEN repository secret (an npm automation token).
+on:
+  push:
+    tags: ["ruby-anything-v*"]
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/ruby-anything
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Tag matches package.json
+        run: |
+          test "ruby-anything-v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -45,7 +45,15 @@ ruby-anything doctor          # checks Ruby, Rails and the runtimes your origina
 
 **What counts as done.** Behavior, not your tests. `record` runs the original on generated and given inputs and saves what each call returns, raises and prints; `app record` saves what each HTTP request answers (status, redirects, JSON, page text), running every request twice so changing values become wildcards. A piece is done when `gate` passes: every recorded case matches, and the checks for edited recordings, stubs, recorded answers pasted into the port, unrecorded error paths, fewer tests than before, rubocop and brakeman all pass. Your own `bin/rails test` runs too.
 
+**Your tests become cases.** `record --from-tests -- pytest` (or `npx jest`, `node --test`) runs the original's own suite with the function instrumented, and every call it makes becomes a recorded case. The source is restored byte for byte afterwards. `--pin-clock` freezes time at 2026-01-01 for the original and the Ruby port alike, so date-dependent code can match.
+
+**Side effects count.** A port that forgets to charge the card or send the receipt must fail. `app record --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port --db-dump "<cmd>"` points the app at local stand-ins that record every outgoing HTTP call and email, and dumps the database after every write; replay checks the Rails app makes the same calls, sends the same mail and leaves the same rows.
+
+**Web apps and CLI tools.** `app record --http` records a server; `app record --cli --inputs cli.jsonl` records a command-line tool (exit code, stdout, stderr, files written, stdin), each run in a throwaway copy of the repo. A CLI's front door is `rails/bin/<name>`: ported commands run in Rails, the rest exec the original.
+
 **The app keeps running.** `app front-door` runs `rails new` with Tailwind and importmap, adds daisyUI, and puts a small Rack middleware in front that proxies every route Rails does not own yet to the original. Routes move over one at a time with `app wire`, each with a kill switch (`RUBY_ANYTHING_UNIT_<NAME>=original`). `app replay` must stay at 100% while the fallback rate drops to zero; then `app lift` removes the proxy.
+
+**The original keeps changing?** `ruby-anything drift` re-runs the original on every recorded case and lists what now answers differently, plus routes no case records. CI runs the tests on Linux, Windows and macOS, and the bundled GitHub Action runs `gate` on every pull request.
 
 **A new frontend, the same pages.** Pages are rebuilt as ERB views with Turbo Frames and Streams, Stimulus controllers and daisyUI components. Replay compares them by visible text, so the markup is new but every heading, label, price and empty state must still be there. JSON responses must match exactly.
 
@@ -64,17 +72,27 @@ Everything it writes lives in `<repo>/rails/`: the Rails app, and `rails/port/` 
 | `ruby-anything go [-- <start command>]` | Move the migration to its next stage and write `rails/port/TASK.md` |
 | `ruby-anything analyze <repo>` | Plan: routes, templates, functions in waves, dependencies, decisions |
 | `ruby-anything bridge <repo> <unit>` | Ruby skeleton for one function in `app/services` |
-| `ruby-anything record <repo> <unit>` | Record the original function on edge cases and `--inputs` |
+| `ruby-anything record <repo> <unit>` | Record the original function on edge cases, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` |
 | `ruby-anything diff <repo> <unit>` | Replay the cases against the Ruby port (must be N/N) |
 | `ruby-anything gate <repo> <unit> \| --all \| --app` | Done means gate passes |
 | `ruby-anything rules <repo> [--add "<rule>"]` | Behavior you corrected, kept by every later piece |
-| `ruby-anything app record <repo> --http -- <start command>` | Record the whole original over HTTP |
+| `ruby-anything drift <repo>` | Has the original changed since it was recorded? |
+| `ruby-anything app record <repo> --http -- <start command>` | Record the whole original over HTTP (`--effect-env`, `--db-dump` for side effects) |
+| `ruby-anything app record <repo> --cli --inputs cli.jsonl -- <command>` | Record a CLI tool |
 | `ruby-anything app front-door <repo>` | Rails app that proxies routes not ported yet |
-| `ruby-anything app wire <repo> <unit> --route "GET /path/:id"` | Hand a route to Rails |
+| `ruby-anything app wire <repo> <unit> --route "GET /path/:id"` | Hand a route to Rails (`--command <name>` for a CLI) |
 | `ruby-anything app replay <repo>` | Replay every HTTP case through Rails (`--original`, `--case`) |
 | `ruby-anything app status <repo>` | Fallback rate, wired routes, units done |
 | `ruby-anything app lift <repo>` | Remove the proxy once nothing falls back |
 | `ruby-anything setup \| doctor \| mcp` | Install for agents, check runtimes, MCP server |
+
+## In CI
+
+```yaml
+- uses: akkisavi/rust-anything/packages/ruby-anything@master
+  with:
+    app: "true"      # also bin/rails test, rubocop, brakeman and the full replay
+```
 
 ## License
 

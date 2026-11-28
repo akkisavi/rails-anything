@@ -12,13 +12,16 @@ Plan
 
 One unit (a function)
   bridge <repo> <unit>             Ruby skeleton in rails/app/services + TASK.md
-  record <repo> <unit> [--inputs f] [--count N]   the original's behavior -> rails/port/cases
+  record <repo> <unit> [--inputs f] [--count N] [--pin-clock] [--from-tests -- <test cmd>]
+                                   the original's behavior -> rails/port/cases
   diff <repo> <unit> [--json]      replay the cases against the Ruby port (must be N/N)
   gate <repo> <unit>|--all|--app   done means gate passes
   rules <repo> [--add "<rule>"]    behavior the user corrected; every unit keeps it
+  drift <repo>                     has the original changed since recording? (units + app)
 
 Whole app
-  app record <repo> --http [--inputs f] [--db-reset cmd] -- <start command>
+  app record <repo> --http [--inputs f] [--db-reset cmd] [--db-dump cmd]
+             [--effect-env NAME=http|smtp|smtp_host|smtp_port,...] -- <start command>
   app front-door <repo>            Rails 8 app that proxies routes not ported yet to the original
   app wire <repo> <unit> --route "GET /path/:id"
   app replay <repo> [--original] [--case name] [--mode text|status|exact]
@@ -63,6 +66,8 @@ async function main(argv) {
       return require('./units').cmdRules(rest)
     case 'app':
       return require('./app').cmdApp(rest)
+    case 'drift':
+      return require('./drift').cmdDrift(rest)
     case 'map':
       return require('./app').cmdAppStatus([...rest, '--write'])
     case 'mcp':

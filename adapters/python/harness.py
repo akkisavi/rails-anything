@@ -361,7 +361,45 @@ def observable(result):
     return json.dumps({k: result[k] for k in ("outcome", "stdout", "stderr", "effects")}, sort_keys=True)
 
 
+PIN_EPOCH = 1767225600  # 2026-01-01T00:00:00Z
+
+
+def pin_clock():
+    """Freeze the clock at PIN_EPOCH for code imported after this (time, datetime). Opt-in: pin_clock."""
+    import datetime as _dt
+    import time as _time
+
+    _time.time = lambda: float(PIN_EPOCH)
+    _time.time_ns = lambda: PIN_EPOCH * 1_000_000_000
+    real = _dt.datetime
+
+    class PinnedDatetime(real):
+        @classmethod
+        def now(cls, tz=None):
+            utc = real.fromtimestamp(PIN_EPOCH, _dt.timezone.utc)
+            return utc.astimezone(tz) if tz else utc.replace(tzinfo=None)
+
+        @classmethod
+        def utcnow(cls):
+            return real.fromtimestamp(PIN_EPOCH, _dt.timezone.utc).replace(tzinfo=None)
+
+        @classmethod
+        def today(cls):
+            return cls.now()
+
+    class PinnedDate(_dt.date):
+        @classmethod
+        def today(cls):
+            return _dt.date(2026, 1, 1)
+
+    _dt.datetime = PinnedDatetime
+    _dt.date = PinnedDate
+
+
 def record(req):
+    pinned = bool(req.get("pin_clock"))
+    if pinned:
+        pin_clock()
     fn = load_function(req["module_file"], req["function"])
     cases = list(req.get("cases", []))
     gen = req.get("generate") or {}
@@ -370,7 +408,11 @@ def record(req):
     emit("log", message=f"recording {len(cases)} cases for {req['function']} (python {sys.version.split()[0]})")
     emit("plan", total=len(cases), runtime=f"python {sys.version.split()[0]}")
     for index, case in enumerate(cases):
+        if pinned:
+            random.seed(0)
         first = run_case(fn, case)
+        if pinned:
+            random.seed(0)
         second = run_case(fn, case)
         stable = observable(first) == observable(second)
         emit("case", index=index, ref=case.get("ref"), origin=case.get("origin", "manual"), args=case.get("args", []),

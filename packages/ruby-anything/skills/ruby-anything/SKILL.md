@@ -71,7 +71,18 @@ objects).
 ruby-anything bridge <repo> <unit-id>      # Ruby skeleton + rails/port/TASK.md; never overwrites a method
 ruby-anything record <repo> <unit-id>      # the original's behavior on edge cases -> rails/port/cases/*.jsonl
 ruby-anything record <repo> <unit-id> --inputs real.jsonl   # {"fn": name, "args": [...]} per line
+ruby-anything record <repo> <unit-id> --from-tests -- pytest     # or: npx jest, npx vitest run, node --test
+ruby-anything record <repo> <unit-id> --pin-clock          # time and dates read 2026-01-01T00:00:00Z
 ```
+
+- **The original has tests? Record their calls**: `--from-tests -- <test command>` runs the suite
+  with the function instrumented (Python, TypeScript, JavaScript), and every distinct call it makes
+  becomes a case next to the generated ones (`--no-generate` for only those). The source file is
+  restored byte for byte afterwards, also after a crash.
+- **The function reads the clock** (`datetime.now`, `Date.now`, `time.time`, `date.today`):
+  record with `--pin-clock`. The original then sees 2026-01-01T00:00:00Z and `diff` runs the port
+  with `Time.now`, `Date.today` and `DateTime.now` frozen at the same instant. Random numbers cannot
+  match across languages: make the random value an argument (or inject a generator) instead.
 
 **A port keeps behavior, bugs included.** Port a known bug as it is; fix it in its own change
 after `gate` passes, with each case it changes in `rails/port/known-diffs.jsonl`
@@ -103,7 +114,12 @@ corrects how the port behaves, add it right away: `ruby-anything rules <repo> --
 ruby-anything diff <repo> <unit-id>       # must be N/N; groups mismatches and names where each first differs
 ```
 
-A mismatch is a behavior difference: fix the port, never the recording. When `diff` says the port
+A mismatch is a behavior difference: fix the port, never the recording.
+
+**The original keeps changing?** After pulling upstream changes (and in CI while the original is
+still developed), run `ruby-anything drift <repo>`: it re-runs the original on every recorded unit
+case and HTTP/CLI case and lists what now answers differently, plus routes no case records. For
+each drifted unit: `record` again, then `diff`; the new mismatches are what changed upstream. When `diff` says the port
 is **stalled** (three changes to the port in a row gained no matching case), stop editing: show the
 user the remaining mismatches and ask. They may know the rule you are missing.
 

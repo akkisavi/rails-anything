@@ -133,17 +133,24 @@ ${u.risks && u.risks.length ? `\nRisks: ${u.risks.join('; ')}\n` : ''}`,
 
 // ------------------------------------------------------------------ record
 async function cmdRecord(argv) {
-  const a = parseArgs(argv)
+  const a = parseArgs(argv, ['fromTests', 'pinClock', 'noGenerate'])
   const L = layout(a._[0])
   const u = findUnit(L, a._[1])
   if (!u.recordable) throw new Error(`${u.id} is a ${u.kind} and cannot be recorded alone; check it through app record/replay`)
   const extra = a.inputs ? readLines(path.resolve(a.inputs)).filter((c) => !c.fn || c.fn === u.name).map((c) => ({ args: c.args || [], kwargs: c.kwargs || {}, origin: 'input' })) : []
+  if (a.fromTests) {
+    const t = require('./fromtests').captureFromTests(L.root, u, a.rest, { log: (m) => console.error(dim(m)) })
+    console.error(dim(`the test suite made ${t.calls.length} distinct calls to ${u.name}${t.status ? ` (tests exited with ${t.status})` : ''}`))
+    if (!t.calls.length && t.status) console.error(t.output.trim().split('\n').slice(-15).join('\n'))
+    extra.push(...t.calls)
+  }
   console.error(dim(`recording ${u.id} (runs the original code)`))
   const r = await adapters.record(L.root, u.lang, {
     moduleFile: u.file,
     fn: u.name,
     cases: extra,
-    count: a.count === undefined ? 40 : Number(a.count),
+    count: a.noGenerate ? 0 : a.count === undefined ? 40 : Number(a.count),
+    pinClock: !!a.pinClock,
     seed: Number(a.seed || 1),
     mode: a.fuzz ? 'fuzz' : 'edge',
   })
@@ -151,7 +158,7 @@ async function cmdRecord(argv) {
   const text = r.cases.map((c, i) => `{"ref":"c${i + 1}","origin":${JSON.stringify(c.origin || 'generated')},"args":${canon(c.args)},"kwargs":${canon(c.kwargs || {})},"stable":${!!c.stable},"outcome":${canon(c.outcome)},"stdout":${JSON.stringify(c.stdout || '')},"stderr":${JSON.stringify(c.stderr || '')}}`).join('\n') + '\n'
   writeFile(file, text)
   const s = loadState(L)
-  s.units[u.id] = { ...(s.units[u.id] || {}), cases_file: relTo(L.root, file), cases_sha: sha256(text), recorded_at: new Date().toISOString(), runtime: r.runtime, source_sha: sha256(fs.readFileSync(path.join(L.root, u.file))) }
+  s.units[u.id] = { ...(s.units[u.id] || {}), cases_file: relTo(L.root, file), cases_sha: sha256(text), recorded_at: new Date().toISOString(), runtime: r.runtime, pin_clock: !!a.pinClock, source_sha: sha256(fs.readFileSync(path.join(L.root, u.file))) }
   saveState(L, s)
   const raises = r.cases.filter((c) => c.outcome.kind === 'raise').length
   const unstable = r.cases.filter((c) => c.stable === false).length
@@ -221,6 +228,7 @@ async function replay(L, u, entry, cases, command = 'replay') {
     receiver: entry.receiver,
     method: entry.method,
     instance: !!entry.instance,
+    pin_clock: !!entry.pin_clock,
     cases: cases.map((c) => ({ ref: c.ref, args: c.args, kwargs: c.kwargs })),
     iterations: 30,
   }
