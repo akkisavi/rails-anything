@@ -3,6 +3,7 @@
 <p align="center">
 <a href="https://www.npmjs.com/package/ruby-anything"><img src="https://img.shields.io/npm/v/ruby-anything?style=flat&colorA=111111&colorB=a51c1c&label=npm" alt="npm version"></a>
 <a href="https://www.npmjs.com/package/ruby-anything"><img src="https://img.shields.io/npm/d18m/ruby-anything?style=flat&colorA=111111&colorB=a51c1c&label=npm%20downloads" alt="npm downloads"></a>
+<a href="https://github.com/akkisavi/ruby-anything/actions/workflows/ruby-anything.yml"><img src="https://github.com/akkisavi/ruby-anything/actions/workflows/ruby-anything.yml/badge.svg?branch=master" alt="tests"></a>
 <a href="#license"><img src="https://img.shields.io/badge/license-MIT-111111?style=flat&colorA=111111&colorB=a51c1c" alt="MIT license"></a>
 </p>
 
@@ -89,6 +90,18 @@ Everything it writes lives in `<repo>/rails/`: the Rails app, and `rails/port/` 
 | `ruby-anything app status <repo>` | Fallback rate, wired routes, units done |
 | `ruby-anything app lift <repo>` | Remove the proxy once nothing falls back |
 | `ruby-anything setup \| doctor \| mcp` | Install for agents, check runtimes, MCP server |
+
+## Tested
+
+Every push runs the end-to-end suite on **Ubuntu, Windows and macOS** in
+[GitHub Actions](https://github.com/akkisavi/ruby-anything/actions/workflows/ruby-anything.yml).
+It drives real Python and Node originals through the recorders, real Ruby ports through the
+replay harness, and real HTTP, SMTP and SQLite for side effects. It checks both that a correct
+port passes and that a wrong one is caught: half-up vs banker's rounding, `1` vs `1.0`, a
+forgotten email, a wrong exit code, an edited recording, a recorded answer pasted into the port.
+
+**22 of 22 pass.** Every test, with its result and time: [test results](docs/test-results.md)
+(regenerate with `npm run test:report`).
 
 ## In CI
 

@@ -43,7 +43,8 @@
     "!adapters/node/node_modules"
   ],
   "scripts": {
-    "test": "node scripts/test.js"
+    "test": "node scripts/test.js",
+    "test:report": "node scripts/test-report.js"
   },
   "engines": {
     "node": ">=18"
