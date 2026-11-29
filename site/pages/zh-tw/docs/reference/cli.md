@@ -8,6 +8,7 @@ description: "所有 ruby-anything 指令。"
 | 指令 | 用途 |
 |---|---|
 | `ruby-anything go [-- <start command>]` | 把遷移推進到下一個階段，並寫出 `rails/port/TASK.md` |
+| `ruby-anything status [<repo>] [--json]` | 遷移停在哪裡：階段、下一步、未完成的單元（唯讀；在新工作階段中先執行它） |
 | `ruby-anything analyze <repo>` | 規劃：路由、模板、依波次排列的函式、相依套件、決策 |
 | `ruby-anything bridge <repo> <unit>` | 在 `app/services` 中為某個函式產生 Ruby 骨架 |
 | `ruby-anything record <repo> <unit>` | 用邊界案例、`--inputs`、`--from-tests -- <test cmd>`、`--pin-clock` 錄製原版函式 |

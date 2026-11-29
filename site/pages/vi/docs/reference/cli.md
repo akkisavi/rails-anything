@@ -8,6 +8,7 @@ description: "Mọi lệnh của ruby-anything."
 | Lệnh | Chức năng |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Đưa migration sang giai đoạn tiếp theo và ghi ra `rails/port/TASK.md` |
+| `ruby-anything status [<repo>] [--json]` | Quá trình chuyển đổi dừng ở đâu: giai đoạn, bước tiếp theo, các unit còn mở (chỉ đọc; chạy đầu tiên trong phiên mới) |
 | `ruby-anything analyze <repo>` | Kế hoạch: route, template, function theo từng đợt, dependency, quyết định |
 | `ruby-anything bridge <repo> <unit>` | Khung Ruby cho một function trong `app/services` |
 | `ruby-anything record <repo> <unit>` | Ghi lại function gốc trên các edge case, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` |

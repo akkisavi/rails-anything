@@ -122,9 +122,9 @@
         "k": "исходных языков: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust и Swift"
       },
       {
-        "v": "5",
+        "v": "8",
         "unit": "",
-        "k": "агентов для кодинга настраиваются одной командой: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+        "k": "агентов для кодинга настраиваются одной командой: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline"
       },
       {
         "v": "100",
@@ -138,7 +138,7 @@
       }
     ],
     "installTitle": "Установка",
-    "installDesc": "Установите CLI, затем добавьте скилл и MCP-сервер в Claude Code, Codex, Cursor, Gemini CLI и OpenCode.",
+    "installDesc": "Установите CLI, затем добавьте скилл и MCP-сервер в Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot и Cline.",
     "installNote": "Запись выполняет настоящий код оригинала. Работайте с копией и тестовой базой данных (`--db-reset \"<command>\"`).",
     "agentPrompt": "Установи Ruby Anything: выполни `npm install -g ruby-anything`, затем `ruby-anything setup`.",
     "agentRestart": "Скажи, когда тебя перезапустить.",
@@ -225,7 +225,7 @@
       },
       {
         "title": "Подключите его к агенту",
-        "text": "`ruby-anything setup` добавляет скилл и MCP-сервер в Claude Code, Codex, Cursor, Gemini CLI и OpenCode."
+        "text": "`ruby-anything setup` добавляет скилл и MCP-сервер в Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot и Cline."
       },
       {
         "title": "Проверьте тулчейн",

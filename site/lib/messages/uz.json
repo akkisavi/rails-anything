@@ -122,9 +122,9 @@
         "k": "manba tili: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust va Swift"
       },
       {
-        "v": "5",
+        "v": "8",
         "unit": "",
-        "k": "bitta buyruq bilan sozlanadigan dasturlash agenti: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+        "k": "bitta buyruq bilan sozlanadigan dasturlash agenti: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline"
       },
       {
         "v": "100",
@@ -138,7 +138,7 @@
       }
     ],
     "installTitle": "O'rnatish",
-    "installDesc": "CLI'ni o'rnating, so'ng skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI va OpenCode'ga qo'shing.",
+    "installDesc": "CLI'ni o'rnating, so'ng skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot va Cline'ga qo'shing.",
     "installNote": "Yozib olish asl ilovaning haqiqiy kodini ishga tushiradi. Nusxada va test ma'lumotlar bazasi (`--db-reset \"<command>\"`) bilan ishlang.",
     "agentPrompt": "Ruby Anything'ni o'rnating: `npm install -g ruby-anything`, so'ng `ruby-anything setup` buyrug'ini ishga tushiring.",
     "agentRestart": "Sizni qachon qayta ishga tushirishimni ayting.",
@@ -225,7 +225,7 @@
       },
       {
         "title": "Agentingizda roʻyxatdan oʻtkazish",
-        "text": "`ruby-anything setup` skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI va OpenCode'ga qo'shadi."
+        "text": "`ruby-anything setup` skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot va Cline'ga qo'shadi."
       },
       {
         "title": "Vositalarni tekshirish",

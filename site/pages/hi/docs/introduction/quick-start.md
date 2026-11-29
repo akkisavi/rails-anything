@@ -7,7 +7,7 @@ description: "Ruby Anything install करें, उसे अपने coding 
 
 ## यह काम अपने agent से करवाएँ
 
-इसे Claude Code, Codex, Cursor, Gemini CLI या OpenCode में paste करें:
+इसे Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot या Cline में paste करें:
 
 ```text
 Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
@@ -20,7 +20,7 @@ checkpoints पर रुकता है।
 
 ```sh
 npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
 ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 

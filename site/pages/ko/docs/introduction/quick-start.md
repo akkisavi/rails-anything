@@ -7,7 +7,7 @@ description: "Ruby Anything을 설치하고, 코딩 에이전트에 등록한 �
 
 ## 에이전트에게 맡기기
 
-다음 내용을 Claude Code, Codex, Cursor, Gemini CLI 또는 OpenCode에 붙여 넣으세요.
+다음 내용을 Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot 또는 Cline에 붙여 넣으세요.
 
 ```text
 Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
@@ -20,7 +20,7 @@ Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup.
 
 ```sh
 npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
 ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 

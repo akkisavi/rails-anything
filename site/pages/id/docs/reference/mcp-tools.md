@@ -7,7 +7,7 @@ description: "Langkah-langkah migrasi sebagai tool MCP."
 
 `ruby-anything mcp` menjalankan MCP server dengan langkah-langkah yang sama seperti CLI:
 
-`go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
+`status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.
 
 Server ini juga menyediakan dua prompt: `port_whole_app` (memigrasikan seluruh aplikasi ke Rails +

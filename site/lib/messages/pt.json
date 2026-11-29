@@ -117,12 +117,12 @@
   "home": {
     "stats": [
       { "v": "10", "unit": "", "k": "linguagens de origem: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust e Swift" },
-      { "v": "5", "unit": "", "k": "agentes de código configurados com um único comando: Claude Code, Codex, Cursor, Gemini CLI, OpenCode" },
+      { "v": "8", "unit": "", "k": "agentes de código configurados com um único comando: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline" },
       { "v": "100", "unit": "%", "k": "dos casos gravados precisam bater antes de uma parte passar no gate" },
       { "v": "0", "unit": "%", "k": "de fallback para o original antes de o app lift deixar uma aplicação Rails pura" }
     ],
     "installTitle": "Instalação",
-    "installDesc": "Instale a CLI e depois adicione a skill e o servidor MCP ao Claude Code, Codex, Cursor, Gemini CLI e OpenCode.",
+    "installDesc": "Instale a CLI e depois adicione a skill e o servidor MCP ao Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e Cline.",
     "installNote": "A gravação executa o código real do original. Trabalhe em uma cópia, com um banco de dados de teste (`--db-reset \"<command>\"`).",
     "agentPrompt": "Instale o Ruby Anything: execute `npm install -g ruby-anything` e depois `ruby-anything setup`.",
     "agentRestart": "Avise-me quando eu precisar reiniciar você.",
@@ -183,7 +183,7 @@
     "ctaDocs": "Leia a documentação",
     "installSteps": [
       { "title": "Instale a CLI", "text": "Um único pacote do npm." },
-      { "title": "Registre-a no seu agente", "text": "`ruby-anything setup` adiciona a skill e o servidor MCP ao Claude Code, Codex, Cursor, Gemini CLI e OpenCode." },
+      { "title": "Registre-a no seu agente", "text": "`ruby-anything setup` adiciona a skill e o servidor MCP ao Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e Cline." },
       { "title": "Verifique seu toolchain", "text": "`ruby-anything doctor` verifica Ruby, Rails e os runtimes de que seu original precisa." }
     ],
     "commands": [

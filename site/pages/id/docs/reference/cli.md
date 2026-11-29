@@ -8,6 +8,7 @@ description: "Semua perintah ruby-anything."
 | Perintah | Fungsinya |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Memajukan migrasi ke tahap berikutnya dan menulis `rails/port/TASK.md` |
+| `ruby-anything status [<repo>] [--json]` | Di mana migrasi berhenti: tahap, langkah berikutnya, unit yang belum selesai (hanya membaca; jalankan pertama kali di sesi baru) |
 | `ruby-anything analyze <repo>` | Rencana: route, template, fungsi dalam wave, dependency, keputusan |
 | `ruby-anything bridge <repo> <unit>` | Kerangka Ruby untuk satu fungsi di `app/services` |
 | `ruby-anything record <repo> <unit>` | Merekam fungsi asli pada edge case, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` |

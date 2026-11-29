@@ -1,6 +1,6 @@
 ---
 title: "Thiết lập agent của bạn"
-description: "Thêm skill và MCP server của Ruby Anything vào Claude Code, Codex, Cursor, Gemini CLI và OpenCode."
+description: "Thêm skill và MCP server của Ruby Anything vào Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot và Cline."
 ---
 
 # Thiết lập agent của bạn
@@ -9,8 +9,8 @@ description: "Thêm skill và MCP server của Ruby Anything vào Claude Code, C
 ruby-anything setup
 ```
 
-`setup` thêm skill và MCP server vào **Claude Code, Codex, Cursor, Gemini CLI và
-OpenCode**. Sau đó hãy khởi động lại agent để nó nhận chúng.
+`setup` thêm skill và MCP server vào **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot và
+Cline**. Sau đó hãy khởi động lại agent để nó nhận chúng.
 
 ## Các MCP client khác
 

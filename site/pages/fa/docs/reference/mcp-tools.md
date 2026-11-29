@@ -7,7 +7,7 @@ description: "گام‌های یک مهاجرت به‌صورت ابزارهای
 
 `ruby-anything mcp` یک سرور MCP با همان گام‌های CLI اجرا می‌کند:
 
-`go`، `analyze`، `bridge`، `record`، `diff`، `gate`، `rules`، `app_record`، `app_replay`،
+`status`، `go`، `analyze`، `bridge`، `record`، `diff`، `gate`، `rules`، `app_record`، `app_replay`،
 `app_front_door`، `app_wire`، `app_status`، `app_lift`، `doctor`.
 
 همچنین دو prompt ارائه می‌دهد: `port_whole_app` (مهاجرت کل اپ به Rails + Hotwire + daisyUI)

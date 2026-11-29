@@ -1,6 +1,6 @@
 ---
 title: "Agentni sozlash"
-description: "Ruby Anything skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI va OpenCode'ga qo'shing."
+description: "Ruby Anything skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot va Cline'ga qo'shing."
 ---
 
 # Agentni sozlash
@@ -9,7 +9,7 @@ description: "Ruby Anything skill va MCP serverini Claude Code, Codex, Cursor, G
 ruby-anything setup
 ```
 
-`setup` skill va MCP serverini **Claude Code, Codex, Cursor, Gemini CLI va OpenCode**'ga qo'shadi. Keyin ularni yuklashi uchun agentni qayta ishga tushiring.
+`setup` skill va MCP serverini **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot va Cline**'ga qo'shadi. Keyin ularni yuklashi uchun agentni qayta ishga tushiring.
 
 ## Boshqa MCP klienti
 

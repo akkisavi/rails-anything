@@ -7,7 +7,7 @@ description: "I passi di una migrazione come tool MCP."
 
 `ruby-anything mcp` avvia un server MCP con gli stessi passi della CLI:
 
-`go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
+`status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.
 
 Offre anche due prompt: `port_whole_app` (migra l'intera app a Rails + Hotwire + daisyUI)

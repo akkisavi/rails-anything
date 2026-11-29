@@ -1,6 +1,6 @@
 ---
 title: "إعداد الوكيل"
-description: "أضف skill الخاص بـ Ruby Anything وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode."
+description: "أضف skill الخاص بـ Ruby Anything وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline."
 ---
 
 # إعداد الوكيل
@@ -9,7 +9,7 @@ description: "أضف skill الخاص بـ Ruby Anything وخادم MCP إلى C
 ruby-anything setup
 ```
 
-يضيف `setup` الـ skill وخادم MCP إلى **Claude Code وCodex وCursor وGemini CLI وOpenCode**.
+يضيف `setup` الـ skill وخادم MCP إلى **Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline**.
 أعد تشغيل الوكيل بعد ذلك ليتعرّف عليهما.
 
 ## أي عميل MCP آخر

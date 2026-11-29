@@ -8,6 +8,7 @@ description: "Tutti i comandi di ruby-anything."
 | Comando | Cosa fa |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Porta la migrazione alla fase successiva e scrive `rails/port/TASK.md` |
+| `ruby-anything status [<repo>] [--json]` | Dove si è fermata la migrazione: fase, passo successivo, unità aperte (sola lettura; eseguilo per primo in una nuova sessione) |
 | `ruby-anything analyze <repo>` | Piano: route, template, funzioni a ondate, dipendenze, decisioni |
 | `ruby-anything bridge <repo> <unit>` | Scheletro Ruby per una funzione in `app/services` |
 | `ruby-anything record <repo> <unit>` | Registra la funzione originale su edge case, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` |

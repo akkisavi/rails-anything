@@ -8,6 +8,7 @@ description: "Tüm ruby-anything komutları."
 | Komut | Ne yapar |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Migration'ı bir sonraki aşamasına taşır ve `rails/port/TASK.md` dosyasını yazar |
+| `ruby-anything status [<repo>] [--json]` | Geçişin nerede kaldığı: aşama, sonraki adım, açık birimler (yalnızca okur; yeni bir oturumda önce bunu çalıştırın) |
 | `ruby-anything analyze <repo>` | Plan: route'lar, template'ler, dalgalar halinde fonksiyonlar, bağımlılıklar, kararlar |
 | `ruby-anything bridge <repo> <unit>` | `app/services` içinde tek bir fonksiyon için Ruby iskeleti |
 | `ruby-anything record <repo> <unit>` | Orijinal fonksiyonu edge case'ler, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` ile kaydeder |

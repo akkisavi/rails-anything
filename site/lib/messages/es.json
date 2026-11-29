@@ -122,9 +122,9 @@
         "k": "lenguajes de origen: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust y Swift"
       },
       {
-        "v": "5",
+        "v": "8",
         "unit": "",
-        "k": "agentes de código configurados con un solo comando: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+        "k": "agentes de código configurados con un solo comando: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline"
       },
       {
         "v": "100",
@@ -138,7 +138,7 @@
       }
     ],
     "installTitle": "Instalación",
-    "installDesc": "Instala la CLI y después añade la skill y el servidor MCP a Claude Code, Codex, Cursor, Gemini CLI y OpenCode.",
+    "installDesc": "Instala la CLI y después añade la skill y el servidor MCP a Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot y Cline.",
     "installNote": "La grabación ejecuta el código real del original. Trabaja sobre una copia, con una base de datos de pruebas (`--db-reset \"<command>\"`).",
     "agentPrompt": "Instala Ruby Anything: ejecuta `npm install -g ruby-anything` y después `ruby-anything setup`.",
     "agentRestart": "Dime cuándo debo reiniciarte.",
@@ -225,7 +225,7 @@
       },
       {
         "title": "Regístrala en tu agente",
-        "text": "`ruby-anything setup` añade la skill y el servidor MCP a Claude Code, Codex, Cursor, Gemini CLI y OpenCode."
+        "text": "`ruby-anything setup` añade la skill y el servidor MCP a Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot y Cline."
       },
       {
         "title": "Comprueba tu toolchain",

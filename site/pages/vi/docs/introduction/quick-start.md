@@ -7,7 +7,7 @@ description: "Cài Ruby Anything, đăng ký nó với coding agent của bạn 
 
 ## Để agent làm thay bạn
 
-Dán đoạn này vào Claude Code, Codex, Cursor, Gemini CLI hoặc OpenCode:
+Dán đoạn này vào Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot hoặc Cline:
 
 ```text
 Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
@@ -20,7 +20,7 @@ Agent sẽ nạp skill Ruby Anything, hỏi bạn các quyết định mà bản
 
 ```sh
 npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
 ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 

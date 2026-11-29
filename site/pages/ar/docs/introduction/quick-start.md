@@ -7,7 +7,7 @@ description: "ثبّت Ruby Anything، وسجّله لدى وكيل البرمج
 
 ## دع وكيلك يتولّى الأمر
 
-الصق هذا في Claude Code أو Codex أو Cursor أو Gemini CLI أو OpenCode:
+الصق هذا في Claude Code أو Codex أو Cursor أو Gemini CLI أو OpenCode أو Windsurf أو GitHub Copilot أو Cline:
 
 ```text
 Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
@@ -20,7 +20,7 @@ Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup.
 
 ```sh
 npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
 ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 

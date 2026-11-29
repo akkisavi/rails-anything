@@ -8,6 +8,7 @@ description: "كل أوامر ruby-anything."
 | الأمر | ما يفعله |
 |---|---|
 | `ruby-anything go [-- <start command>]` | ينقل عملية الترحيل إلى مرحلتها التالية ويكتب `rails/port/TASK.md` |
+| `ruby-anything status [<repo>] [--json]` | أين توقفت عملية الترحيل: المرحلة والخطوة التالية والوحدات المفتوحة (للقراءة فقط؛ شغّله أولًا في جلسة جديدة) |
 | `ruby-anything analyze <repo>` | الخطة: المسارات والقوالب والدوال على دفعات، والاعتماديات والقرارات |
 | `ruby-anything bridge <repo> <unit>` | هيكل Ruby لدالة واحدة في `app/services` |
 | `ruby-anything record <repo> <unit>` | يسجّل الدالة الأصلية على حالات حدّية، `--inputs`، `--from-tests -- <test cmd>`، `--pin-clock` |

@@ -7,7 +7,7 @@ description: "Các bước của một migration dưới dạng công cụ MCP."
 
 `ruby-anything mcp` chạy một MCP server với các bước giống như CLI:
 
-`go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
+`status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.
 
 Nó cũng cung cấp hai prompt: `port_whole_app` (chuyển cả ứng dụng sang Rails + Hotwire + daisyUI)

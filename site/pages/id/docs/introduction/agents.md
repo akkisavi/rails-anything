@@ -1,6 +1,6 @@
 ---
 title: "Siapkan agent Anda"
-description: "Tambahkan skill dan MCP server Ruby Anything ke Claude Code, Codex, Cursor, Gemini CLI, dan OpenCode."
+description: "Tambahkan skill dan MCP server Ruby Anything ke Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, dan Cline."
 ---
 
 # Siapkan agent Anda
@@ -9,8 +9,8 @@ description: "Tambahkan skill dan MCP server Ruby Anything ke Claude Code, Codex
 ruby-anything setup
 ```
 
-`setup` menambahkan skill dan MCP server ke **Claude Code, Codex, Cursor, Gemini CLI, dan
-OpenCode**. Setelah itu, restart agent agar keduanya terbaca.
+`setup` menambahkan skill dan MCP server ke **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, dan
+Cline**. Setelah itu, restart agent agar keduanya terbaca.
 
 ## Klien MCP lainnya
 

@@ -1,6 +1,6 @@
 ---
 title: "Агентны көйләү"
-description: "Ruby Anything skill һәм MCP серверын Claude Code, Codex, Cursor, Gemini CLI һәм OpenCode өчен өстәгез."
+description: "Ruby Anything skill һәм MCP серверын Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot һәм Cline өчен өстәгез."
 ---
 
 # Агентны көйләү
@@ -9,7 +9,7 @@ description: "Ruby Anything skill һәм MCP серверын Claude Code, Codex
 ruby-anything setup
 ```
 
-`setup` skill һәм MCP серверын **Claude Code, Codex, Cursor, Gemini CLI һәм OpenCode** өчен өсти. Аларны йөкләсен өчен агентны яңадан эшләтегез.
+`setup` skill һәм MCP серверын **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot һәм Cline** өчен өсти. Аларны йөкләсен өчен агентны яңадан эшләтегез.
 
 ## Башка MCP клиенты
 

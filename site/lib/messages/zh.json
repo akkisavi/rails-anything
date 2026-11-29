@@ -117,12 +117,12 @@
   "home": {
     "stats": [
       { "v": "10", "unit": "", "k": "种源语言：TypeScript、JavaScript、Python、Go、Java、Kotlin、C#、PHP、Rust 和 Swift" },
-      { "v": "5", "unit": "", "k": "个编程 Agent 一条命令即可配置：Claude Code、Codex、Cursor、Gemini CLI、OpenCode" },
+      { "v": "8", "unit": "", "k": "个编程 Agent 一条命令即可配置：Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline" },
       { "v": "100", "unit": "%", "k": "的录制用例必须匹配，一个部分才能通过 gate" },
       { "v": "0", "unit": "%", "k": "回退到原应用，才能执行 app lift，留下纯 Rails 应用" }
     ],
     "installTitle": "安装",
-    "installDesc": "安装 CLI，然后把 skill 和 MCP 服务器添加到 Claude Code、Codex、Cursor、Gemini CLI 和 OpenCode。",
+    "installDesc": "安装 CLI，然后把 skill 和 MCP 服务器添加到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 和 Cline。",
     "installNote": "录制会运行原应用的真实代码。请在副本上操作，并使用测试数据库（`--db-reset \"<command>\"`）。",
     "agentPrompt": "安装 Ruby Anything：运行 `npm install -g ruby-anything`，然后运行 `ruby-anything setup`。",
     "agentRestart": "需要重启你的时候告诉我。",
@@ -183,7 +183,7 @@
     "ctaDocs": "阅读文档",
     "installSteps": [
       { "title": "安装 CLI", "text": "从 npm 安装一个包即可。" },
-      { "title": "注册到你的 Agent", "text": "`ruby-anything setup` 会把 skill 和 MCP 服务器添加到 Claude Code、Codex、Cursor、Gemini CLI 和 OpenCode。" },
+      { "title": "注册到你的 Agent", "text": "`ruby-anything setup` 会把 skill 和 MCP 服务器添加到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 和 Cline。" },
       { "title": "检查工具链", "text": "`ruby-anything doctor` 会检查 Ruby、Rails 以及原应用所需的运行时。" }
     ],
     "commands": [

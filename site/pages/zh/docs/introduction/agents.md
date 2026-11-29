@@ -1,6 +1,6 @@
 ---
 title: "配置你的 Agent"
-description: "将 Ruby Anything 的 skill 和 MCP 服务器添加到 Claude Code、Codex、Cursor、Gemini CLI 和 OpenCode。"
+description: "将 Ruby Anything 的 skill 和 MCP 服务器添加到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 和 Cline。"
 ---
 
 # 配置你的 Agent
@@ -9,7 +9,7 @@ description: "将 Ruby Anything 的 skill 和 MCP 服务器添加到 Claude Code
 ruby-anything setup
 ```
 
-`setup` 会把 skill 和 MCP 服务器添加到 **Claude Code、Codex、Cursor、Gemini CLI 和 OpenCode**。完成后重启 Agent，让它加载这些配置。
+`setup` 会把 skill 和 MCP 服务器添加到 **Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 和 Cline**。完成后重启 Agent，让它加载这些配置。
 
 ## 其他 MCP 客户端
 

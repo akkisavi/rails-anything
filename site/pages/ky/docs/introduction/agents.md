@@ -1,6 +1,6 @@
 ---
 title: "Агентти даярдоо"
-description: "Ruby Anything skill'ин жана MCP серверин Claude Code, Codex, Cursor, Gemini CLI жана OpenCode программаларына кошуңуз."
+description: "Ruby Anything skill'ин жана MCP серверин Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot жана Cline программаларына кошуңуз."
 ---
 
 # Агентти даярдоо
@@ -9,7 +9,7 @@ description: "Ruby Anything skill'ин жана MCP серверин Claude Code
 ruby-anything setup
 ```
 
-`setup` skill менен MCP серверин **Claude Code, Codex, Cursor, Gemini CLI жана OpenCode** программаларына кошот. Алар ишке кириши үчүн агентти кайра баштаңыз.
+`setup` skill менен MCP серверин **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot жана Cline** программаларына кошот. Алар ишке кириши үчүн агентти кайра баштаңыз.
 
 ## Башка MCP кардары
 

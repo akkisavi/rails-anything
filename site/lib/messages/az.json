@@ -122,9 +122,9 @@
         "k": "mənbə dili: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust və Swift"
       },
       {
-        "v": "5",
+        "v": "8",
         "unit": "",
-        "k": "kodlaşdırma agenti bir əmrlə qurulur: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+        "k": "kodlaşdırma agenti bir əmrlə qurulur: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline"
       },
       {
         "v": "100",
@@ -138,7 +138,7 @@
       }
     ],
     "installTitle": "Quraşdırma",
-    "installDesc": "CLI-ı quraşdırın, sonra skill-i və MCP serverini Claude Code, Codex, Cursor, Gemini CLI və OpenCode-a əlavə edin.",
+    "installDesc": "CLI-ı quraşdırın, sonra skill-i və MCP serverini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot və Cline-a əlavə edin.",
     "installNote": "Qeydə alma orijinalın real kodunu işə salır. Surət üzərində, test verilənlər bazası ilə işləyin (`--db-reset \"<command>\"`).",
     "agentPrompt": "Ruby Anything-i quraşdırın: `npm install -g ruby-anything`, sonra `ruby-anything setup` işə salın.",
     "agentRestart": "Məni nə vaxt yenidən başlatmaq lazım olduğunu deyin.",
@@ -225,7 +225,7 @@
       },
       {
         "title": "Onu agentinizdə qeydiyyatdan keçirin",
-        "text": "`ruby-anything setup` skill-i və MCP serverini Claude Code, Codex, Cursor, Gemini CLI və OpenCode-a əlavə edir."
+        "text": "`ruby-anything setup` skill-i və MCP serverini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot və Cline-a əlavə edir."
       },
       {
         "title": "Alətlərinizi yoxlayın",

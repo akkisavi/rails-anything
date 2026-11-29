@@ -117,12 +117,12 @@
   "home": {
     "stats": [
       { "v": "10", "unit": "", "k": "вихідних мов: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust і Swift" },
-      { "v": "5", "unit": "", "k": "агентів для кодування налаштовує одна команда: Claude Code, Codex, Cursor, Gemini CLI, OpenCode" },
+      { "v": "8", "unit": "", "k": "агентів для кодування налаштовує одна команда: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline" },
       { "v": "100", "unit": "%", "k": "записаних кейсів мають збігтися, щоб частина пройшла gate" },
       { "v": "0", "unit": "%", "k": "fallback до оригіналу перед lift: залишається чистий Rails-застосунок" }
     ],
     "installTitle": "Встановлення",
-    "installDesc": "Встановіть CLI, потім додайте скіл і MCP-сервер до Claude Code, Codex, Cursor, Gemini CLI та OpenCode.",
+    "installDesc": "Встановіть CLI, потім додайте скіл і MCP-сервер до Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot та Cline.",
     "installNote": "Запис виконує справжній код оригіналу. Працюйте з копією і тестовою базою даних (`--db-reset \"<command>\"`).",
     "agentPrompt": "Встанови Ruby Anything: виконай `npm install -g ruby-anything`, потім `ruby-anything setup`.",
     "agentRestart": "Скажи, коли мене перезапустити.",
@@ -183,7 +183,7 @@
     "ctaDocs": "Читати документацію",
     "installSteps": [
       { "title": "Встановіть CLI", "text": "Один пакет з npm." },
-      { "title": "Зареєструйте його в агенті", "text": "`ruby-anything setup` додає скіл і MCP-сервер до Claude Code, Codex, Cursor, Gemini CLI та OpenCode." },
+      { "title": "Зареєструйте його в агенті", "text": "`ruby-anything setup` додає скіл і MCP-сервер до Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot та Cline." },
       { "title": "Перевірте інструменти", "text": "`ruby-anything doctor` перевіряє Ruby, Rails і середовища виконання, потрібні вашому оригіналу." }
     ],
     "commands": [

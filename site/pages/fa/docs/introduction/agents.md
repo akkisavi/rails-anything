@@ -1,6 +1,6 @@
 ---
 title: "راه‌اندازی ایجنت"
-description: "افزودن skill و سرور MCP مربوط به Ruby Anything به Claude Code، Codex، Cursor، Gemini CLI و OpenCode."
+description: "افزودن skill و سرور MCP مربوط به Ruby Anything به Claude Code، Codex، Cursor، Gemini CLI، OpenCode، Windsurf، GitHub Copilot و Cline."
 ---
 
 # راه‌اندازی ایجنت
@@ -9,8 +9,8 @@ description: "افزودن skill و سرور MCP مربوط به Ruby Anything �
 ruby-anything setup
 ```
 
-`setup` skill و سرور MCP را به **Claude Code، Codex، Cursor، Gemini CLI و
-OpenCode** اضافه می‌کند. بعد از آن ایجنت را ری‌استارت کنید تا آن‌ها را بارگذاری کند.
+`setup` skill و سرور MCP را به **Claude Code، Codex، Cursor، Gemini CLI، OpenCode، Windsurf، GitHub Copilot و
+Cline** اضافه می‌کند. بعد از آن ایجنت را ری‌استارت کنید تا آن‌ها را بارگذاری کند.
 
 ## هر کلاینت MCP دیگر
 

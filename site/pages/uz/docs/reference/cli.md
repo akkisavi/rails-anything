@@ -8,6 +8,7 @@ description: "Barcha ruby-anything buyruqlari."
 | Buyruq | Vazifasi |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Migratsiyani keyingi bosqichga o'tkazib, `rails/port/TASK.md` yozish |
+| `ruby-anything status [<repo>] [--json]` | Migratsiya qayerda to'xtagani: bosqich, keyingi qadam, ochiq birliklar (faqat o'qiydi; yangi sessiyada birinchi ishga tushiring) |
 | `ruby-anything analyze <repo>` | Reja: route, shablon, to'lqinlardagi funksiyalar, bog'liqliklar, qarorlar |
 | `ruby-anything bridge <repo> <unit>` | `app/services` ichida bitta funksiya uchun Ruby skeleti |
 | `ruby-anything record <repo> <unit>` | Asl funksiyani chekka holatlar, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` bilan yozish |

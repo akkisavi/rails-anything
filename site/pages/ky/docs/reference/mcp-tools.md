@@ -7,7 +7,7 @@ description: "Миграция кадамдары MCP куралдары кат�
 
 `ruby-anything mcp` CLI менен бирдей кадамдарга ээ MCP серверин иштетет:
 
-`go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
+`status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.
 
 Ошондой эле эки prompt сунушталат: `port_whole_app` (бүт тиркемени Rails + Hotwire + daisyUI'га көчүрүү)

@@ -1,6 +1,6 @@
 ---
 title: "Agentiňizi sazlaň"
-description: "Ruby Anything skill we MCP serwerini Claude Code, Codex, Cursor, Gemini CLI we OpenCode-a goşuň."
+description: "Ruby Anything skill we MCP serwerini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot we Cline-a goşuň."
 ---
 
 # Agentiňizi sazlaň
@@ -9,7 +9,7 @@ description: "Ruby Anything skill we MCP serwerini Claude Code, Codex, Cursor, G
 ruby-anything setup
 ```
 
-`setup` skill we MCP serwerini **Claude Code, Codex, Cursor, Gemini CLI we OpenCode-a** goşýar. Olaryň güýje girmegi üçin agenti täzeden işlediň.
+`setup` skill we MCP serwerini **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot we Cline-a** goşýar. Olaryň güýje girmegi üçin agenti täzeden işlediň.
 
 ## Başga MCP klienti
 

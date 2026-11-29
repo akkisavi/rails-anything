@@ -122,9 +122,9 @@
         "k": "لغات مصدر: TypeScript وJavaScript وPython وGo وJava وKotlin وC# وPHP وRust وSwift"
       },
       {
-        "v": "5",
+        "v": "8",
         "unit": "",
-        "k": "وكلاء برمجة يُعدّون بأمر واحد: Claude Code وCodex وCursor وGemini CLI وOpenCode"
+        "k": "وكلاء برمجة يُعدّون بأمر واحد: Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline"
       },
       {
         "v": "100",
@@ -138,7 +138,7 @@
       }
     ],
     "installTitle": "التثبيت",
-    "installDesc": "ثبّت CLI، ثم أضف الـ skill وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode.",
+    "installDesc": "ثبّت CLI، ثم أضف الـ skill وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline.",
     "installNote": "التسجيل يشغّل الكود الحقيقي للتطبيق الأصلي. اعمل على نسخة، مع قاعدة بيانات للاختبار (`--db-reset \"<command>\"`).",
     "agentPrompt": "ثبّت Ruby Anything: شغّل `npm install -g ruby-anything`، ثم `ruby-anything setup`.",
     "agentRestart": "أخبرني متى أعيد تشغيلك.",
@@ -225,7 +225,7 @@
       },
       {
         "title": "سجّله لدى وكيلك",
-        "text": "يضيف `ruby-anything setup` الـ skill وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode."
+        "text": "يضيف `ruby-anything setup` الـ skill وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline."
       },
       {
         "title": "افحص أدواتك",

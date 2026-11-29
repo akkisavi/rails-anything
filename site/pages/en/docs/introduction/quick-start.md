@@ -7,7 +7,7 @@ description: "Install Ruby Anything, register it with your coding agent, and sta
 
 ## Let your agent do it
 
-Paste this into Claude Code, Codex, Cursor, Gemini CLI or OpenCode:
+Paste this into Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot or Cline:
 
 ```text
 Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
@@ -20,7 +20,7 @@ at the checkpoints you choose.
 
 ```sh
 npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
 ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 

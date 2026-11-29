@@ -1,6 +1,6 @@
 ---
 title: "अपना agent सेट करें"
-description: "Ruby Anything skill और MCP server को Claude Code, Codex, Cursor, Gemini CLI और OpenCode में जोड़ें।"
+description: "Ruby Anything skill और MCP server को Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot और Cline में जोड़ें।"
 ---
 
 # अपना agent सेट करें
@@ -9,8 +9,8 @@ description: "Ruby Anything skill और MCP server को Claude Code, Codex, C
 ruby-anything setup
 ```
 
-`setup` skill और MCP server को **Claude Code, Codex, Cursor, Gemini CLI और
-OpenCode** में जोड़ता है। इसके बाद agent को restart करें, ताकि वह इन्हें load कर ले।
+`setup` skill और MCP server को **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot और
+Cline** में जोड़ता है। इसके बाद agent को restart करें, ताकि वह इन्हें load कर ले।
 
 ## कोई और MCP client
 

@@ -117,12 +117,12 @@
   "home": {
     "stats": [
       { "v": "10", "unit": "", "k": "ngôn ngữ nguồn: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust và Swift" },
-      { "v": "5", "unit": "", "k": "coding agent được thiết lập chỉ bằng một lệnh: Claude Code, Codex, Cursor, Gemini CLI, OpenCode" },
+      { "v": "8", "unit": "", "k": "coding agent được thiết lập chỉ bằng một lệnh: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline" },
       { "v": "100", "unit": "%", "k": "số case đã ghi phải khớp thì một phần mới qua được gate" },
       { "v": "0", "unit": "%", "k": "fallback về bản gốc trước khi app lift để lại một ứng dụng Rails thuần" }
     ],
     "installTitle": "Cài đặt",
-    "installDesc": "Cài CLI, rồi thêm skill và MCP server vào Claude Code, Codex, Cursor, Gemini CLI và OpenCode.",
+    "installDesc": "Cài CLI, rồi thêm skill và MCP server vào Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot và Cline.",
     "installNote": "Việc ghi lại sẽ chạy code thật của bản gốc. Hãy làm việc trên một bản sao, với database test (`--db-reset \"<command>\"`).",
     "agentPrompt": "Cài Ruby Anything: chạy `npm install -g ruby-anything`, rồi `ruby-anything setup`.",
     "agentRestart": "Hãy báo khi nào tôi cần khởi động lại bạn.",
@@ -183,7 +183,7 @@
     "ctaDocs": "Đọc tài liệu",
     "installSteps": [
       { "title": "Cài CLI", "text": "Một package duy nhất từ npm." },
-      { "title": "Đăng ký với agent của bạn", "text": "`ruby-anything setup` thêm skill và MCP server vào Claude Code, Codex, Cursor, Gemini CLI và OpenCode." },
+      { "title": "Đăng ký với agent của bạn", "text": "`ruby-anything setup` thêm skill và MCP server vào Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot và Cline." },
       { "title": "Kiểm tra toolchain", "text": "`ruby-anything doctor` kiểm tra Ruby, Rails và các runtime mà bản gốc của bạn cần." }
     ],
     "commands": [

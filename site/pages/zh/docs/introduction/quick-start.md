@@ -7,7 +7,7 @@ description: "安装 Ruby Anything，将其注册到你的编程 Agent，然后�
 
 ## 交给 Agent 来做
 
-把下面这段粘贴到 Claude Code、Codex、Cursor、Gemini CLI 或 OpenCode 中：
+把下面这段粘贴到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 或 Cline 中：
 
 ```text
 Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
@@ -19,7 +19,7 @@ Agent 会加载 Ruby Anything skill，向你询问移植所依赖的决策，并
 
 ```sh
 npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
 ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 

@@ -7,7 +7,7 @@ description: "Ruby Anything را نصب کنید، آن را در ایجنت ک�
 
 ## بگذارید ایجنت انجامش دهد
 
-این را در Claude Code، Codex، Cursor، Gemini CLI یا OpenCode بچسبانید:
+این را در Claude Code، Codex، Cursor، Gemini CLI، OpenCode، Windsurf، GitHub Copilot یا Cline بچسبانید:
 
 ```text
 Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
@@ -20,7 +20,7 @@ Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup.
 
 ```sh
 npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
 ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 

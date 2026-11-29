@@ -7,7 +7,7 @@ description: "Ruby Anything'i kur, kodlama agent'ına kaydet ve bir migration ba
 
 ## Agent'ın yapsın
 
-Bunu Claude Code, Codex, Cursor, Gemini CLI ya da OpenCode'a yapıştır:
+Bunu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot ya da Cline'a yapıştır:
 
 ```text
 Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
@@ -20,7 +20,7 @@ checkpoint'lerde durur.
 
 ```sh
 npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
 ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 

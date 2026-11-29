@@ -8,6 +8,7 @@ description: "Барлық ruby-anything командалары."
 | Команда | Не істейді |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Көшіруді келесі кезеңге өткізіп, `rails/port/TASK.md` жазады |
+| `ruby-anything status [<repo>] [--json]` | Көшіру қай жерде тоқтады: кезең, келесі қадам, ашық бірліктер (тек оқиды; жаңа сессияда алдымен іске қосыңыз) |
 | `ruby-anything analyze <repo>` | Жоспар: маршруттар, шаблондар, толқындардағы функциялар, тәуелділіктер, шешімдер |
 | `ruby-anything bridge <repo> <unit>` | `app/services` ішінде бір функцияға арналған Ruby қаңқасы |
 | `ruby-anything record <repo> <unit>` | Түпнұсқа функцияны шеткі жағдайларда жазады, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` |

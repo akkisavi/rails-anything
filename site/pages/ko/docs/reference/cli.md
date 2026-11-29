@@ -8,6 +8,7 @@ description: "ruby-anything의 모든 명령."
 | 명령 | 하는 일 |
 |---|---|
 | `ruby-anything go [-- <start command>]` | 마이그레이션을 다음 단계로 진행하고 `rails/port/TASK.md` 작성 |
+| `ruby-anything status [<repo>] [--json]` | 마이그레이션이 멈춘 위치: 단계, 다음 단계, 남은 유닛 (읽기 전용, 새 세션에서 가장 먼저 실행) |
 | `ruby-anything analyze <repo>` | 계획: 라우트, 템플릿, 웨이브별 함수, 의존성, 결정 사항 |
 | `ruby-anything bridge <repo> <unit>` | 함수 하나에 대한 Ruby 뼈대 코드를 `app/services`에 생성 |
 | `ruby-anything record <repo> <unit>` | 엣지 케이스, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock`으로 원본 함수 기록 |

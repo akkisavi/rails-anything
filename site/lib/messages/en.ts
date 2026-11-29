@@ -120,12 +120,12 @@ export const en = {
   home: {
     stats: [
       { v: '10', unit: '', k: 'source languages: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust and Swift' },
-      { v: '5', unit: '', k: 'coding agents set up by one command: Claude Code, Codex, Cursor, Gemini CLI, OpenCode' },
+      { v: '8', unit: '', k: 'coding agents set up by one command: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline' },
       { v: '100', unit: '%', k: 'of recorded cases must match before a piece passes the gate' },
       { v: '0', unit: '%', k: 'fallback to the original before app lift leaves a pure Rails app' },
     ],
     installTitle: 'Install',
-    installDesc: 'Install the CLI, then add the skill and the MCP server to Claude Code, Codex, Cursor, Gemini CLI and OpenCode.',
+    installDesc: 'Install the CLI, then add the skill and the MCP server to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline.',
     installNote: "Recording runs the original's real code. Work on a copy, with a test database (`--db-reset \"<command>\"`).",
     agentPrompt: 'Install Ruby Anything: run `npm install -g ruby-anything`, then `ruby-anything setup`.',
     agentRestart: 'Tell me when to restart you.',
@@ -188,7 +188,7 @@ export const en = {
     ctaDocs: 'Read the docs',
     installSteps: [
       { title: 'Install the CLI', text: 'One package from npm.' },
-      { title: 'Register it with your agent', text: '`ruby-anything setup` adds the skill and the MCP server to Claude Code, Codex, Cursor, Gemini CLI and OpenCode.' },
+      { title: 'Register it with your agent', text: '`ruby-anything setup` adds the skill and the MCP server to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline.' },
       { title: 'Check your toolchain', text: '`ruby-anything doctor` checks Ruby, Rails and the runtimes your original needs.' },
     ],
     commands: [

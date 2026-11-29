@@ -122,9 +122,9 @@
         "k": "Quellsprachen: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust und Swift"
       },
       {
-        "v": "5",
+        "v": "8",
         "unit": "",
-        "k": "Coding-Agents, eingerichtet mit einem Befehl: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+        "k": "Coding-Agents, eingerichtet mit einem Befehl: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline"
       },
       {
         "v": "100",
@@ -138,7 +138,7 @@
       }
     ],
     "installTitle": "Installation",
-    "installDesc": "Installiere die CLI und füge dann den Skill und den MCP-Server zu Claude Code, Codex, Cursor, Gemini CLI und OpenCode hinzu.",
+    "installDesc": "Installiere die CLI und füge dann den Skill und den MCP-Server zu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot und Cline hinzu.",
     "installNote": "Beim Aufzeichnen läuft der echte Code des Originals. Arbeite auf einer Kopie und mit einer Testdatenbank (`--db-reset \"<command>\"`).",
     "agentPrompt": "Installiere Ruby Anything: Führe `npm install -g ruby-anything` aus, dann `ruby-anything setup`.",
     "agentRestart": "Sag mir, wann ich dich neu starten soll.",
@@ -225,7 +225,7 @@
       },
       {
         "title": "Bei deinem Agent registrieren",
-        "text": "`ruby-anything setup` fügt den Skill und den MCP-Server zu Claude Code, Codex, Cursor, Gemini CLI und OpenCode hinzu."
+        "text": "`ruby-anything setup` fügt den Skill und den MCP-Server zu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot und Cline hinzu."
       },
       {
         "title": "Toolchain prüfen",

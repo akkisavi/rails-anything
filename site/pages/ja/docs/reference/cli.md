@@ -8,6 +8,7 @@ description: "ruby-anything のすべてのコマンド。"
 | コマンド | 内容 |
 |---|---|
 | `ruby-anything go [-- <start command>]` | 移行を次の段階へ進め、`rails/port/TASK.md` を書き出す |
+| `ruby-anything status [<repo>] [--json]` | 移行がどこで止まったか: 段階、次のステップ、未完了のユニット (読み取り専用。新しいセッションで最初に実行) |
 | `ruby-anything analyze <repo>` | 計画: ルート、テンプレート、ウェーブ単位の関数、依存関係、決定事項 |
 | `ruby-anything bridge <repo> <unit>` | 関数 1 つ分の Ruby スケルトンを `app/services` に作る |
 | `ruby-anything record <repo> <unit>` | 元の関数をエッジケース、`--inputs`、`--from-tests -- <test cmd>`、`--pin-clock` で記録する |

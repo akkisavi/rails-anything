@@ -1,6 +1,6 @@
 ---
 title: "Configure seu agente"
-description: "Adicione a skill e o servidor MCP do Ruby Anything ao Claude Code, Codex, Cursor, Gemini CLI e OpenCode."
+description: "Adicione a skill e o servidor MCP do Ruby Anything ao Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e Cline."
 ---
 
 # Configure seu agente
@@ -9,8 +9,8 @@ description: "Adicione a skill e o servidor MCP do Ruby Anything ao Claude Code,
 ruby-anything setup
 ```
 
-O `setup` adiciona a skill e o servidor MCP ao **Claude Code, Codex, Cursor, Gemini CLI e
-OpenCode**. Reinicie o agente em seguida para que ele os carregue.
+O `setup` adiciona a skill e o servidor MCP ao **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e
+Cline**. Reinicie o agente em seguida para que ele os carregue.
 
 ## Qualquer outro cliente MCP
 

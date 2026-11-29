@@ -7,7 +7,7 @@ description: "خطوات عملية الترحيل على شكل أدوات MCP.
 
 يشغّل `ruby-anything mcp` خادم MCP يحتوي على الخطوات نفسها الموجودة في CLI:
 
-`go`، `analyze`، `bridge`، `record`، `diff`، `gate`، `rules`، `app_record`، `app_replay`،
+`status`، `go`، `analyze`، `bridge`، `record`، `diff`، `gate`، `rules`، `app_record`، `app_replay`،
 `app_front_door`، `app_wire`، `app_status`، `app_lift`، `doctor`.
 
 ويوفّر أيضًا موجّهين (prompts): `port_whole_app` (ترحيل التطبيق بأكمله إلى Rails + Hotwire + daisyUI)

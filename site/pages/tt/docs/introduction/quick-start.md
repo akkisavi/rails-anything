@@ -7,7 +7,7 @@ description: "Ruby Anything урнаштырыгыз, код язу агенты
 
 ## Агентка тапшырыгыз
 
-Моны Claude Code, Codex, Cursor, Gemini CLI яки OpenCode эченә куегыз:
+Моны Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot яки Cline эченә куегыз:
 
 ```text
 Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
@@ -19,7 +19,7 @@ Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup.
 
 ```sh
 npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
 ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 

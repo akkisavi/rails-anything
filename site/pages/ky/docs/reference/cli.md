@@ -8,6 +8,7 @@ description: "ruby-anything программасынын бардык буйру
 | Буйрук | Эмне кылат |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Миграцияны кийинки баскычка өткөрүп, `rails/port/TASK.md` жазат |
+| `ruby-anything status [<repo>] [--json]` | Көчүрүү кайда токтоду: этап, кийинки кадам, ачык бирдиктер (окуу гана; жаңы сессияда биринчи иштетиңиз) |
 | `ruby-anything analyze <repo>` | План: маршруттар, шаблондор, толкундардагы функциялар, көз карандылыктар, чечимдер |
 | `ruby-anything bridge <repo> <unit>` | `app/services` ичинде бир функция үчүн Ruby негизи |
 | `ruby-anything record <repo> <unit>` | Түп нуска функциясын чекки учурларда жазуу: `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` |

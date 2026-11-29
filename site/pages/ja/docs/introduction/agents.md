@@ -1,6 +1,6 @@
 ---
 title: "エージェントの設定"
-description: "Ruby Anything のスキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode に追加します。"
+description: "Ruby Anything のスキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline に追加します。"
 ---
 
 # エージェントの設定
@@ -9,7 +9,7 @@ description: "Ruby Anything のスキルと MCP サーバーを Claude Code、Co
 ruby-anything setup
 ```
 
-`setup` はスキルと MCP サーバーを **Claude Code、Codex、Cursor、Gemini CLI、OpenCode** に追加します。
+`setup` はスキルと MCP サーバーを **Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline** に追加します。
 追加後はエージェントを再起動して、読み込ませてください。
 
 ## その他の MCP クライアント

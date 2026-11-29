@@ -8,6 +8,7 @@ description: "Усі команди ruby-anything."
 | Команда | Що робить |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Переводить міграцію на наступний етап і пише `rails/port/TASK.md` |
+| `ruby-anything status [<repo>] [--json]` | Де зупинилася міграція: етап, наступний крок, незавершені юніти (лише читання; запускайте першим у новій сесії) |
 | `ruby-anything analyze <repo>` | План: маршрути, шаблони, функції за хвилями, залежності, рішення |
 | `ruby-anything bridge <repo> <unit>` | Каркас на Ruby для однієї функції в `app/services` |
 | `ruby-anything record <repo> <unit>` | Записує функцію оригіналу на граничних випадках, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` |

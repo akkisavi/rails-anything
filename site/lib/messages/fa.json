@@ -117,12 +117,12 @@
   "home": {
     "stats": [
       { "v": "10", "unit": "", "k": "زبان مبدأ: TypeScript، JavaScript، Python، Go، Java، Kotlin، C#، PHP، Rust و Swift" },
-      { "v": "5", "unit": "", "k": "ایجنت کدنویسی که با یک دستور راه‌اندازی می‌شوند: Claude Code، Codex، Cursor، Gemini CLI، OpenCode" },
+      { "v": "8", "unit": "", "k": "ایجنت کدنویسی که با یک دستور راه‌اندازی می‌شوند: Claude Code، Codex، Cursor، Gemini CLI، OpenCode، Windsurf، GitHub Copilot، Cline" },
       { "v": "100", "unit": "%", "k": "از caseهای ضبط‌شده باید یکسان باشند تا یک تکه از gate عبور کند" },
       { "v": "0", "unit": "%", "k": "ارجاع به نسخهٔ اصلی، پیش از آنکه app lift یک اپ خالص Rails باقی بگذارد" }
     ],
     "installTitle": "نصب",
-    "installDesc": "CLI را نصب کنید، سپس skill و سرور MCP را به Claude Code، Codex، Cursor، Gemini CLI و OpenCode اضافه کنید.",
+    "installDesc": "CLI را نصب کنید، سپس skill و سرور MCP را به Claude Code، Codex، Cursor، Gemini CLI، OpenCode، Windsurf، GitHub Copilot و Cline اضافه کنید.",
     "installNote": "ضبط، کد واقعی نسخهٔ اصلی را اجرا می‌کند. روی یک کپی و با یک دیتابیس آزمایشی کار کنید (`--db-reset \"<command>\"`).",
     "agentPrompt": "Ruby Anything را نصب کن: `npm install -g ruby-anything` را اجرا کن، سپس `ruby-anything setup` را.",
     "agentRestart": "به من بگو کِی باید تو را ری‌استارت کنم.",
@@ -183,7 +183,7 @@
     "ctaDocs": "مستندات را بخوانید",
     "installSteps": [
       { "title": "نصب CLI", "text": "یک پکیج از npm." },
-      { "title": "ثبت آن در ایجنت", "text": "`ruby-anything setup` skill و سرور MCP را به Claude Code، Codex، Cursor، Gemini CLI و OpenCode اضافه می‌کند." },
+      { "title": "ثبت آن در ایجنت", "text": "`ruby-anything setup` skill و سرور MCP را به Claude Code، Codex، Cursor، Gemini CLI، OpenCode، Windsurf، GitHub Copilot و Cline اضافه می‌کند." },
       { "title": "بررسی ابزارها", "text": "`ruby-anything doctor` نصب بودن Ruby، Rails و runtimeهایی را که نسخهٔ اصلی شما لازم دارد بررسی می‌کند." }
     ],
     "commands": [

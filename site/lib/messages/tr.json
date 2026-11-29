@@ -117,12 +117,12 @@
   "home": {
     "stats": [
       { "v": "10", "unit": "", "k": "kaynak dil: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust ve Swift" },
-      { "v": "5", "unit": "", "k": "kodlama agent'ı tek komutla kurulur: Claude Code, Codex, Cursor, Gemini CLI, OpenCode" },
+      { "v": "8", "unit": "", "k": "kodlama agent'ı tek komutla kurulur: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline" },
       { "v": "100", "unit": "%", "k": "kaydedilen vakaların tamamı, bir parça gate'ten geçmeden önce eşleşmeli" },
       { "v": "0", "unit": "%", "k": "orijinale fallback; ancak o zaman app lift geriye saf bir Rails uygulaması bırakır" }
     ],
     "installTitle": "Kurulum",
-    "installDesc": "CLI'ı kur, ardından skill'i ve MCP sunucusunu Claude Code, Codex, Cursor, Gemini CLI ve OpenCode'a ekle.",
+    "installDesc": "CLI'ı kur, ardından skill'i ve MCP sunucusunu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot ve Cline'a ekle.",
     "installNote": "Kayıt, orijinalin gerçek kodunu çalıştırır. Bir kopya üzerinde, test veritabanıyla çalış (`--db-reset \"<command>\"`).",
     "agentPrompt": "Ruby Anything'i kur: `npm install -g ruby-anything` komutunu, ardından `ruby-anything setup` komutunu çalıştır.",
     "agentRestart": "Seni ne zaman yeniden başlatmam gerektiğini söyle.",
@@ -183,7 +183,7 @@
     "ctaDocs": "Dokümantasyonu oku",
     "installSteps": [
       { "title": "CLI'ı kur", "text": "npm'den tek bir paket." },
-      { "title": "Agent'ına kaydet", "text": "`ruby-anything setup` skill'i ve MCP sunucusunu Claude Code, Codex, Cursor, Gemini CLI ve OpenCode'a ekler." },
+      { "title": "Agent'ına kaydet", "text": "`ruby-anything setup` skill'i ve MCP sunucusunu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot ve Cline'a ekler." },
       { "title": "Toolchain'ini kontrol et", "text": "`ruby-anything doctor` Ruby'yi, Rails'i ve orijinalinin ihtiyaç duyduğu runtime'ları kontrol eder." }
     ],
     "commands": [

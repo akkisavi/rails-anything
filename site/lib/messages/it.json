@@ -117,12 +117,12 @@
   "home": {
     "stats": [
       { "v": "10", "unit": "", "k": "linguaggi di origine: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust e Swift" },
-      { "v": "5", "unit": "", "k": "coding agent configurati con un solo comando: Claude Code, Codex, Cursor, Gemini CLI, OpenCode" },
+      { "v": "8", "unit": "", "k": "coding agent configurati con un solo comando: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline" },
       { "v": "100", "unit": "%", "k": "dei casi registrati deve coincidere prima che un pezzo superi il gate" },
       { "v": "0", "unit": "%", "k": "di fallback all'originale prima che app lift lasci un'app Rails pura" }
     ],
     "installTitle": "Installazione",
-    "installDesc": "Installa la CLI, poi aggiungi la skill e il server MCP a Claude Code, Codex, Cursor, Gemini CLI e OpenCode.",
+    "installDesc": "Installa la CLI, poi aggiungi la skill e il server MCP a Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e Cline.",
     "installNote": "La registrazione esegue il codice reale dell'originale. Lavora su una copia, con un database di test (`--db-reset \"<command>\"`).",
     "agentPrompt": "Installa Ruby Anything: esegui `npm install -g ruby-anything`, poi `ruby-anything setup`.",
     "agentRestart": "Dimmi quando devo riavviarti.",
@@ -183,7 +183,7 @@
     "ctaDocs": "Leggi la documentazione",
     "installSteps": [
       { "title": "Installa la CLI", "text": "Un solo pacchetto da npm." },
-      { "title": "Registrala nel tuo agente", "text": "`ruby-anything setup` aggiunge la skill e il server MCP a Claude Code, Codex, Cursor, Gemini CLI e OpenCode." },
+      { "title": "Registrala nel tuo agente", "text": "`ruby-anything setup` aggiunge la skill e il server MCP a Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e Cline." },
       { "title": "Controlla la toolchain", "text": "`ruby-anything doctor` controlla Ruby, Rails e i runtime di cui ha bisogno l'originale." }
     ],
     "commands": [

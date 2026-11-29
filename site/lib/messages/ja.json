@@ -117,12 +117,12 @@
   "home": {
     "stats": [
       { "v": "10", "unit": "", "k": "の移行元言語: TypeScript、JavaScript、Python、Go、Java、Kotlin、C#、PHP、Rust、Swift" },
-      { "v": "5", "unit": "", "k": "つのコーディングエージェントを 1 コマンドで設定: Claude Code、Codex、Cursor、Gemini CLI、OpenCode" },
+      { "v": "8", "unit": "", "k": "つのコーディングエージェントを 1 コマンドで設定: Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline" },
       { "v": "100", "unit": "%", "k": "の記録済みケースが一致して初めて、その部分が gate を通過します" },
       { "v": "0", "unit": "%", "k": "まで元のアプリへのフォールバックが減ると、app lift で純粋な Rails アプリが残ります" }
     ],
     "installTitle": "インストール",
-    "installDesc": "CLI をインストールし、スキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode に追加します。",
+    "installDesc": "CLI をインストールし、スキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline に追加します。",
     "installNote": "記録は元のアプリの実際のコードを実行します。コピー上で、テスト用データベースを使って作業してください (`--db-reset \"<command>\"`)。",
     "agentPrompt": "Ruby Anything をインストールしてください: `npm install -g ruby-anything` を実行し、次に `ruby-anything setup` を実行します。",
     "agentRestart": "再起動が必要なタイミングを教えてください。",
@@ -183,7 +183,7 @@
     "ctaDocs": "ドキュメントを読む",
     "installSteps": [
       { "title": "CLI をインストール", "text": "npm のパッケージ 1 つだけです。" },
-      { "title": "エージェントに登録", "text": "`ruby-anything setup` がスキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode に追加します。" },
+      { "title": "エージェントに登録", "text": "`ruby-anything setup` がスキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline に追加します。" },
       { "title": "ツールチェーンを確認", "text": "`ruby-anything doctor` が Ruby、Rails、元のアプリに必要なランタイムを確認します。" }
     ],
     "commands": [

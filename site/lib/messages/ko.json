@@ -122,9 +122,9 @@
         "k": "소스 언어: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust, Swift"
       },
       {
-        "v": "5",
+        "v": "8",
         "unit": "",
-        "k": "명령 하나로 설정되는 코딩 에이전트: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+        "k": "명령 하나로 설정되는 코딩 에이전트: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline"
       },
       {
         "v": "100",
@@ -138,7 +138,7 @@
       }
     ],
     "installTitle": "설치",
-    "installDesc": "CLI를 설치한 뒤 Claude Code, Codex, Cursor, Gemini CLI, OpenCode에 스킬과 MCP 서버를 추가합니다.",
+    "installDesc": "CLI를 설치한 뒤 Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline에 스킬과 MCP 서버를 추가합니다.",
     "installNote": "기록은 원본의 실제 코드를 실행합니다. 복사본에서 테스트 데이터베이스와 함께 작업하세요(`--db-reset \"<command>\"`).",
     "agentPrompt": "Ruby Anything을 설치해 주세요. `npm install -g ruby-anything`을 실행한 다음 `ruby-anything setup`을 실행하면 됩니다.",
     "agentRestart": "재시작이 필요하면 알려 주세요.",
@@ -225,7 +225,7 @@
       },
       {
         "title": "에이전트에 등록",
-        "text": "`ruby-anything setup`이 Claude Code, Codex, Cursor, Gemini CLI, OpenCode에 스킬과 MCP 서버를 추가합니다."
+        "text": "`ruby-anything setup`이 Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline에 스킬과 MCP 서버를 추가합니다."
       },
       {
         "title": "툴체인 확인",

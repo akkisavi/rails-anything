@@ -122,9 +122,9 @@
         "k": "bahasa sumber: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust dan Swift"
       },
       {
-        "v": "5",
+        "v": "8",
         "unit": "",
-        "k": "agen coding disiapkan dengan satu perintah: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+        "k": "agen coding disiapkan dengan satu perintah: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline"
       },
       {
         "v": "100",
@@ -138,7 +138,7 @@
       }
     ],
     "installTitle": "Instal",
-    "installDesc": "Instal CLI, lalu tambahkan skill dan server MCP ke Claude Code, Codex, Cursor, Gemini CLI dan OpenCode.",
+    "installDesc": "Instal CLI, lalu tambahkan skill dan server MCP ke Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot dan Cline.",
     "installNote": "Perekaman menjalankan kode asli yang sebenarnya. Gunakan salinan dengan database pengujian (`--db-reset \"<command>\"`).",
     "agentPrompt": "Instal Ruby Anything: jalankan `npm install -g ruby-anything`, lalu `ruby-anything setup`.",
     "agentRestart": "Beri tahu aku kapan harus memulai ulang kamu.",
@@ -225,7 +225,7 @@
       },
       {
         "title": "Daftarkan ke agenmu",
-        "text": "`ruby-anything setup` menambahkan skill dan server MCP ke Claude Code, Codex, Cursor, Gemini CLI dan OpenCode."
+        "text": "`ruby-anything setup` menambahkan skill dan server MCP ke Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot dan Cline."
       },
       {
         "title": "Periksa toolchain",

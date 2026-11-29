@@ -1,6 +1,6 @@
 ---
 title: "Налаштування агента"
-description: "Додайте скіл і MCP-сервер Ruby Anything до Claude Code, Codex, Cursor, Gemini CLI та OpenCode."
+description: "Додайте скіл і MCP-сервер Ruby Anything до Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot та Cline."
 ---
 
 # Налаштування агента
@@ -9,8 +9,8 @@ description: "Додайте скіл і MCP-сервер Ruby Anything до Cla
 ruby-anything setup
 ```
 
-`setup` додає скіл і MCP-сервер до **Claude Code, Codex, Cursor, Gemini CLI та
-OpenCode**. Після цього перезапустіть агента, щоб він їх підхопив.
+`setup` додає скіл і MCP-сервер до **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot та
+Cline**. Після цього перезапустіть агента, щоб він їх підхопив.
 
 ## Будь-який інший MCP-клієнт
 

@@ -7,7 +7,7 @@ description: "以 MCP 工具形式提供的遷移步驟。"
 
 `ruby-anything mcp` 會啟動一個 MCP 伺服器，提供與 CLI 相同的步驟：
 
-`go`、`analyze`、`bridge`、`record`、`diff`、`gate`、`rules`、`app_record`、`app_replay`、`app_front_door`、`app_wire`、`app_status`、`app_lift`、`doctor`。
+`status`、`go`、`analyze`、`bridge`、`record`、`diff`、`gate`、`rules`、`app_record`、`app_replay`、`app_front_door`、`app_wire`、`app_status`、`app_lift`、`doctor`。
 
 它還提供兩個 prompt：`port_whole_app`（把整個應用程式遷移到 Rails + Hotwire + daisyUI）與 `port_unit`（移植一個函式並通過它的 gate）。
 

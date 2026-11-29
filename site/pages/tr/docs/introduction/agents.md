@@ -1,6 +1,6 @@
 ---
 title: "Agent'ını kur"
-description: "Ruby Anything skill'ini ve MCP sunucusunu Claude Code, Codex, Cursor, Gemini CLI ve OpenCode'a ekle."
+description: "Ruby Anything skill'ini ve MCP sunucusunu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot ve Cline'a ekle."
 ---
 
 # Agent'ını kur
@@ -9,7 +9,7 @@ description: "Ruby Anything skill'ini ve MCP sunucusunu Claude Code, Codex, Curs
 ruby-anything setup
 ```
 
-`setup`, skill'i ve MCP sunucusunu **Claude Code, Codex, Cursor, Gemini CLI ve OpenCode**'a ekler.
+`setup`, skill'i ve MCP sunucusunu **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot ve Cline**'a ekler.
 Bunları algılaması için ardından agent'ı yeniden başlat.
 
 ## Başka bir MCP istemcisi

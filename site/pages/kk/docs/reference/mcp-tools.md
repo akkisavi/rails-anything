@@ -7,7 +7,7 @@ description: "Көшіру қадамдары MCP құралдары ретін�
 
 `ruby-anything mcp` CLI-дегі қадамдары бар MCP серверін іске қосады:
 
-`go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
+`status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.
 
 Ол сондай-ақ екі prompt ұсынады: `port_whole_app` (бүкіл қолданбаны Rails + Hotwire + daisyUI-ге көшіру) және `port_unit` (бір функцияны көшіріп, оның gate тексеруінен өту).

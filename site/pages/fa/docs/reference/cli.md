@@ -8,6 +8,7 @@ description: "همهٔ دستورهای ruby-anything."
 | دستور | چه کاری انجام می‌دهد |
 |---|---|
 | `ruby-anything go [-- <start command>]` | مهاجرت را به مرحلهٔ بعد می‌برد و `rails/port/TASK.md` را می‌نویسد |
+| `ruby-anything status [<repo>] [--json]` | مهاجرت کجا متوقف شده است: مرحله، گام بعدی، واحدهای باز (فقط خواندنی؛ در جلسهٔ جدید اول آن را اجرا کنید) |
 | `ruby-anything analyze <repo>` | برنامه: routeها، templateها، functionها در waveها، وابستگی‌ها، تصمیم‌ها |
 | `ruby-anything bridge <repo> <unit>` | اسکلت Ruby برای یک function در `app/services` |
 | `ruby-anything record <repo> <unit>` | ضبط function اصلی روی edge caseها، `--inputs`، `--from-tests -- <test cmd>`، `--pin-clock` |

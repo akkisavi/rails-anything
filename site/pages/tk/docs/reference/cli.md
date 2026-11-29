@@ -8,6 +8,7 @@ description: "Ähli ruby-anything buýruklary."
 | Buýruk | Näme edýär |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Migrasiýany indiki tapgyra geçirýär we `rails/port/TASK.md` ýazýar |
+| `ruby-anything status [<repo>] [--json]` | Göçürme nirede durdy: tapgyr, indiki ädim, açyk birlikler (diňe okaýar; täze sessiýada ilki işlediň) |
 | `ruby-anything analyze <repo>` | Meýilnama: route'lar, şablonlar, tolkunlardaky funksiýalar, baglanyşyklar, kararlar |
 | `ruby-anything bridge <repo> <unit>` | `app/services` içinde bir funksiýa üçin Ruby skeleti |
 | `ruby-anything record <repo> <unit>` | Asyl funksiýany çäk ýagdaýlarynda ýazýar, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` |

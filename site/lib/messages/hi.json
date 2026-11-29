@@ -122,9 +122,9 @@
         "k": "source भाषाएँ: TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, PHP, Rust और Swift"
       },
       {
-        "v": "5",
+        "v": "8",
         "unit": "",
-        "k": "coding agents एक ही command से सेट: Claude Code, Codex, Cursor, Gemini CLI, OpenCode"
+        "k": "coding agents एक ही command से सेट: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline"
       },
       {
         "v": "100",
@@ -138,7 +138,7 @@
       }
     ],
     "installTitle": "Install",
-    "installDesc": "CLI install करें, फिर skill और MCP server को Claude Code, Codex, Cursor, Gemini CLI और OpenCode में जोड़ें।",
+    "installDesc": "CLI install करें, फिर skill और MCP server को Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot और Cline में जोड़ें।",
     "installNote": "Recording के दौरान original का असली code चलता है। एक copy पर काम करें, test database के साथ (`--db-reset \"<command>\"`)।",
     "agentPrompt": "Ruby Anything install करो: `npm install -g ruby-anything` चलाओ, फिर `ruby-anything setup`।",
     "agentRestart": "मुझे बताना कि तुम्हें कब restart करना है।",
@@ -225,7 +225,7 @@
       },
       {
         "title": "इसे अपने agent में register करें",
-        "text": "`ruby-anything setup` skill और MCP server को Claude Code, Codex, Cursor, Gemini CLI और OpenCode में जोड़ता है।"
+        "text": "`ruby-anything setup` skill और MCP server को Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot और Cline में जोड़ता है।"
       },
       {
         "title": "अपना toolchain जाँचें",

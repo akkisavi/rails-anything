@@ -8,6 +8,7 @@ description: "Bütün ruby-anything əmrləri."
 | Əmr | Nə edir |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Köçürməni növbəti mərhələyə keçirir və `rails/port/TASK.md` yazır |
+| `ruby-anything status [<repo>] [--json]` | Miqrasiyanın harada dayandığı: mərhələ, növbəti addım, açıq vahidlər (yalnız oxuyur; yeni sessiyada əvvəlcə işə salın) |
 | `ruby-anything analyze <repo>` | Plan: marşrutlar, şablonlar, dalğalardakı funksiyalar, asılılıqlar, qərarlar |
 | `ruby-anything bridge <repo> <unit>` | Bir funksiya üçün `app/services` daxilində Ruby skeleti |
 | `ruby-anything record <repo> <unit>` | Orijinal funksiyanı sərhəd hallarında qeydə alır, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` |

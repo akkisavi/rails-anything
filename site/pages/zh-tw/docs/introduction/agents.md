@@ -1,6 +1,6 @@
 ---
 title: "設定你的代理"
-description: "把 Ruby Anything 的 skill 與 MCP 伺服器加到 Claude Code、Codex、Cursor、Gemini CLI 與 OpenCode。"
+description: "把 Ruby Anything 的 skill 與 MCP 伺服器加到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 與 Cline。"
 ---
 
 # 設定你的代理
@@ -9,7 +9,7 @@ description: "把 Ruby Anything 的 skill 與 MCP 伺服器加到 Claude Code、
 ruby-anything setup
 ```
 
-`setup` 會把 skill 與 MCP 伺服器加到 **Claude Code、Codex、Cursor、Gemini CLI 與 OpenCode**。完成後請重新啟動代理，讓它載入這些設定。
+`setup` 會把 skill 與 MCP 伺服器加到 **Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 與 Cline**。完成後請重新啟動代理，讓它載入這些設定。
 
 ## 其他 MCP 用戶端
 

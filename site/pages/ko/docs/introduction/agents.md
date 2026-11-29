@@ -1,6 +1,6 @@
 ---
 title: "에이전트 설정"
-description: "Claude Code, Codex, Cursor, Gemini CLI, OpenCode에 Ruby Anything 스킬과 MCP 서버를 추가합니다."
+description: "Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline에 Ruby Anything 스킬과 MCP 서버를 추가합니다."
 ---
 
 # 에이전트 설정
@@ -9,7 +9,7 @@ description: "Claude Code, Codex, Cursor, Gemini CLI, OpenCode에 Ruby Anything 
 ruby-anything setup
 ```
 
-`setup`은 **Claude Code, Codex, Cursor, Gemini CLI, OpenCode**에 스킬과 MCP 서버를 추가합니다.
+`setup`은 **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline**에 스킬과 MCP 서버를 추가합니다.
 추가한 뒤에는 에이전트를 재시작해야 반영됩니다.
 
 ## 그 밖의 MCP 클라이언트
