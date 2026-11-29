@@ -22,6 +22,7 @@
     "directory": "packages/ruby-anything"
   },
   "homepage": "https://ruby-anything.vercel.app",
+  "mcpName": "io.github.akkisavi/ruby-anything",
   "bugs": {
     "url": "https://github.com/akkisavi/ruby-anything/issues"
   },

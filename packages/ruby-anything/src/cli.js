@@ -6,6 +6,7 @@ Start
   setup [--remove]                 install the agent skill and register the MCP server
   doctor                           check Ruby, Rails and the runtimes the original needs
   go [-- <start command>]          move the migration to its next stage; writes rails/port/TASK.md
+  status [<repo>] [--json]         where the migration stopped (read-only; start of a new session)
 
 Plan
   analyze <repo> [--json] [-o f]   languages, routes, templates, functions in waves, decisions
@@ -52,6 +53,8 @@ async function main(argv) {
       return require('./setup').cmdDoctor(rest)
     case 'analyze':
       return require('./analyze').cmdAnalyze(rest)
+    case 'status':
+      return require('./status').cmdStatus(rest)
     case 'go':
       return require('./go').cmdGo(rest)
     case 'bridge':

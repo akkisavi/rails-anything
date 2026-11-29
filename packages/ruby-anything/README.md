@@ -43,7 +43,7 @@ Or install it yourself:
 
 ```sh
 npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode
+ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
 ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 
@@ -77,7 +77,7 @@ ruby-anything doctor          # checks Ruby, Rails and the runtimes your origina
 
 **Your agent writes the Ruby; you make the calls.** The agent skill grills you on the decisions (database, auth, equivalence bar, cut-over) and writes them down as ADRs, stops at the checkpoints you choose, and stops to ask when three attempts gain no matching case. Corrections you make become rules every later piece keeps (`ruby-anything rules --add`).
 
-**Agents.** `ruby-anything setup` adds the skill and the MCP server to Claude Code, Codex, Cursor, Gemini CLI and OpenCode. Any other MCP client can run `ruby-anything mcp`. As a Claude Code plugin: `claude plugin marketplace add <this repo>`, then `claude plugin install ruby-anything@ruby-anything`.
+**Agents.** `ruby-anything setup` adds the skill and the MCP server to Claude Code, Codex, OpenCode and GitHub Copilot, and the MCP server to Cursor, Gemini CLI, Windsurf, GitHub Copilot in VS Code and Cline. Any other MCP client can run `ruby-anything mcp`. As a Claude Code plugin: `claude plugin marketplace add akkisavi/ruby-anything`, then `claude plugin install ruby-anything@ruby-anything`.
 
 Everything it writes lives in `<repo>/rails/`: the Rails app, and `rails/port/` with the plan, decisions, glossary, rules, recorded cases and the port map.
 
@@ -86,6 +86,7 @@ Everything it writes lives in `<repo>/rails/`: the Rails app, and `rails/port/` 
 | Command | What it does |
 |---|---|
 | `ruby-anything go [-- <start command>]` | Move the migration to its next stage and write `rails/port/TASK.md` |
+| `ruby-anything status [<repo>]` | Where the migration stopped: stage, next step, open units (read-only; run it first in a new session) |
 | `ruby-anything analyze <repo>` | Plan: routes, templates, functions in waves, dependencies, decisions |
 | `ruby-anything bridge <repo> <unit>` | Ruby skeleton for one function in `app/services` |
 | `ruby-anything record <repo> <unit>` | Record the original function on edge cases, `--inputs`, `--from-tests -- <test cmd>`, `--pin-clock` |
@@ -111,7 +112,7 @@ replay harness, and real HTTP, SMTP and SQLite for side effects. It checks both 
 port passes and that a wrong one is caught: half-up vs banker's rounding, `1` vs `1.0`, a
 forgotten email, a wrong exit code, an edited recording, a recorded answer pasted into the port.
 
-**22 of 22 pass.** Every test, with its result and time: [test results](docs/test-results.md)
+**25 of 25 pass.** Every test, with its result and time: [test results](docs/test-results.md)
 (regenerate with `npm run test:report`).
 
 ## In CI

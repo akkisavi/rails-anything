@@ -11,6 +11,7 @@ const flags = { type: 'array', items: { type: 'string' }, description: 'Extra CL
 
 const TOOLS = [
   ['go', 'Move the whole-app migration to its next stage and write rails/port/TASK.md. Pass the command that starts the original app.', { repo, command: { type: 'array', items: { type: 'string' }, description: 'Command that starts the original (reads PORT or uses {port})' }, flags }, (a) => ['go', ...(a.repo ? ['--repo', a.repo] : []), ...(a.flags || []), ...(a.command?.length ? ['--', ...a.command] : [])]],
+  ['status', 'Where the migration stopped: stage, next step, current TASK.md, open units, fallback rate and the files to read first. Read-only; call it first in a new session.', { repo }, (a) => ['status', a.repo || '.', '--json']],
   ['analyze', 'Plan the migration: languages, frameworks, routes, templates, functions in waves, dependencies with Rails equivalents, and the decisions to settle with the user.', { repo, flags }, (a) => ['analyze', a.repo || '.', '--json', ...(a.flags || [])]],
   ['bridge', 'Create the Ruby skeleton for one unit (app/services) and its TASK.md.', { repo, unit, flags }, (a) => ['bridge', a.repo || '.', a.unit, ...(a.flags || [])]],
   ['record', "Run the original unit on generated edge cases (plus --inputs) and save its behavior to rails/port/cases.", { repo, unit, flags }, (a) => ['record', a.repo || '.', a.unit, ...(a.flags || [])]],
@@ -59,7 +60,7 @@ async function cmdMcp() {
   async function handle(msg) {
     const { id, method, params } = msg
     if (method === 'initialize') {
-      return { jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2024-11-05', capabilities: { tools: {}, prompts: {} }, serverInfo: { name: 'ruby-anything', version: require('../package.json').version }, instructions: 'Migrate an app to Ruby on Rails (Hotwire, Tailwind, daisyUI) one piece at a time, checked against the original. Load the ruby-anything skill and start with the go tool.' } }
+      return { jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2024-11-05', capabilities: { tools: {}, prompts: {} }, serverInfo: { name: 'ruby-anything', version: require('../package.json').version }, instructions: 'Migrate an app to Ruby on Rails (Hotwire, Tailwind, daisyUI) one piece at a time, checked against the original. Load the ruby-anything skill. In a new session call the status tool first to see where the migration stopped; otherwise start with the go tool.' } }
     }
     if (method === 'notifications/initialized' || id === undefined) return null
     if (method === 'ping') return { jsonrpc: '2.0', id, result: {} }

@@ -12,8 +12,27 @@ const SKILL_DIRS = [
   ['Claude Code', path.join(HOME, '.claude', 'skills', 'ruby-anything'), path.join(HOME, '.claude')],
   ['Codex', path.join(HOME, '.codex', 'skills', 'ruby-anything'), path.join(HOME, '.codex')],
   ['OpenCode', path.join(HOME, '.config', 'opencode', 'skills', 'ruby-anything'), path.join(HOME, '.config', 'opencode')],
+  ['GitHub Copilot', path.join(HOME, '.copilot', 'skills', 'ruby-anything'), path.join(HOME, '.copilot')],
 ]
 const MCP_ENTRY = { command: 'ruby-anything', args: ['mcp'] }
+
+// VS Code keeps its user settings (and extensions' global storage) in a per-OS folder.
+const VSCODE_USER = process.platform === 'win32'
+  ? path.join(process.env.APPDATA || path.join(HOME, 'AppData', 'Roaming'), 'Code', 'User')
+  : process.platform === 'darwin'
+    ? path.join(HOME, 'Library', 'Application Support', 'Code', 'User')
+    : path.join(HOME, '.config', 'Code', 'User')
+
+// Agents configured through a JSON file: [agent, config file, folder that shows the agent is
+// installed, key holding the servers, entry]. A file is only written when that folder exists.
+const MCP_JSON = [
+  ['Cursor', path.join(HOME, '.cursor', 'mcp.json'), path.join(HOME, '.cursor'), 'mcpServers', MCP_ENTRY],
+  ['Gemini CLI', path.join(HOME, '.gemini', 'settings.json'), path.join(HOME, '.gemini'), 'mcpServers', MCP_ENTRY],
+  ['Windsurf', path.join(HOME, '.codeium', 'windsurf', 'mcp_config.json'), path.join(HOME, '.codeium', 'windsurf'), 'mcpServers', MCP_ENTRY],
+  ['GitHub Copilot CLI', path.join(HOME, '.copilot', 'mcp-config.json'), path.join(HOME, '.copilot'), 'mcpServers', { type: 'local', ...MCP_ENTRY, tools: ['*'] }],
+  ['GitHub Copilot in VS Code', path.join(VSCODE_USER, 'mcp.json'), VSCODE_USER, 'servers', { type: 'stdio', ...MCP_ENTRY }],
+  ['Cline', path.join(VSCODE_USER, 'globalStorage', 'saoudrizwan.claude-dev', 'settings', 'cline_mcp_settings.json'), path.join(VSCODE_USER, 'globalStorage', 'saoudrizwan.claude-dev'), 'mcpServers', { ...MCP_ENTRY, disabled: false }],
+]
 
 function setupSkills(remove) {
   for (const [agent, dir, home] of SKILL_DIRS) {
@@ -25,7 +44,7 @@ function setupSkills(remove) {
 }
 
 function setupMcp(remove) {
-  // Claude Code and Codex through their own CLIs; Cursor and Gemini through their JSON configs.
+  // Claude Code and Codex through their own CLIs; the others through their JSON configs (MCP_JSON).
   if (which('claude')) {
     runSync('claude', ['mcp', 'remove', '--scope', 'user', 'ruby-anything'])
     if (!remove) {
@@ -40,12 +59,18 @@ function setupMcp(remove) {
       console.log(r.code === 0 ? 'registered MCP server with Codex' : yellow(`Codex: ${r.stderr.trim()}`))
     }
   }
-  for (const [agent, file] of [['Cursor', path.join(HOME, '.cursor', 'mcp.json')], ['Gemini CLI', path.join(HOME, '.gemini', 'settings.json')]]) {
-    if (!fs.existsSync(path.dirname(file))) continue
-    const cfg = readJSON(file, {})
-    cfg.mcpServers = cfg.mcpServers || {}
-    if (remove) delete cfg.mcpServers['ruby-anything']
-    else cfg.mcpServers['ruby-anything'] = MCP_ENTRY
+  for (const [agent, file, home, key, entry] of MCP_JSON) {
+    if (!fs.existsSync(home)) continue
+    // Never overwrite a config we cannot parse (VS Code allows comments in mcp.json).
+    const cfg = fs.existsSync(file) ? readJSON(file, null) : {}
+    if (!cfg || typeof cfg !== 'object') {
+      console.log(yellow(`${agent}: could not parse ${file}; add "ruby-anything": ${JSON.stringify(entry)} under "${key}" yourself`))
+      continue
+    }
+    if (remove && !cfg[key]?.['ruby-anything']) continue
+    cfg[key] = cfg[key] || {}
+    if (remove) delete cfg[key]['ruby-anything']
+    else cfg[key]['ruby-anything'] = entry
     writeJSON(file, cfg)
     console.log(`${remove ? 'removed MCP server from' : 'registered MCP server with'} ${agent}: ${file}`)
   }

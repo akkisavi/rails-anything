@@ -26,7 +26,7 @@ its constructs map to Ruby and the traps that made recorded cases differ.
 [csharp.md](languages/csharp.md) (ASP.NET Core), [php.md](languages/php.md) (Laravel),
 [rust.md](languages/rust.md), [swift.md](languages/swift.md).
 
-Tools: the `ruby-anything` CLI, or the same steps as MCP tools (`ruby-anything mcp`): `go`,
+Tools: the `ruby-anything` CLI, or the same steps as MCP tools (`ruby-anything mcp`): `status`, `go`,
 `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`. If the MCP tools are missing, use
 the CLI. If `ruby-anything` is not installed, ask the user to run `npm i -g ruby-anything` and
@@ -46,6 +46,24 @@ ruby-anything go                       # every later run: replay, fallback rate,
 
 Each run moves to the next stage and writes `rails/port/TASK.md`. Do what it says, then run `go`
 again. Report its stage and next step to the user at each checkpoint.
+
+## Resuming in a new session: `status`
+
+The migration may have started in an earlier session. Before anything else, run:
+
+```sh
+ruby-anything status            # stage, next step, current TASK.md, open units, fallback rate
+ruby-anything status --json     # the same for you to parse
+```
+
+It only reads; it records, replays and writes nothing. Then read the files under "read first"
+(TASK.md, RULES.md, DECISIONS.md, MAP.md, HANDOFF.md) before you change any code. Never ask the
+user a decision that DECISIONS.md already settles. Finish the units it lists as `bridged` or
+`in progress` before starting new ones. Tell the user in one line where it stands, then continue
+with its `next` step.
+
+Before you stop in the middle of a piece, write `rails/port/HANDOFF.md`: what you were doing,
+what you tried, what failed, and the next command. The next session reads it.
 
 ## 1. Plan, then stop
 
@@ -144,3 +162,58 @@ Then report to the user, and **wait for their go-ahead before the next unit or r
 - what changed (files, functions, routes, views),
 - gate output, diff counts, replay result and fallback rate,
 - behavior differences or risks left, and what is left in the plan.
+
+## Troubleshooting
+
+Change one thing at a time and rerun the narrowest check (one case, one unit) before the full run.
+Never edit a recording, a test or a known-diff to make a check pass.
+
+**`diff` is not N/N**
+
+- Read the groups first. Mismatches that share a group usually share one cause: fix the
+  first one in each group, then rerun.
+- `diff --json` gives each mismatch's args, expected and actual, and where they first differ. Run
+  the original on those args yourself if the recorded value surprises you.
+- `1` vs `1.0`, `2.5` rounding to `2` or `3`, `-7 / 2`, `-7 % 3`: number semantics. Check the
+  traps in the language file before changing logic.
+- A different error class: raise the class the mapping in step 2 expects, or define the original's
+  own class name.
+- Keys in a different order: build the hash in the original's order; sort only where it sorts.
+- Only non-ASCII cases fail: regex classes or string length (bytes, UTF-16 units, characters).
+- `stalled`: stop editing. Show the user the remaining mismatches and ask for the rule you are
+  missing, then save it with `rules --add`.
+
+**The recording is flaky** (recording twice gives different results, or the original does not replay
+its own recording)
+
+- Time and dates: record again with `--pin-clock`.
+- Random values, UUIDs, generated ids: cannot match across languages. Make the value an argument,
+  or inject the generator, in both the original call and the port. For whole-app cases, values that
+  change between runs become `[..]` wildcards; add `[..]` by hand for noise the double run missed,
+  and say why in DECISIONS.md.
+- Time zone, locale or environment: record and diff with the same `TZ`, `LANG` and env vars.
+- Shared state (database rows, files, caches) left by earlier cases: record with
+  `--db-reset "<command>"` so every case starts from the same data.
+- Set iteration order (Python `set`, Go maps): the original's own order is not stable. Ask the
+  user whether to sort, and record it as an ADR and a rule.
+
+**`gate` refuses the port.** Each failed check prints its `fix`: run that first.
+
+| Check | What to do |
+|---|---|
+| recording untouched | `cases.jsonl` was edited. `record` again; never edit it by hand |
+| recording fresh | The original changed. `record` again, then `diff`; new mismatches are the upstream change |
+| no stubs / no debugging | Remove `NotImplementedError`, `TODO`, `FIXME`, `binding.irb`, `debugger` |
+| computes its results | Recorded answers are written into the port. Compute them; a lookup table of cases is not a port |
+| error paths recorded | A `raise`/`throw` in the original has no case. Add inputs that reach it with `record --inputs` |
+| tests kept | Tests or assertions went down. Restore them; never weaken a test |
+| size | Over 3x the original's lines plus 50. Fold repeated code with Ruby and ActiveSupport idioms |
+| rubocop | `bundle exec rubocop -a` on the file, then fix what remains by hand |
+| cases match | Go back to `diff` |
+
+**A step fails before it starts** ("is not installed", command not found): run
+`ruby-anything doctor` and give the user its fix line. Do not install runtimes without asking.
+
+**`app replay` is red**: `app replay <repo> --case <name>` for one case, fix the Rails side, rerun
+that case, then the full replay. If `--original` is red too, the recording is flaky (see above),
+not the port.
