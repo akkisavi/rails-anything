@@ -142,7 +142,6 @@ Licensed under [MIT](packages/ruby-anything/LICENSE). Ports and generated code i
 
 | Path | What it is |
 |---|---|
-| [packages/ruby-anything](packages/ruby-anything) | The `ruby-anything` CLI, MCP server and agent skill (this README) |
+| [packages/ruby-anything](packages/ruby-anything) | The `ruby-anything` CLI, MCP server and agent skill |
 | [adapters](adapters) | Language recorders shared by ruby-anything and PortPilot |
-| [samples](samples) | Small apps in each source language, with reference Ruby ports |
-| `app/`, `config/`, ... | PortPilot, the Rails web app on the same recorders: [docs/portpilot.md](docs/portpilot.md) |
+| [site](site) | The website and docs at [ruby-anything.vercel.app](https://ruby-anything.vercel.app) |
