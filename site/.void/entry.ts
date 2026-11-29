@@ -1,12 +1,12 @@
 import { WorkerEntrypoint } from "cloudflare:workers";
 import app, { scheduled, __voidCollectPrerenderPaths, __voidRenderStaticNotFound, __voidHandleInternalRoute, __withRawEnv } from 'virtual:void-routes';
 
-import { withRuntimeEnv } from "D:\\Coding\\Mern\\MernStack\\portpilot\\site\\node_modules\\.pnpm\\void@1.10.0_@types+node@26._39aea8bdeabfb48b5a1dd512bdc2b577\\node_modules\\void\\dist\\runtime\\env\\runtime.mjs";
-import { handleIsr } from "D:\\Coding\\Mern\\MernStack\\portpilot\\site\\node_modules\\.pnpm\\@void+isr@1.10.0\\node_modules\\@void\\isr\\dist\\runtime.mjs";
+import { withRuntimeEnv } from "D:\\Coding\\Mern\\MernStack\\portpilot\\site\\node_modules\\void\\dist\\runtime\\env\\runtime.mjs";
+import { handleIsr } from "D:\\Coding\\Mern\\MernStack\\portpilot\\site\\node_modules\\@void\\isr\\dist\\runtime.mjs";
 import { __VOID_ISR_REVALIDATE, __VOID_ISR_PAGES, __VOID_ISR_PATH_REVALIDATE, __VOID_ISR_DEPLOYMENT_ID } from 'virtual:void-routes';
-import { filterInternalBindings as __filterBindings, createWorkerFetch as __createWorkerFetch } from "D:\\Coding\\Mern\\MernStack\\portpilot\\site\\node_modules\\.pnpm\\void@1.10.0_@types+node@26._39aea8bdeabfb48b5a1dd512bdc2b577\\node_modules\\void\\dist\\runtime\\routing\\index.mjs";
+import { filterInternalBindings as __filterBindings, createWorkerFetch as __createWorkerFetch } from "D:\\Coding\\Mern\\MernStack\\portpilot\\site\\node_modules\\void\\dist\\runtime\\routing\\index.mjs";
 const __filterInternalBindings = (env) => __filterBindings(env, ["__VOID_","__PROJECT_"], ["ISR_CACHE"]);
-import { createAssetFallback as __createAssetFallback } from "D:\\Coding\\Mern\\MernStack\\portpilot\\site\\node_modules\\.pnpm\\void@1.10.0_@types+node@26._39aea8bdeabfb48b5a1dd512bdc2b577\\node_modules\\void\\dist\\runtime\\routing\\index.mjs";
+import { createAssetFallback as __createAssetFallback } from "D:\\Coding\\Mern\\MernStack\\portpilot\\site\\node_modules\\void\\dist\\runtime\\routing\\index.mjs";
 const serveWithAssets = __createAssetFallback({"assetsDir":"assets","serveSpaFallback":false,"notFound":"none"});
 
 const __voidFetch = __createWorkerFetch({
