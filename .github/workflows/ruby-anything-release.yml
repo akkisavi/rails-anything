@@ -1,14 +1,15 @@
 name: ruby-anything release
 
 # Push a tag like ruby-anything-v0.2.0 (matching package.json) to publish to npm.
-# Needs the NPM_TOKEN repository secret (an npm automation token).
+# Publishes with npm Trusted Publishing (OIDC): no token. The package's npm settings trust
+# akkisavi/ruby-anything with this workflow file (ruby-anything-release.yml).
 on:
   push:
     tags: ["ruby-anything-v*"]
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # npm Trusted Publishing and provenance
 
 jobs:
   publish:
@@ -31,8 +32,8 @@ jobs:
       - name: Tag matches package.json
         run: |
           test "ruby-anything-v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: npm 11.5.1+ (needed for Trusted Publishing)
+        run: npm install -g npm@latest
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
