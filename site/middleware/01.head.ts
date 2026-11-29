@@ -16,6 +16,17 @@ function mark(a){if(a.host&&a.host!==location.host&&/^https?:$/.test(a.protocol)
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a)mark(a)},true);
 })();`
 
+// Google Analytics 4. Loads only on the production host, so local dev and
+// Vercel preview deployments don't send hits.
+const GA_MEASUREMENT_ID = 'G-TXNGTFRXYK'
+const GA_HOST = new URL(SITE_ORIGIN).hostname
+const GA_TAG = `<script>(function(){
+if(location.hostname!==${JSON.stringify(GA_HOST)})return;
+var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}";document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
+gtag("js",new Date());gtag("config","${GA_MEASUREMENT_ID}");
+})();</script>`
+
 const LOCALE_LINKS = (rest: string) =>
   LOCALES.map((l) => `<link rel="alternate" hreflang="${l.lang}" href="${SITE_ORIGIN}${withLocale(rest, l.code)}">`).join('') +
   `<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${withLocale(rest, 'en')}">`
@@ -141,7 +152,8 @@ export default defineMiddleware(async (c, next) => {
   if (!(res.headers.get('content-type') ?? '').includes('text/html')) return
   const html = await res.text()
   const headEnd = html.indexOf('</head>')
-  const rebuild = (body: string) => {
+  const rebuild = (html: string) => {
+    const body = html.includes('</head>') ? html.replace('</head>', `${GA_TAG}</head>`) : html
     const headers = new Headers(res.headers)
     headers.delete('content-length')
     c.res = new Response(body, { status: res.status, statusText: res.statusText, headers })
