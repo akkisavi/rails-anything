@@ -169,7 +169,7 @@ export default function Hero({ t, locale = 'en' }: { t: Messages['hero']; locale
                 <div className="flow-core-title">
                   <img src="/logo-mark.png" width={22} height={22} alt="" />
                   <span>
-                    <span className="ruby">Ruby</span> Anything
+                    <span className="ruby">Rails</span> Anything
                   </span>
                 </div>
                 <div className="flow-step done">

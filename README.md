@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://rails-anything.vercel.app">
-    <img src="packages/rails-anything/docs/assets/logo.png" width="140" height="140" alt="The Rails Anything gem">
+    <img src="packages/rails-anything/docs/assets/logo.png" width="140" height="140" alt="Rails Anything logo: tracks leading to a code sign">
   </a>
 </p>
 

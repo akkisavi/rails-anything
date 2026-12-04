@@ -10,7 +10,7 @@ export default function Logo({ size = 32, text = true }: { size?: number; text?:
       />
       {text && (
         <span className="font-display text-[19px] font-semibold leading-none tracking-[-0.01em] text-fg">
-          <span className="text-ruby">Ruby</span> Anything
+          <span className="text-ruby">Rails</span> Anything
         </span>
       )}
     </span>

@@ -1,10 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<polygon points="34,22 94,22 120,52 64,116 8,52" fill="#a51c1c"/>
-<polygon points="34,22 94,22 82,52 46,52" fill="#d64545"/>
-<polygon points="34,22 46,52 8,52" fill="#c0392b"/>
-<polygon points="94,22 120,52 82,52" fill="#8f1515"/>
-<polygon points="8,52 46,52 64,116" fill="#b52222"/>
-<polygon points="46,52 82,52 64,116" fill="#e05a5a"/>
-<polygon points="82,52 120,52 64,116" fill="#7a1010"/>
-<polygon points="46,30 60,30 52,44" fill="#ffffff" opacity=".55"/>
+<defs><clipPath id="t"><rect x="10" y="10" width="108" height="108" rx="12"/></clipPath></defs>
+<rect x="2" y="2" width="124" height="124" rx="18" fill="#cc0000"/>
+<rect x="8" y="8" width="112" height="112" rx="14" fill="#cc0000"/>
+<g clip-path="url(#t)" stroke="#ffffff" fill="none">
+<g stroke-width="1.6"><path d="M-20 120 30 56M-8 120 42 56M4 120 54 56M66 120 116 56M78 120 128 56M90 120 140 56M102 120 152 56"/></g>
+<path d="M20 120 62 56h4l42 64z" fill="#cc0000" stroke="none"/>
+<g stroke-width="3"><path d="M30 112h68M38 100h52M45 90h38M51 81h26M55 74h18M58 68h12M60 63h8"/></g>
+<g stroke-width="5" stroke-linecap="round"><path d="M63 56 40 120M65 56 88 120"/></g>
+<path d="M0 56h128" stroke-width="3"/>
+</g>
+<path d="M64 46v10" stroke="#ffffff" stroke-width="3"/>
+<rect x="38" y="22" width="52" height="26" rx="5" fill="#cc0000" stroke="#ffffff" stroke-width="3"/>
+<g stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M54 29l-8 6 8 6M74 29l8 6-8 6M67 28l-6 14"/></g>
+<rect x="8" y="8" width="112" height="112" rx="14" fill="none" stroke="#ffffff" stroke-width="5"/>
 </svg>
