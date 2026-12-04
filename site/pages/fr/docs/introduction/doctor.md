@@ -6,7 +6,7 @@ description: "Vérifiez que Ruby, Rails et les runtimes dont votre original a be
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor` vérifie Ruby, Rails et le runtime nécessaire à chaque langage source, et affiche la

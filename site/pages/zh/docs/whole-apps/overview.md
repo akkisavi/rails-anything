@@ -26,4 +26,4 @@ description: "从原应用到独立的 Rails 8 应用，每一步都保持可运
 
 ## 移植地图
 
-整个应用的移植不是一次会话能完成的，所以由 `rails/port/MAP.md` 在会话之间传递进度：目标、ADR 索引、每个路由和单元及其状态（`open`、`claimed`、`done`）、待解决的问题，以及不在范围内的内容。`ruby-anything app status <repo> --write` 会根据实际测量结果生成 `rails/port/PORT_MAP.md`。
+整个应用的移植不是一次会话能完成的，所以由 `rails/port/MAP.md` 在会话之间传递进度：目标、ADR 索引、每个路由和单元及其状态（`open`、`claimed`、`done`）、待解决的问题，以及不在范围内的内容。`rails-anything app status <repo> --write` 会根据实际测量结果生成 `rails/port/PORT_MAP.md`。

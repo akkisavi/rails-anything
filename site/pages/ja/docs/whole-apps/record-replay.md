@@ -6,9 +6,9 @@ description: "すべての HTTP リクエストの応答を副作用も含めて
 # 記録とリプレイ
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 起動コマンドは `PORT` を読むか、`{port}` を使います (ポートが固定なら `--port`)。パラメーターのない
@@ -23,7 +23,7 @@ GET ルートはコードから検出されます。それ以外はすべて `in
 カードへの課金や領収書の送信を忘れた移植版は、失敗しなければなりません。
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -36,7 +36,7 @@ Rails アプリもそれを読む必要があります。
 ## CLI アプリ
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 呼び出しを `cli.jsonl` に列挙します (`{"name", "args": [...], "stdin", "env"}`)。それぞれがリポジトリの
@@ -45,8 +45,8 @@ ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl --
 ## リプレイ
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 ページは表示テキストで比較されるので、マークアップは新しくなっても、見出し、ラベル、価格、空の状態は

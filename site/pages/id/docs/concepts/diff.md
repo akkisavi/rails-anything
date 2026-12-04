@@ -6,7 +6,7 @@ description: "Putar ulang case yang terekam terhadap hasil port Ruby."
 # Diff, known diff, dan drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` memutar ulang setiap case yang terekam terhadap hasil port Ruby. Hasilnya harus **N/N**.
@@ -38,7 +38,7 @@ pengguna.
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 Aplikasi asli terus berubah? `drift` menjalankan ulang aplikasi asli pada setiap case unit dan case

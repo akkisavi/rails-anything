@@ -17,8 +17,8 @@
     "closeMenu": "メニューを閉じる",
     "menu": "メニュー",
     "language": "言語",
-    "home": "Ruby Anything ホーム",
-    "github": "GitHub の Ruby Anything",
+    "home": "Rails Anything ホーム",
+    "github": "GitHub の Rails Anything",
     "onThisPage": "このページの内容",
     "editPage": "GitHub でこのページを編集",
     "previous": "前へ",
@@ -63,7 +63,7 @@
       "project": "プロジェクト"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Ruby Anything とは",
+      "/docs/introduction/what-is-rails-anything": "Rails Anything とは",
       "/docs/introduction/quick-start": "クイックスタート",
       "/docs/introduction/install": "インストール",
       "/docs/introduction/agents": "エージェントの設定",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "アプリを Rails へ移行。",
     "title2": "同じ動作をすることを証明。",
-    "sub": "Ruby Anything はアプリの動作を記録し、記録したすべてのリクエストと呼び出しを Rails 移植版に対してリプレイします。Ruby を書くのはあなたのエージェントです。出力が一致するまで何もリリースされません。",
+    "sub": "Rails Anything はアプリの動作を記録し、記録したすべてのリクエストと呼び出しを Rails 移植版に対してリプレイします。Ruby を書くのはあなたのエージェントです。出力が一致するまで何もリリースされません。",
     "cta": "クイックスタートを読む",
     "source": "GitHub でソースを見る",
     "discord": "Discord に参加",
@@ -110,7 +110,7 @@
     "verified": "{lang} のルートがフロントドアの背後で Rails へ移ります。リプレイ: {count}",
     "tested": "{lang} アプリは HTTP または CLI 経由で記録されます。",
     "agentLabel": "またはコーディングエージェントに次を貼り付けてください",
-    "agentPrompt": "npm i -g ruby-anything で Ruby Anything をインストールし、ruby-anything setup を実行してください。ruby-anything go -- <このアプリを起動するコマンド> を実行し、ruby-anything gate --app が通るまで移植を完了させてください。",
+    "agentPrompt": "npm i -g rails-anything で Rails Anything をインストールし、rails-anything setup を実行してください。rails-anything go -- <このアプリを起動するコマンド> を実行し、rails-anything gate --app が通るまで移植を完了させてください。",
     "copy": "コピー",
     "copied": "コピーしました"
   },
@@ -124,10 +124,10 @@
     "installTitle": "インストール",
     "installDesc": "CLI をインストールし、スキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline に追加します。",
     "installNote": "記録は元のアプリの実際のコードを実行します。コピー上で、テスト用データベースを使って作業してください (`--db-reset \"<command>\"`)。",
-    "agentPrompt": "Ruby Anything をインストールしてください: `npm install -g ruby-anything` を実行し、次に `ruby-anything setup` を実行します。",
+    "agentPrompt": "Rails Anything をインストールしてください: `npm install -g rails-anything` を実行し、次に `rails-anything setup` を実行します。",
     "agentRestart": "再起動が必要なタイミングを教えてください。",
     "loopTitle": "移植の進め方",
-    "loopDesc": "元のアプリが常に正解の基準です。Ruby Anything はコードを翻訳しません。動作を記録し、Rails のフロントドアの背後でアプリを動かし続け、各部分の完了は gate が判定します。",
+    "loopDesc": "元のアプリが常に正解の基準です。Rails Anything はコードを翻訳しません。動作を記録し、Rails のフロントドアの背後でアプリを動かし続け、各部分の完了は gate が判定します。",
     "steps": [
       {
         "title": "記録",
@@ -159,10 +159,10 @@
       ["リプレイは 100% を維持", "フォールバック率はゼロへ", "プロキシを外し、純粋な Rails が残る"]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "記録が捉えるもの",
     "demoDesc": "例: checkout ルートの最初の移植で、領収書メールの送信が抜けていました。ページは正しく見えましたが、リプレイは失敗しました。",
@@ -183,15 +183,15 @@
     "ctaDocs": "ドキュメントを読む",
     "installSteps": [
       { "title": "CLI をインストール", "text": "npm のパッケージ 1 つだけです。" },
-      { "title": "エージェントに登録", "text": "`ruby-anything setup` がスキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline に追加します。" },
-      { "title": "ツールチェーンを確認", "text": "`ruby-anything doctor` が Ruby、Rails、元のアプリに必要なランタイムを確認します。" }
+      { "title": "エージェントに登録", "text": "`rails-anything setup` がスキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline に追加します。" },
+      { "title": "ツールチェーンを確認", "text": "`rails-anything doctor` が Ruby、Rails、元のアプリに必要なランタイムを確認します。" }
     ],
     "commands": [
-      { "cmd": "ruby-anything go", "tag": "移植", "text": "移行を次の段階へ進め、エージェント向けの次のタスクを書き出します" },
-      { "cmd": "ruby-anything analyze", "tag": "計画", "text": "ルート、テンプレート、ウェーブ単位の関数、依存関係、決定事項" },
-      { "cmd": "ruby-anything app record", "tag": "記録", "text": "すべてのリクエストの応答と副作用を保存します" },
-      { "cmd": "ruby-anything gate", "tag": "ブロック", "text": "完了とは gate を通過すること: すべてのケースが一致し、rubocop と brakeman も通ること" },
-      { "cmd": "ruby-anything app lift", "tag": "リリース", "text": "プロキシを取り除き、純粋な Rails アプリを残します" }
+      { "cmd": "rails-anything go", "tag": "移植", "text": "移行を次の段階へ進め、エージェント向けの次のタスクを書き出します" },
+      { "cmd": "rails-anything analyze", "tag": "計画", "text": "ルート、テンプレート、ウェーブ単位の関数、依存関係、決定事項" },
+      { "cmd": "rails-anything app record", "tag": "記録", "text": "すべてのリクエストの応答と副作用を保存します" },
+      { "cmd": "rails-anything gate", "tag": "ブロック", "text": "完了とは gate を通過すること: すべてのケースが一致し、rubocop と brakeman も通ること" },
+      { "cmd": "rails-anything app lift", "tag": "リリース", "text": "プロキシを取り除き、純粋な Rails アプリを残します" }
     ]
   }
 }

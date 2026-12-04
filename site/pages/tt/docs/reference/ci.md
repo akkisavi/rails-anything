@@ -6,9 +6,9 @@ description: "Бергә бирелгән GitHub Action белән һәр pull r
 # CI
 
 ```yaml
-- uses: akkisavi/ruby-anything/packages/ruby-anything@master
+- uses: akkisavi/rails-anything/packages/rails-anything@master
   with:
     app: "true"      # also bin/rails test, rubocop, brakeman and the full replay
 ```
 
-Оригинал әле эшләнсә, `ruby-anything drift <repo>` өстәгез: чыганактагы үзгәрешләр аерылган очраклар итеп күренәчәк.
+Оригинал әле эшләнсә, `rails-anything drift <repo>` өстәгез: чыганактагы үзгәрешләр аерылган очраклар итеп күренәчәк.

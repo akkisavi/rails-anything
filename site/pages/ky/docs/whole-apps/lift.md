@@ -8,8 +8,8 @@ description: "Кайра жөнөтүү калбай калганда прокс
 Кайра жөнөтүү көрсөткүчү 0 болуп, бардык юниттер `gate` өткөндө:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 Натыйжада таза Rails тиркемеси калат.

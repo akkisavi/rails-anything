@@ -6,9 +6,9 @@ description: "모든 HTTP 요청의 응답을 부수 효과까지 포함해 기�
 # 기록과 재생
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 시작 명령은 `PORT`를 읽거나 `{port}`를 사용합니다(포트가 고정되어 있다면 `--port`). 파라미터가 없는
@@ -23,7 +23,7 @@ GET 라우트는 코드에서 자동으로 찾아내고, 나머지는 모두 `in
 카드 결제나 영수증 발송을 빠뜨린 포팅은 반드시 실패해야 합니다.
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -36,7 +36,7 @@ ruby-anything app record <repo> --http --inputs ... \
 ## CLI 앱
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 `cli.jsonl`에 호출 목록을 적습니다(`{"name", "args": [...], "stdin", "env"}`). 각 호출은 리포지토리의
@@ -45,8 +45,8 @@ ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl --
 ## 재생
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 페이지는 보이는 텍스트로 비교합니다. 그래서 마크업은 새로 만들어도 되지만 모든 제목, 레이블, 가격,

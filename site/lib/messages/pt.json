@@ -17,8 +17,8 @@
     "closeMenu": "Fechar menu",
     "menu": "Menu",
     "language": "Idioma",
-    "home": "Página inicial do Ruby Anything",
-    "github": "Ruby Anything no GitHub",
+    "home": "Página inicial do Rails Anything",
+    "github": "Rails Anything no GitHub",
     "onThisPage": "Nesta página",
     "editPage": "Editar esta página no GitHub",
     "previous": "Anterior",
@@ -63,7 +63,7 @@
       "project": "Projeto"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "O que é o Ruby Anything",
+      "/docs/introduction/what-is-rails-anything": "O que é o Rails Anything",
       "/docs/introduction/quick-start": "Início rápido",
       "/docs/introduction/install": "Instalação",
       "/docs/introduction/agents": "Configure seu agente",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Migre sua aplicação para Rails.",
     "title2": "Prove que ela se comporta igual.",
-    "sub": "O Ruby Anything grava o que sua aplicação faz e depois reproduz cada requisição e chamada gravada contra o port em Rails. Seu agente escreve o Ruby. Nada vai para produção até as saídas baterem.",
+    "sub": "O Rails Anything grava o que sua aplicação faz e depois reproduz cada requisição e chamada gravada contra o port em Rails. Seu agente escreve o Ruby. Nada vai para produção até as saídas baterem.",
     "cta": "Leia o início rápido",
     "source": "Código no GitHub",
     "discord": "Entrar no Discord",
@@ -110,7 +110,7 @@
     "verified": "Rota {lang} migra para Rails atrás do front door. Replay: {count}",
     "tested": "Aplicações {lang} são gravadas via HTTP ou pela CLI.",
     "agentLabel": "Ou cole isto no seu agente de código",
-    "agentPrompt": "Instale o Ruby Anything com npm i -g ruby-anything e depois execute ruby-anything setup. Execute ruby-anything go -- <comando que inicia esta aplicação> e conclua o port até ruby-anything gate --app passar.",
+    "agentPrompt": "Instale o Rails Anything com npm i -g rails-anything e depois execute rails-anything setup. Execute rails-anything go -- <comando que inicia esta aplicação> e conclua o port até rails-anything gate --app passar.",
     "copy": "Copiar",
     "copied": "Copiado"
   },
@@ -124,10 +124,10 @@
     "installTitle": "Instalação",
     "installDesc": "Instale a CLI e depois adicione a skill e o servidor MCP ao Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e Cline.",
     "installNote": "A gravação executa o código real do original. Trabalhe em uma cópia, com um banco de dados de teste (`--db-reset \"<command>\"`).",
-    "agentPrompt": "Instale o Ruby Anything: execute `npm install -g ruby-anything` e depois `ruby-anything setup`.",
+    "agentPrompt": "Instale o Rails Anything: execute `npm install -g rails-anything` e depois `rails-anything setup`.",
     "agentRestart": "Avise-me quando eu precisar reiniciar você.",
     "loopTitle": "Como um port é feito",
-    "loopDesc": "O original continua sendo a fonte da verdade. O Ruby Anything não traduz código: ele grava o comportamento, mantém a aplicação rodando atrás de um front door em Rails, e um gate diz quando cada parte está pronta.",
+    "loopDesc": "O original continua sendo a fonte da verdade. O Rails Anything não traduz código: ele grava o comportamento, mantém a aplicação rodando atrás de um front door em Rails, e um gate diz quando cada parte está pronta.",
     "steps": [
       {
         "title": "Gravar",
@@ -159,10 +159,10 @@
       ["O replay se mantém em 100%", "A taxa de fallback cai para zero", "O proxy sai; fica só Rails puro"]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "O que a gravação detecta",
     "demoDesc": "Um exemplo: o primeiro port de uma rota de checkout esqueceu de enviar o e-mail de recibo. A página parecia certa, e o replay falhou.",
@@ -183,15 +183,15 @@
     "ctaDocs": "Leia a documentação",
     "installSteps": [
       { "title": "Instale a CLI", "text": "Um único pacote do npm." },
-      { "title": "Registre-a no seu agente", "text": "`ruby-anything setup` adiciona a skill e o servidor MCP ao Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e Cline." },
-      { "title": "Verifique seu toolchain", "text": "`ruby-anything doctor` verifica Ruby, Rails e os runtimes de que seu original precisa." }
+      { "title": "Registre-a no seu agente", "text": "`rails-anything setup` adiciona a skill e o servidor MCP ao Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e Cline." },
+      { "title": "Verifique seu toolchain", "text": "`rails-anything doctor` verifica Ruby, Rails e os runtimes de que seu original precisa." }
     ],
     "commands": [
-      { "cmd": "ruby-anything go", "tag": "Porta", "text": "Avança a migração para a próxima etapa e escreve a próxima tarefa para o seu agente" },
-      { "cmd": "ruby-anything analyze", "tag": "Planeja", "text": "Rotas, templates, funções em ondas, dependências e decisões" },
-      { "cmd": "ruby-anything app record", "tag": "Grava", "text": "Salva o que cada requisição responde, além dos efeitos colaterais" },
-      { "cmd": "ruby-anything gate", "tag": "Bloqueia", "text": "Pronto significa gate aprovado: todos os casos batem, rubocop e brakeman passam" },
-      { "cmd": "ruby-anything app lift", "tag": "Entrega", "text": "Remove o proxy e deixa uma aplicação Rails pura" }
+      { "cmd": "rails-anything go", "tag": "Porta", "text": "Avança a migração para a próxima etapa e escreve a próxima tarefa para o seu agente" },
+      { "cmd": "rails-anything analyze", "tag": "Planeja", "text": "Rotas, templates, funções em ondas, dependências e decisões" },
+      { "cmd": "rails-anything app record", "tag": "Grava", "text": "Salva o que cada requisição responde, além dos efeitos colaterais" },
+      { "cmd": "rails-anything gate", "tag": "Bloqueia", "text": "Pronto significa gate aprovado: todos os casos batem, rubocop e brakeman passam" },
+      { "cmd": "rails-anything app lift", "tag": "Entrega", "text": "Remove o proxy e deixa uma aplicação Rails pura" }
     ]
   }
 }

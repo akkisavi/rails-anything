@@ -27,7 +27,7 @@ export default function Footer({ locale = 'en' }: { locale?: string }) {
       title: ui.footerCommunity,
       links: [
         ['GitHub', REPO_URL],
-        ['npm', 'https://www.npmjs.com/package/ruby-anything'],
+        ['npm', 'https://www.npmjs.com/package/rails-anything'],
       ],
     },
   ]
@@ -58,7 +58,7 @@ export default function Footer({ locale = 'en' }: { locale?: string }) {
         </div>
         <div className="mt-14 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>© 2026 Ruby Anything</span>
+            <span>© 2026 Rails Anything</span>
             <a href={`${REPO_URL}#license`} className="hover:text-fg">
               {ui.footerLicense}
             </a>

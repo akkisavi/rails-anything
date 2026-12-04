@@ -1,13 +1,13 @@
 ---
 title: "FAQ"
-description: "Ruby Anything についてよくある質問。"
+description: "Rails Anything についてよくある質問。"
 ---
 
 # FAQ
 
 ## コードを翻訳してくれますか?
 
-いいえ。Ruby を書くのはあなたのコーディングエージェントです。Ruby Anything は元のアプリの動作を記録し、
+いいえ。Ruby を書くのはあなたのコーディングエージェントです。Rails Anything は元のアプリの動作を記録し、
 Rails のフロントドアの背後でアプリを動かし続け、各部分が一致したかどうかを伝えます。
 
 ## 元のアプリは変更されますか?
@@ -27,6 +27,6 @@ Tailwind と daisyUI でスタイルを付けます。ADR で別のものを選�
 
 ## アイデアの元は何ですか?
 
-Ruby Anything は、Erkam Yaman 氏の [rust-anything](https://github.com/erkamyaman/rust-anything) に
+Rails Anything は、Erkam Yaman 氏の [rust-anything](https://github.com/erkamyaman/rust-anything) に
 着想を得ています。これは同じ方法でアプリを Rust へ移行するツールです。Rust へコードを移すなら、
 そちらを使ってください。

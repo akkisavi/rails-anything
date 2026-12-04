@@ -1,11 +1,11 @@
 ---
 title: "Töhfə vermək"
-description: "Ruby Anything layihəsinə necə töhfə vermək olar."
+description: "Rails Anything layihəsinə necə töhfə vermək olar."
 ---
 
 # Töhfə vermək
 
-[GitHub](https://github.com/akkisavi/ruby-anything) üzərindən problemlər və pull request-lər qəbul edilir.
+[GitHub](https://github.com/akkisavi/rails-anything) üzərindən problemlər və pull request-lər qəbul edilir.
 
 Pull request açmazdan əvvəl:
 

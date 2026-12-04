@@ -3,17 +3,17 @@ import { codeToHtml } from '@pierre/highlights'
 import { githubDark } from '@pierre/highlights/themes'
 
 const BASH = [
-  'cargo install ruby-anything',
-  'npm install -g ruby-anything',
-  'ruby-anything setup',
-  'ruby-anything profile . -- node bench.mjs',
-  'ruby-anything bridge . src/fuzzy.ts --batch fuzzyScore:text',
-  'ruby-anything record ruby/fuzzy-rs',
-  'ruby-anything build ruby/fuzzy-rs',
-  'ruby-anything diff ruby/fuzzy-rs',
-  'ruby-anything bench ruby/fuzzy-rs',
-  'ruby-anything gate ruby/fuzzy-rs',
-  'ruby-anything bridge . src/words.ts',
+  'cargo install rails-anything',
+  'npm install -g rails-anything',
+  'rails-anything setup',
+  'rails-anything profile . -- node bench.mjs',
+  'rails-anything bridge . src/fuzzy.ts --batch fuzzyScore:text',
+  'rails-anything record ruby/fuzzy-rs',
+  'rails-anything build ruby/fuzzy-rs',
+  'rails-anything diff ruby/fuzzy-rs',
+  'rails-anything bench ruby/fuzzy-rs',
+  'rails-anything gate ruby/fuzzy-rs',
+  'rails-anything bridge . src/words.ts',
 ]
 const JSON_LINES = ['{"fn":"wordCount","args":["a\\u00a0b"],"ok":1}']
 

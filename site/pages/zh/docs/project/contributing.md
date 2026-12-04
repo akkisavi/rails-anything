@@ -1,11 +1,11 @@
 ---
 title: "参与贡献"
-description: "如何为 Ruby Anything 做贡献。"
+description: "如何为 Rails Anything 做贡献。"
 ---
 
 # 参与贡献
 
-欢迎在 [GitHub](https://github.com/akkisavi/ruby-anything) 上提交 issue 和 pull request。
+欢迎在 [GitHub](https://github.com/akkisavi/rails-anything) 上提交 issue 和 pull request。
 
 提交 pull request 之前：
 

@@ -5,7 +5,7 @@ description: "Köçürmə addımları MCP alətləri kimi."
 
 # MCP alətləri
 
-`ruby-anything mcp` CLI ilə eyni addımları təqdim edən MCP serverini işə salır:
+`rails-anything mcp` CLI ilə eyni addımları təqdim edən MCP serverini işə salır:
 
 `status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.

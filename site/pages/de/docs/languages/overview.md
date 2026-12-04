@@ -1,6 +1,6 @@
 ---
 title: "Sprachen"
-description: "Die Quellsprachen, die Ruby Anything nach Rails migriert."
+description: "Die Quellsprachen, die Rails Anything nach Rails migriert."
 ---
 
 # Sprachen
@@ -21,4 +21,4 @@ dazu geführt haben, dass aufgezeichnete Fälle abwichen.
 | Rust | [Rust](/de/docs/languages/rust) |
 | Swift | [Swift](/de/docs/languages/swift) |
 
-Führe `ruby-anything doctor` aus, um die Runtime zu prüfen, die dein Original braucht.
+Führe `rails-anything doctor` aus, um die Runtime zu prüfen, die dein Original braucht.

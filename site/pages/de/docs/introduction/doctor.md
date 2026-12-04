@@ -6,7 +6,7 @@ description: "Prüfe, ob Ruby, Rails und die Runtimes installiert sind, die dein
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor` prüft Ruby, Rails und die Runtime, die jede Quellsprache braucht, und gibt für alles,

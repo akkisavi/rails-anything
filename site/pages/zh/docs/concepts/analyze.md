@@ -6,8 +6,8 @@ description: "规划迁移：路由、模板、按批次划分的函数、依赖
 # Analyze
 
 ```sh
-ruby-anything analyze <repo>          # for people: rails/port/PLAN.md
-ruby-anything analyze <repo> --json   # for agents: schema ruby-anything/analyze@1
+rails-anything analyze <repo>          # for people: rails/port/PLAN.md
+rails-anything analyze <repo> --json   # for agents: schema rails-anything/analyze@1
 ```
 
 `analyze` 只生成报告。它是一个普通命令，所以生成报告不消耗任何 token。报告列出：

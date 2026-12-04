@@ -6,7 +6,7 @@ description: "Migration कैसे आगे बढ़ता है: plan, rec
 # Loop
 
 Original ही source of truth रहता है। Migration हर हिस्से के लिए एक जैसे steps से गुज़रता है,
-और `ruby-anything go` आपको (या आपके agent को) बताता है कि अगला कौन-सा है।
+और `rails-anything go` आपको (या आपके agent को) बताता है कि अगला कौन-सा है।
 
 1. **Plan**: `analyze` waves और फ़ैसलों के साथ `rails/port/PLAN.md` लिखता है। आप फ़ैसले तय करते हैं;
    वे ADRs के रूप में `rails/port/DECISIONS.md` में लिखे जाते हैं।
@@ -23,7 +23,7 @@ Original ही source of truth रहता है। Migration हर हि�
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 हर run अगले stage पर जाता है और अगला task `rails/port/TASK.md` में लिखता है। पहला run

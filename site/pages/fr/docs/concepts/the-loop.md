@@ -6,7 +6,7 @@ description: "Comment avance une migration : plan, enregistrement, front door, p
 # La boucle
 
 L'original reste la source de vérité. Une migration passe par les mêmes étapes pour chaque
-morceau, et `ruby-anything go` vous indique (à vous ou à votre agent) laquelle vient ensuite.
+morceau, et `rails-anything go` vous indique (à vous ou à votre agent) laquelle vient ensuite.
 
 1. **Planifier** : `analyze` écrit `rails/port/PLAN.md` avec les vagues et les décisions. Vous
    tranchez les décisions ; elles sont consignées dans `rails/port/DECISIONS.md` sous forme d'ADR.
@@ -23,7 +23,7 @@ morceau, et `ruby-anything go` vous indique (à vous ou à votre agent) laquelle
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 Chaque exécution passe à l'étape suivante et écrit la tâche suivante dans `rails/port/TASK.md`. La

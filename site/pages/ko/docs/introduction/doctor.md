@@ -6,7 +6,7 @@ description: "Ruby, Rails, 그리고 원본 앱에 필요한 런타임이 설치
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor`는 Ruby, Rails, 그리고 각 소스 언어에 필요한 런타임을 확인하고, 빠진 것이 있으면 해결

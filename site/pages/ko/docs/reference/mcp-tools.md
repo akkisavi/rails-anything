@@ -5,7 +5,7 @@ description: "마이그레이션의 각 단계를 MCP 도구로 제공합니다.
 
 # MCP 도구
 
-`ruby-anything mcp`는 CLI와 같은 단계를 제공하는 MCP 서버를 실행합니다.
+`rails-anything mcp`는 CLI와 같은 단계를 제공하는 MCP 서버를 실행합니다.
 
 `status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.

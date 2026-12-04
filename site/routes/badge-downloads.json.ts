@@ -6,8 +6,8 @@ const DAY = 86_400_000
 const day = (t: number) => new Date(t).toISOString().slice(0, 10)
 
 async function cratesTotal(): Promise<number> {
-  const res = await fetch('https://crates.io/api/v1/crates/ruby-anything', {
-    headers: { 'User-Agent': 'ruby-anything.vercel.app downloads badge (https://ruby-anything.vercel.app)' },
+  const res = await fetch('https://crates.io/api/v1/crates/rails-anything', {
+    headers: { 'User-Agent': 'rails-anything.vercel.app downloads badge (https://rails-anything.vercel.app)' },
   })
   if (!res.ok) throw new Error(`crates.io ${res.status}`)
   const body = (await res.json()) as { crate: { downloads: number } }
@@ -19,7 +19,7 @@ async function npmTotal(): Promise<number> {
   const end = Date.now()
   for (let start = Date.parse(FIRST_DAY); start <= end; start += 500 * DAY) {
     const until = Math.min(start + 499 * DAY, end)
-    const res = await fetch(`https://api.npmjs.org/downloads/point/${day(start)}:${day(until)}/ruby-anything`)
+    const res = await fetch(`https://api.npmjs.org/downloads/point/${day(start)}:${day(until)}/rails-anything`)
     if (!res.ok) throw new Error(`npm ${res.status}`)
     total += ((await res.json()) as { downloads: number }).downloads
   }

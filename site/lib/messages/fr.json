@@ -17,8 +17,8 @@
     "closeMenu": "Fermer le menu",
     "menu": "Menu",
     "language": "Langue",
-    "home": "Accueil de Ruby Anything",
-    "github": "Ruby Anything sur GitHub",
+    "home": "Accueil de Rails Anything",
+    "github": "Rails Anything sur GitHub",
     "onThisPage": "Sur cette page",
     "editPage": "Modifier cette page sur GitHub",
     "previous": "Précédent",
@@ -63,7 +63,7 @@
       "project": "Projet"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Qu'est-ce que Ruby Anything",
+      "/docs/introduction/what-is-rails-anything": "Qu'est-ce que Rails Anything",
       "/docs/introduction/quick-start": "Démarrage rapide",
       "/docs/introduction/install": "Installation",
       "/docs/introduction/agents": "Configurer votre agent",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Migrez votre application vers Rails.",
     "title2": "Prouvez qu'elle se comporte pareil.",
-    "sub": "Ruby Anything enregistre ce que fait votre application, puis rejoue chaque requête et chaque appel enregistrés contre le portage Rails. Votre agent écrit le Ruby. Rien n'est livré tant que les sorties ne correspondent pas.",
+    "sub": "Rails Anything enregistre ce que fait votre application, puis rejoue chaque requête et chaque appel enregistrés contre le portage Rails. Votre agent écrit le Ruby. Rien n'est livré tant que les sorties ne correspondent pas.",
     "cta": "Lire le démarrage rapide",
     "source": "Code source sur GitHub",
     "discord": "Rejoindre le Discord",
@@ -110,7 +110,7 @@
     "verified": "La route {lang} passe à Rails derrière le front door. Rejeu : {count}",
     "tested": "Les applications {lang} sont enregistrées via HTTP ou la CLI.",
     "agentLabel": "Ou collez ceci dans votre agent de code",
-    "agentPrompt": "Installez Ruby Anything avec npm i -g ruby-anything, puis lancez ruby-anything setup. Lancez ruby-anything go -- <commande qui démarre cette application> et terminez le portage jusqu'à ce que ruby-anything gate --app passe.",
+    "agentPrompt": "Installez Rails Anything avec npm i -g rails-anything, puis lancez rails-anything setup. Lancez rails-anything go -- <commande qui démarre cette application> et terminez le portage jusqu'à ce que rails-anything gate --app passe.",
     "copy": "Copier",
     "copied": "Copié"
   },
@@ -140,10 +140,10 @@
     "installTitle": "Installation",
     "installDesc": "Installez la CLI, puis ajoutez le skill et le serveur MCP à Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot et Cline.",
     "installNote": "L'enregistrement exécute le vrai code de l'original. Travaillez sur une copie, avec une base de données de test (`--db-reset \"<command>\"`).",
-    "agentPrompt": "Installez Ruby Anything : lancez `npm install -g ruby-anything`, puis `ruby-anything setup`.",
+    "agentPrompt": "Installez Rails Anything : lancez `npm install -g rails-anything`, puis `rails-anything setup`.",
     "agentRestart": "Dites-moi quand je dois vous redémarrer.",
     "loopTitle": "Comment un portage se fait",
-    "loopDesc": "L'original reste la source de vérité. Ruby Anything ne traduit pas le code : il enregistre le comportement, garde l'application en marche derrière un front door Rails, et un gate indique quand chaque morceau est terminé.",
+    "loopDesc": "L'original reste la source de vérité. Rails Anything ne traduit pas le code : il enregistre le comportement, garde l'application en marche derrière un front door Rails, et un gate indique quand chaque morceau est terminé.",
     "steps": [
       {
         "title": "Enregistrer",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Ce que l'enregistrement détecte",
     "demoDesc": "Un exemple : un premier portage d'une route de paiement oubliait d'envoyer l'e-mail de reçu. La page avait l'air correcte, et le rejeu a échoué.",
@@ -225,36 +225,36 @@
       },
       {
         "title": "L'enregistrer auprès de votre agent",
-        "text": "`ruby-anything setup` ajoute le skill et le serveur MCP à Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot et Cline."
+        "text": "`rails-anything setup` ajoute le skill et le serveur MCP à Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot et Cline."
       },
       {
         "title": "Vérifier votre toolchain",
-        "text": "`ruby-anything doctor` vérifie Ruby, Rails et les runtimes dont votre original a besoin."
+        "text": "`rails-anything doctor` vérifie Ruby, Rails et les runtimes dont votre original a besoin."
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "Porte",
         "text": "Fait passer la migration à l'étape suivante et écrit la prochaine tâche pour votre agent"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "Planifie",
         "text": "Routes, templates, fonctions par vagues, dépendances et décisions"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "Enregistre",
         "text": "Sauvegarde ce que répond chaque requête, plus les effets de bord"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "Bloque",
         "text": "Terminé signifie que le gate passe : chaque cas correspond, rubocop et brakeman passent"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "Livre",
         "text": "Retire le proxy et laisse une application Rails pure"
       }

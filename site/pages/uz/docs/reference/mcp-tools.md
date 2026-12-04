@@ -5,7 +5,7 @@ description: "Migratsiya qadamlari MCP vositalari sifatida."
 
 # MCP vositalari
 
-`ruby-anything mcp` CLI bilan bir xil qadamlarga ega MCP serverini ishga tushiradi:
+`rails-anything mcp` CLI bilan bir xil qadamlarga ega MCP serverini ishga tushiradi:
 
 `status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.

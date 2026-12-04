@@ -6,7 +6,7 @@ description: "Kiểm tra Ruby, Rails và các runtime mà bản gốc của bạ
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor` kiểm tra Ruby, Rails và runtime mà từng ngôn ngữ nguồn cần, rồi in ra cách khắc phục cho

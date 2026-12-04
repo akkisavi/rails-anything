@@ -1,11 +1,11 @@
 ---
 title: "Участие в разработке"
-description: "Как внести вклад в Ruby Anything."
+description: "Как внести вклад в Rails Anything."
 ---
 
 # Участие в разработке
 
-Issues и pull request'ы приветствуются на [GitHub](https://github.com/akkisavi/ruby-anything).
+Issues и pull request'ы приветствуются на [GitHub](https://github.com/akkisavi/rails-anything).
 
 Перед тем как открыть pull request:
 

@@ -6,7 +6,7 @@ description: "Wie eine Migration abläuft: Plan, Record, Front Door, Port, Diff,
 # Der Loop
 
 Das Original bleibt die Source of Truth. Eine Migration durchläuft für jedes Teilstück dieselben
-Schritte, und `ruby-anything go` sagt dir (oder deinem Agent), welcher als Nächstes dran ist.
+Schritte, und `rails-anything go` sagt dir (oder deinem Agent), welcher als Nächstes dran ist.
 
 1. **Planen**: `analyze` schreibt `rails/port/PLAN.md` mit den Wellen und den Entscheidungen. Du
    triffst die Entscheidungen; sie werden als ADRs in `rails/port/DECISIONS.md` festgehalten.
@@ -24,7 +24,7 @@ Schritte, und `ruby-anything go` sagt dir (oder deinem Agent), welcher als Näch
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 Jeder Lauf geht zur nächsten Phase über und schreibt die nächste Aufgabe nach `rails/port/TASK.md`.

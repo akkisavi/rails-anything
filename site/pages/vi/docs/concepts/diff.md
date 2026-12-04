@@ -6,7 +6,7 @@ description: "Phát lại các case đã ghi trên bản port Ruby."
 # Diff, known diffs và drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` phát lại mọi case đã ghi trên bản port Ruby. Kết quả phải là **N/N**. Nó nhóm các
@@ -37,7 +37,7 @@ Bản port giữ nguyên hành vi, kể cả bug. Hãy port một bug đã biế
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 Bản gốc vẫn tiếp tục thay đổi? `drift` chạy lại bản gốc trên mọi case unit và case HTTP/CLI đã ghi,

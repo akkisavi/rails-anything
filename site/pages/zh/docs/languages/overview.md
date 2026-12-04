@@ -1,6 +1,6 @@
 ---
 title: "语言"
-description: "Ruby Anything 可以迁移到 Rails 的源语言。"
+description: "Rails Anything 可以迁移到 Rails 的源语言。"
 ---
 
 # 语言
@@ -19,4 +19,4 @@ description: "Ruby Anything 可以迁移到 Rails 的源语言。"
 | Rust | [Rust](/zh/docs/languages/rust) |
 | Swift | [Swift](/zh/docs/languages/swift) |
 
-运行 `ruby-anything doctor` 检查原应用所需的运行时。
+运行 `rails-anything doctor` 检查原应用所需的运行时。

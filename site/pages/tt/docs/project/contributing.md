@@ -1,11 +1,11 @@
 ---
 title: "Өлеш кертү"
-description: "Ruby Anything проектына ничек өлеш кертергә."
+description: "Rails Anything проектына ничек өлеш кертергә."
 ---
 
 # Өлеш кертү
 
-[GitHub](https://github.com/akkisavi/ruby-anything) аша issue һәм pull request җибәрә аласыз.
+[GitHub](https://github.com/akkisavi/rails-anything) аша issue һәм pull request җибәрә аласыз.
 
 Pull request ачканчы:
 

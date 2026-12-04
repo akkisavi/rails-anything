@@ -6,7 +6,7 @@ description: "जाँचें कि Ruby, Rails और आपके original
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor` Ruby, Rails और हर source भाषा को चाहिए runtime जाँचता है, और जो भी missing है उसका fix

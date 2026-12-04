@@ -6,7 +6,7 @@ description: "بررسی نصب بودن Ruby، Rails و runtimeهایی که ن
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor` نصب بودن Ruby، Rails و runtime لازم برای هر زبان مبدأ را بررسی می‌کند و برای هر چیزی که

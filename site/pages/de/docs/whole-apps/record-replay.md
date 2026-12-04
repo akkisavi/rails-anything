@@ -6,9 +6,9 @@ description: "Zeichne auf, was jeder HTTP-Request antwortet, inklusive Seiteneff
 # Record und Replay
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 Der Startbefehl liest `PORT` oder verwendet `{port}` (`--port`, wenn er fest ist). GET-Routen ohne
@@ -23,7 +23,7 @@ die sich zwischen den Läufen ändern, werden zu `[..]`-Wildcards.
 Ein Port, der vergisst, die Karte zu belasten oder die Quittung zu senden, muss scheitern:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -36,7 +36,7 @@ Rails-App, die sie ebenfalls lesen muss.
 ## CLI-Apps
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 Liste die Aufrufe in `cli.jsonl` auf (`{"name", "args": [...], "stdin", "env"}`). Jeder läuft
@@ -46,8 +46,8 @@ bilden den Fall.
 ## Replay
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Seiten werden anhand des sichtbaren Texts verglichen: Das Markup ist neu, aber jede Überschrift,

@@ -6,7 +6,7 @@ description: "Qeydə alınmış halları Ruby portuna qarşı təkrar oynadın."
 # Diff, known diffs və drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` qeydə alınmış hər halı Ruby portuna qarşı təkrar oynadır. Nəticə **N/N** olmalıdır. O,
@@ -37,7 +37,7 @@ sonra ayrıca dəyişiklikdə düzəldin, dəyişdirdiyi hər halı `rails/port/
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 Orijinal dəyişməyə davam edir? `drift` orijinalı qeydə alınmış hər unit halı və HTTP/CLI halı

@@ -6,7 +6,7 @@ description: "Оригиналның бер функциясе өчен Ruby к�
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Unit-лар — оригинал функцияләре: бәя кагыйдәләре, парсерлар, валидаторлар, форматлаучылар. `bridge` Ruby каркасын `rails/app/services/<module>.rb` эченә (модуль методлары яки халәтсез сервис объектлары өчен класс), ә киләсе биремне `rails/port/TASK.md` эченә яза.

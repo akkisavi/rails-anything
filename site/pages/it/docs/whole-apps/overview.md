@@ -31,5 +31,5 @@ l'originale, con l'originale tenuto solo come riferimento. L'app resta eseguibil
 
 Il port di un'app completa dura più di una sessione, quindi `rails/port/MAP.md` lo porta da una
 sessione all'altra: l'obiettivo, un indice degli ADR, ogni route e unità con il suo stato (`open`,
-`claimed`, `done`), le domande aperte e cosa è fuori perimetro. `ruby-anything app status <repo> --write`
+`claimed`, `done`), le domande aperte e cosa è fuori perimetro. `rails-anything app status <repo> --write`
 genera `rails/port/PORT_MAP.md` a partire da ciò che viene misurato.

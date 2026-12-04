@@ -6,7 +6,7 @@ description: "Replay the recorded cases against the Ruby port."
 # Diff, known diffs and drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` replays every recorded case against the Ruby port. It must be **N/N**. It groups the
@@ -37,7 +37,7 @@ A port keeps behavior, bugs included. Port a known bug as it is; fix it in its o
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 The original keeps changing? `drift` re-runs the original on every recorded unit case and HTTP/CLI

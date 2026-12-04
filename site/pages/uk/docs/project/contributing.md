@@ -1,11 +1,11 @@
 ---
 title: "Як долучитися"
-description: "Як зробити внесок у Ruby Anything."
+description: "Як зробити внесок у Rails Anything."
 ---
 
 # Як долучитися
 
-Issues і pull requests вітаються на [GitHub](https://github.com/akkisavi/ruby-anything).
+Issues і pull requests вітаються на [GitHub](https://github.com/akkisavi/rails-anything).
 
 Перш ніж відкривати pull request:
 

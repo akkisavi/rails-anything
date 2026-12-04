@@ -6,8 +6,8 @@ description: "Planeje uma migração: rotas, templates, funções em ondas, depe
 # Analyze
 
 ```sh
-ruby-anything analyze <repo>          # for people: rails/port/PLAN.md
-ruby-anything analyze <repo> --json   # for agents: schema ruby-anything/analyze@1
+rails-anything analyze <repo>          # for people: rails/port/PLAN.md
+rails-anything analyze <repo> --json   # for agents: schema rails-anything/analyze@1
 ```
 
 O `analyze` apenas gera um relatório. É um comando comum, então o relatório não gasta tokens. Ele lista:

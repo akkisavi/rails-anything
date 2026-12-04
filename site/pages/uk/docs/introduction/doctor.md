@@ -6,7 +6,7 @@ description: "Перевірте, що встановлено Ruby, Rails і с�
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor` перевіряє Ruby, Rails і середовище виконання, потрібне кожній вихідній мові, та виводить

@@ -6,7 +6,7 @@ description: "마이그레이션이 진행되는 방식: 계획, 기록, 프런�
 # 루프
 
 원본이 계속 기준(source of truth)입니다. 마이그레이션은 모든 조각에 대해 같은 단계를 거치며,
-`ruby-anything go`가 다음 단계가 무엇인지 사용자(또는 에이전트)에게 알려 줍니다.
+`rails-anything go`가 다음 단계가 무엇인지 사용자(또는 에이전트)에게 알려 줍니다.
 
 1. **계획**: `analyze`가 웨이브와 결정 사항을 담은 `rails/port/PLAN.md`를 작성합니다. 사용자가
    결정 사항을 정하면 ADR로 `rails/port/DECISIONS.md`에 기록됩니다.
@@ -23,7 +23,7 @@ description: "마이그레이션이 진행되는 방식: 계획, 기록, 프런�
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 실행할 때마다 다음 단계로 넘어가고, 다음 작업을 `rails/port/TASK.md`에 적습니다. 첫 실행에서는

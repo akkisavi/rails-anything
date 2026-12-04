@@ -5,7 +5,7 @@ description: "As etapas de uma migração como ferramentas MCP."
 
 # Ferramentas MCP
 
-O `ruby-anything mcp` executa um servidor MCP com as mesmas etapas da CLI:
+O `rails-anything mcp` executa um servidor MCP com as mesmas etapas da CLI:
 
 `status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.

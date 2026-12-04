@@ -6,7 +6,7 @@ description: "Kaydedilen vakaları Ruby port'una karşı yeniden oynat."
 # Diff, bilinen farklar ve drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff`, kaydedilen her vakayı Ruby port'una karşı yeniden oynatır. Sonuç **N/N** olmalıdır.
@@ -38,7 +38,7 @@ değişiklikte düzelt.
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 Orijinal değişmeye devam mı ediyor? `drift`, orijinali kaydedilmiş her birim vakası ve HTTP/CLI

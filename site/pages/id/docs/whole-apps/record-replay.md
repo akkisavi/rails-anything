@@ -6,9 +6,9 @@ description: "Rekam jawaban setiap request HTTP, termasuk side effect, lalu puta
 # Record dan replay
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 Perintah start membaca `PORT` atau memakai `{port}` (`--port` jika port-nya tetap). Route GET tanpa
@@ -23,7 +23,7 @@ kali**: nilai yang berubah di antara kedua run menjadi wildcard `[..]`.
 Port yang lupa menagih kartu atau mengirim struk harus gagal:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -36,7 +36,7 @@ sama untuk aplikasi Rails, yang juga harus membacanya.
 ## Aplikasi CLI
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 Daftarkan pemanggilan di `cli.jsonl` (`{"name", "args": [...], "stdin", "env"}`). Masing-masing
@@ -46,8 +46,8 @@ menjadi case.
 ## Replay
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Halaman dibandingkan berdasarkan teks yang terlihat, jadi markup boleh baru, tetapi setiap

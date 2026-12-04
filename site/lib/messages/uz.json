@@ -17,8 +17,8 @@
     "closeMenu": "Menyuni yopish",
     "menu": "Menyu",
     "language": "Til",
-    "home": "Ruby Anything bosh sahifasi",
-    "github": "GitHub'dagi Ruby Anything",
+    "home": "Rails Anything bosh sahifasi",
+    "github": "GitHub'dagi Rails Anything",
     "onThisPage": "Bu sahifada",
     "editPage": "Bu sahifani GitHub'da tahrirlash",
     "previous": "Oldingi",
@@ -63,7 +63,7 @@
       "project": "Loyiha"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "ruby-anything nima",
+      "/docs/introduction/what-is-rails-anything": "rails-anything nima",
       "/docs/introduction/quick-start": "Tezkor boshlash",
       "/docs/introduction/install": "O'rnatish",
       "/docs/introduction/agents": "Agentingizni sozlash",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Ilovangizni Rails'ga ko'chiring.",
     "title2": "U xuddi shunday ishlashini isbotlang.",
-    "sub": "Ruby Anything ilovangiz nima qilishini yozib oladi, so'ng har bir yozilgan so'rov va chaqiruvni Rails portida qayta ijro etadi. Ruby kodini agentingiz yozadi. Natijalar mos kelmaguncha hech narsa chiqarilmaydi.",
+    "sub": "Rails Anything ilovangiz nima qilishini yozib oladi, so'ng har bir yozilgan so'rov va chaqiruvni Rails portida qayta ijro etadi. Ruby kodini agentingiz yozadi. Natijalar mos kelmaguncha hech narsa chiqarilmaydi.",
     "cta": "Tez boshlashni o'qing",
     "source": "GitHub'dagi manba kodi",
     "discord": "Discord'ga qo'shiling",
@@ -110,7 +110,7 @@
     "verified": "{lang} route front door ortida Rails'ga o'tadi. Qayta ijro: {count}",
     "tested": "{lang} ilovalari HTTP yoki CLI orqali yozib olinadi.",
     "agentLabel": "Yoki buni dasturlash agentingizga kiriting",
-    "agentPrompt": "Ruby Anything'ni npm i -g ruby-anything bilan o'rnating, so'ng ruby-anything setup buyrug'ini ishga tushiring. ruby-anything go -- <ilovani ishga tushiradigan buyruq> ni ishga tushiring va ruby-anything gate --app o'tguncha portni tugallang.",
+    "agentPrompt": "Rails Anything'ni npm i -g rails-anything bilan o'rnating, so'ng rails-anything setup buyrug'ini ishga tushiring. rails-anything go -- <ilovani ishga tushiradigan buyruq> ni ishga tushiring va rails-anything gate --app o'tguncha portni tugallang.",
     "copy": "Nusxa olish",
     "copied": "Nusxa olindi"
   },
@@ -140,10 +140,10 @@
     "installTitle": "O'rnatish",
     "installDesc": "CLI'ni o'rnating, so'ng skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot va Cline'ga qo'shing.",
     "installNote": "Yozib olish asl ilovaning haqiqiy kodini ishga tushiradi. Nusxada va test ma'lumotlar bazasi (`--db-reset \"<command>\"`) bilan ishlang.",
-    "agentPrompt": "Ruby Anything'ni o'rnating: `npm install -g ruby-anything`, so'ng `ruby-anything setup` buyrug'ini ishga tushiring.",
+    "agentPrompt": "Rails Anything'ni o'rnating: `npm install -g rails-anything`, so'ng `rails-anything setup` buyrug'ini ishga tushiring.",
     "agentRestart": "Sizni qachon qayta ishga tushirishimni ayting.",
     "loopTitle": "Port qanday bajariladi",
-    "loopDesc": "Asl nusxa ishonchli manba bo'lib qoladi. Ruby Anything kodni tarjima qilmaydi: u xatti-harakatni yozib oladi, ilovani Rails front door ortida ishlatib turadi va gate har bir qism qachon tayyorligini aytadi.",
+    "loopDesc": "Asl nusxa ishonchli manba bo'lib qoladi. Rails Anything kodni tarjima qilmaydi: u xatti-harakatni yozib oladi, ilovani Rails front door ortida ishlatib turadi va gate har bir qism qachon tayyorligini aytadi.",
     "steps": [
       {
         "title": "Yozib olish",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Yozuv nimani aniqlaydi",
     "demoDesc": "Misol: checkout route'ining birinchi portida chek email'ini yuborish unutilgan. Sahifa to'g'ri ko'rindi, ammo qayta ijro muvaffaqiyatsiz bo'ldi.",
@@ -225,36 +225,36 @@
       },
       {
         "title": "Agentingizda roʻyxatdan oʻtkazish",
-        "text": "`ruby-anything setup` skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot va Cline'ga qo'shadi."
+        "text": "`rails-anything setup` skill va MCP serverini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot va Cline'ga qo'shadi."
       },
       {
         "title": "Vositalarni tekshirish",
-        "text": "`ruby-anything doctor` Ruby, Rails va asl ilovangiz talab qiladigan runtime'larni tekshiradi."
+        "text": "`rails-anything doctor` Ruby, Rails va asl ilovangiz talab qiladigan runtime'larni tekshiradi."
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "Koʻchiradi",
         "text": "Migratsiyani keyingi bosqichga o'tkazadi va agentingiz uchun keyingi vazifani yozadi"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "Rejalaydi",
         "text": "Route'lar, shablonlar, to'lqinlardagi funksiyalar, bog'liqliklar va qarorlar"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "Yozadi",
         "text": "Har bir so'rov javobini va yon ta'sirlarni saqlaydi"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "Bloklaydi",
         "text": "Tugallanish uchun gate o'tishi kerak: barcha holatlar, rubocop va brakeman tekshiruvlari mos"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "Tugatadi",
         "text": "Proksini olib tashlab, sof Rails ilovasini qoldiradi"
       }

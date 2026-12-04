@@ -1,6 +1,6 @@
 ---
 title: "زبان‌ها"
-description: "زبان‌های مبدأ که Ruby Anything به Rails مهاجرت می‌دهد."
+description: "زبان‌های مبدأ که Rails Anything به Rails مهاجرت می‌دهد."
 ---
 
 # زبان‌ها
@@ -20,4 +20,4 @@ description: "زبان‌های مبدأ که Ruby Anything به Rails مهاج�
 | Rust | [Rust](/fa/docs/languages/rust) |
 | Swift | [Swift](/fa/docs/languages/swift) |
 
-برای بررسی محیط اجرای مورد نیاز برنامه اصلی، `ruby-anything doctor` را اجرا کنید.
+برای بررسی محیط اجرای مورد نیاز برنامه اصلی، `rails-anything doctor` را اجرا کنید.

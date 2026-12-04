@@ -1,13 +1,13 @@
 ---
 title: "FAQ"
-description: "Perguntas frequentes sobre o Ruby Anything."
+description: "Perguntas frequentes sobre o Rails Anything."
 ---
 
 # FAQ
 
 ## Ele traduz meu código?
 
-Não. Seu agente de código escreve o Ruby. O Ruby Anything grava o comportamento do original, mantém a
+Não. Seu agente de código escreve o Ruby. O Rails Anything grava o comportamento do original, mantém a
 aplicação rodando atrás de um front door em Rails e diz quando cada parte bate.
 
 ## Ele altera o original?
@@ -27,6 +27,6 @@ Tailwind e daisyUI. Seus ADRs podem escolher outra coisa.
 
 ## De onde veio a ideia?
 
-O Ruby Anything foi inspirado no [rust-anything](https://github.com/erkamyaman/rust-anything), de
+O Rails Anything foi inspirado no [rust-anything](https://github.com/erkamyaman/rust-anything), de
 Erkam Yaman, que migra aplicações para Rust da mesma forma. Se você está levando código para Rust,
 use-o.

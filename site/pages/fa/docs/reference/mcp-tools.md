@@ -5,7 +5,7 @@ description: "گام‌های یک مهاجرت به‌صورت ابزارهای
 
 # ابزارهای MCP
 
-`ruby-anything mcp` یک سرور MCP با همان گام‌های CLI اجرا می‌کند:
+`rails-anything mcp` یک سرور MCP با همان گام‌های CLI اجرا می‌کند:
 
 `status`، `go`، `analyze`، `bridge`، `record`، `diff`، `gate`، `rules`، `app_record`، `app_replay`،
 `app_front_door`، `app_wire`، `app_status`، `app_lift`، `doctor`.

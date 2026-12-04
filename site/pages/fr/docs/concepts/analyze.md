@@ -6,8 +6,8 @@ description: "Planifiez une migration : routes, templates, fonctions par vagues,
 # Analyze
 
 ```sh
-ruby-anything analyze <repo>          # for people: rails/port/PLAN.md
-ruby-anything analyze <repo> --json   # for agents: schema ruby-anything/analyze@1
+rails-anything analyze <repo>          # for people: rails/port/PLAN.md
+rails-anything analyze <repo> --json   # for agents: schema rails-anything/analyze@1
 ```
 
 `analyze` se contente de produire un rapport. C'est une simple commande, donc le rapport ne coûte

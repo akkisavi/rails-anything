@@ -5,7 +5,7 @@ export default function Logo({ size = 32, text = true }: { size?: number; text?:
         src="/logo-mark.png"
         width={size}
         height={size}
-        alt={text ? '' : 'Ruby Anything'}
+        alt={text ? '' : 'Rails Anything'}
         className="shrink-0"
       />
       {text && (

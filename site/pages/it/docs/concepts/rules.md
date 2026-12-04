@@ -6,8 +6,8 @@ description: "Il comportamento che hai corretto, rispettato da ogni pezzo succes
 # Regole
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 Quando correggi il comportamento del port, l'agente lo aggiunge subito come regola. Ogni pezzo

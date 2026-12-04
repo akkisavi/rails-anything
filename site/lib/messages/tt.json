@@ -17,8 +17,8 @@
     "closeMenu": "Менюны ябу",
     "menu": "Меню",
     "language": "Тел",
-    "home": "Ruby Anything баш бите",
-    "github": "GitHub'та Ruby Anything",
+    "home": "Rails Anything баш бите",
+    "github": "GitHub'та Rails Anything",
     "onThisPage": "Бу биттә",
     "editPage": "Бу битне GitHub'та төзәтү",
     "previous": "Алдагы",
@@ -63,7 +63,7 @@
       "project": "Проект"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "ruby-anything нәрсә ул",
+      "/docs/introduction/what-is-rails-anything": "rails-anything нәрсә ул",
       "/docs/introduction/quick-start": "Тиз башлау",
       "/docs/introduction/install": "Урнаштыру",
       "/docs/introduction/agents": "Агентны көйләү",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Кушымтагызны Rails-ка күчерегез.",
     "title2": "Аның шул ук тәртиптә эшләвен раслагыз.",
-    "sub": "Ruby Anything кушымтагызның тәртибен яздыра, аннары һәр язылган сорау һәм чакыруны Rails күчермәсенә каршы кабат уйната. Ruby кодын агентыгыз яза. Нәтиҗәләр туры килгәнче бернәрсә чыгарылмый.",
+    "sub": "Rails Anything кушымтагызның тәртибен яздыра, аннары һәр язылган сорау һәм чакыруны Rails күчермәсенә каршы кабат уйната. Ruby кодын агентыгыз яза. Нәтиҗәләр туры килгәнче бернәрсә чыгарылмый.",
     "cta": "Тиз башлауны уку",
     "source": "GitHub-та чыганак код",
     "discord": "Discord-ка кушылу",
@@ -110,7 +110,7 @@
     "verified": "{lang} маршруты front door артында Rails-ка күчә. Кабат уйнау: {count}",
     "tested": "{lang} кушымталары HTTP яки CLI аша яздырыла.",
     "agentLabel": "Яки моны код язу агентыгызга куегыз",
-    "agentPrompt": "Ruby Anything урнаштырыгыз: npm i -g ruby-anything, аннары ruby-anything setup эшләтегез. ruby-anything go -- <бу кушымтаны эшләтү командасы> башкаргыз һәм ruby-anything gate --app узганчы күчерүне тәмамлагыз.",
+    "agentPrompt": "Rails Anything урнаштырыгыз: npm i -g rails-anything, аннары rails-anything setup эшләтегез. rails-anything go -- <бу кушымтаны эшләтү командасы> башкаргыз һәм rails-anything gate --app узганчы күчерүне тәмамлагыз.",
     "copy": "Күчерү",
     "copied": "Күчерелде"
   },
@@ -140,10 +140,10 @@
     "installTitle": "Урнаштыру",
     "installDesc": "CLI урнаштырыгыз, аннары skill һәм MCP серверын Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot һәм Cline өчен өстәгез.",
     "installNote": "Яздыру оригиналның чын кодын эшләтә. Күчермәне һәм тест мәгълүмат базасын (`--db-reset \"<command>\"`) кулланыгыз.",
-    "agentPrompt": "Ruby Anything урнаштырыгыз: `npm install -g ruby-anything`, аннары `ruby-anything setup` эшләтегез.",
+    "agentPrompt": "Rails Anything урнаштырыгыз: `npm install -g rails-anything`, аннары `rails-anything setup` эшләтегез.",
     "agentRestart": "Сезне кайчан яңадан эшләтергә кирәклеген әйтегез.",
     "loopTitle": "Күчерү ничек башкарыла",
-    "loopDesc": "Оригинал дөреслек чыганагы булып кала. Ruby Anything кодны тәрҗемә итми: ул тәртипне яздыра, кушымтаны Rails front door артында эшләтә, ә gate һәр өлешнең кайчан әзер булуын күрсәтә.",
+    "loopDesc": "Оригинал дөреслек чыганагы булып кала. Rails Anything кодны тәрҗемә итми: ул тәртипне яздыра, кушымтаны Rails front door артында эшләтә, ә gate һәр өлешнең кайчан әзер булуын күрсәтә.",
     "steps": [
       {
         "title": "Яздыру",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Язма нәрсәне тота",
     "demoDesc": "Мисал: checkout маршрутының беренче күчермәсе чек хатын җибәрергә онытты. Бит дөрес күренде, ләкин кабат уйнау уңышсыз булды.",
@@ -225,36 +225,36 @@
       },
       {
         "title": "Агентта теркәү",
-        "text": "`ruby-anything setup` skill һәм MCP серверын Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot һәм Cline өчен өсти."
+        "text": "`rails-anything setup` skill һәм MCP серверын Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot һәм Cline өчен өсти."
       },
       {
         "title": "Коралларны тикшерү",
-        "text": "`ruby-anything doctor` Ruby, Rails һәм оригиналга кирәкле башкару мохитләрен тикшерә."
+        "text": "`rails-anything doctor` Ruby, Rails һәм оригиналга кирәкле башкару мохитләрен тикшерә."
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "Күчерә",
         "text": "Күчерүне киләсе этапка күчерә һәм агентка киләсе биремне яза"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "Планлаштыра",
         "text": "Маршрутлар, шаблоннар, дулкыннардагы функцияләр, бәйлелекләр һәм карарлар"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "Яздыра",
         "text": "Һәр сорауның җавабын һәм ян тәэсирләрен саклый"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "Туктата",
         "text": "Әзер дигән сүз gate уза: һәр очрак туры килә, rubocop һәм brakeman үтә"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "Тәмамлый",
         "text": "Проксины бетерә һәм чиста Rails кушымтасын калдыра"
       }

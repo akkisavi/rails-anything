@@ -6,9 +6,9 @@ description: "سجّل ما يجيب به كل طلب HTTP، بما في ذلك 
 # التسجيل وإعادة التشغيل
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 يقرأ أمر التشغيل `PORT` أو يستخدم `{port}` (و`--port` إذا كان المنفذ ثابتًا). تُكتشف مسارات GET
@@ -23,7 +23,7 @@ ruby-anything app replay <repo> --original     # the original must pass its own 
 النسخة المنقولة التي تنسى خصم المبلغ من البطاقة أو إرسال الإيصال يجب أن تفشل:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -36,7 +36,7 @@ ruby-anything app record <repo> --http --inputs ... \
 ## تطبيقات CLI
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 اسرد الاستدعاءات في `cli.jsonl` (`{"name", "args": [...], "stdin", "env"}`). يُشغَّل كل منها مرتين
@@ -45,8 +45,8 @@ ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl --
 ## إعادة التشغيل
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 تُقارن الصفحات بنصها المرئي، فالـ markup جديد لكن كل عنوان وتسمية وسعر وحالة فارغة يجب أن

@@ -1,12 +1,12 @@
 ---
 title: "إعداد الوكيل"
-description: "أضف skill الخاص بـ Ruby Anything وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline."
+description: "أضف skill الخاص بـ Rails Anything وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline."
 ---
 
 # إعداد الوكيل
 
 ```sh
-ruby-anything setup
+rails-anything setup
 ```
 
 يضيف `setup` الـ skill وخادم MCP إلى **Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline**.
@@ -17,7 +17,7 @@ ruby-anything setup
 شغّل الخادم بنفسك:
 
 ```sh
-ruby-anything mcp
+rails-anything mcp
 ```
 
 يعرض الخادم كل خطوة على شكل أداة؛ راجع [أدوات MCP](/ar/docs/reference/mcp-tools).
@@ -25,8 +25,8 @@ ruby-anything mcp
 ## كإضافة (plugin) لـ Claude Code
 
 ```sh
-claude plugin marketplace add akkisavi/ruby-anything
-claude plugin install ruby-anything@ruby-anything
+claude plugin marketplace add akkisavi/rails-anything
+claude plugin install rails-anything@rails-anything
 ```
 
 ## ما الذي يفعله الـ skill
@@ -34,4 +34,4 @@ claude plugin install ruby-anything@ruby-anything
 يستجوبك الـ skill حول القرارات (قاعدة البيانات، والمصادقة، ومعيار التكافؤ، والانتقال النهائي)
 ويدوّنها على شكل ADRs، ويتوقف عند نقاط التحقق التي تختارها، ويتوقف ليسألك عندما لا تُنتج ثلاث
 محاولات أي حالة متطابقة جديدة. التصحيحات التي تجريها تصبح قواعد تلتزم بها كل قطعة لاحقة
-(`ruby-anything rules --add`).
+(`rails-anything rules --add`).

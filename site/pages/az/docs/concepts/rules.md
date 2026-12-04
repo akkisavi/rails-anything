@@ -6,8 +6,8 @@ description: "Düzəltdiyiniz davranış, sonrakı hər hissə tərəfindən sax
 # Qaydalar
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 Portun davranışını düzəltdiyiniz zaman agent bunu dərhal qayda kimi əlavə edir. Sonrakı hər hissə

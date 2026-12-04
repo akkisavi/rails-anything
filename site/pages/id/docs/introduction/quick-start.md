@@ -1,6 +1,6 @@
 ---
 title: "Quick start"
-description: "Instal Ruby Anything, daftarkan ke coding agent Anda, dan mulai migrasi."
+description: "Instal Rails Anything, daftarkan ke coding agent Anda, dan mulai migrasi."
 ---
 
 # Quick start
@@ -10,18 +10,18 @@ description: "Instal Ruby Anything, daftarkan ke coding agent Anda, dan mulai mi
 Tempelkan ini ke Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, atau Cline:
 
 ```text
-Install Ruby Anything with npm i -g ruby-anything, then run ruby-anything setup. Run ruby-anything go -- <command that starts this app> and finish the port until ruby-anything gate --app passes.
+Install Rails Anything with npm i -g rails-anything, then run rails-anything setup. Run rails-anything go -- <command that starts this app> and finish the port until rails-anything gate --app passes.
 ```
 
-Agent akan memuat skill Ruby Anything, menanyakan keputusan-keputusan yang menentukan port, dan
+Agent akan memuat skill Rails Anything, menanyakan keputusan-keputusan yang menentukan port, dan
 berhenti di checkpoint yang Anda pilih.
 
 ## Atau kerjakan sendiri
 
 ```sh
-npm install -g ruby-anything
-ruby-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
-ruby-anything doctor          # checks Ruby, Rails and the runtimes your original needs
+npm install -g rails-anything
+rails-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot and Cline
+rails-anything doctor          # checks Ruby, Rails and the runtimes your original needs
 ```
 
 > **Peringatan.** Perekaman menjalankan kode asli yang sebenarnya. Bekerjalah pada salinan, dengan
@@ -30,9 +30,9 @@ ruby-anything doctor          # checks Ruby, Rails and the runtimes your origina
 ## Satu perintah: `go`
 
 ```sh
-ruby-anything go                       # 1st run: analyze -> rails/port/PLAN.md + TASK.md
-ruby-anything go -- python3 app.py     # once DECISIONS.md has ADRs: record, build the front door, replay
-ruby-anything go                       # every later run: replay, fallback rate, next route -> TASK.md
+rails-anything go                       # 1st run: analyze -> rails/port/PLAN.md + TASK.md
+rails-anything go -- python3 app.py     # once DECISIONS.md has ADRs: record, build the front door, replay
+rails-anything go                       # every later run: replay, fallback rate, next route -> TASK.md
 ```
 
 Setiap kali dijalankan, migrasi maju ke tahap berikutnya dan `rails/port/TASK.md` ditulis.

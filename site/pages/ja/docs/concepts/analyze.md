@@ -6,8 +6,8 @@ description: "移行を計画します: ルート、テンプレート、ウェ�
 # Analyze
 
 ```sh
-ruby-anything analyze <repo>          # for people: rails/port/PLAN.md
-ruby-anything analyze <repo> --json   # for agents: schema ruby-anything/analyze@1
+rails-anything analyze <repo>          # for people: rails/port/PLAN.md
+rails-anything analyze <repo> --json   # for agents: schema rails-anything/analyze@1
 ```
 
 `analyze` はレポートを出すだけです。通常のコマンドなので、レポートにトークンはかかりません。

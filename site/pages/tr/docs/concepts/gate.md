@@ -6,9 +6,9 @@ description: "Bitti demek, gate'in geçmesi demektir."
 # Gate
 
 ```sh
-ruby-anything gate <repo> <unit-id>       # one unit
-ruby-anything gate <repo> --all           # every bridged unit
-ruby-anything gate <repo> --app           # the whole app: units, bin/rails test, rubocop, brakeman, replay
+rails-anything gate <repo> <unit-id>       # one unit
+rails-anything gate <repo> --all           # every bridged unit
+rails-anything gate <repo> --app           # the whole app: units, bin/rails test, rubocop, brakeman, replay
 ```
 
 ## Bir birim gate'i neleri kontrol eder

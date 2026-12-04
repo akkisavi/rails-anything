@@ -179,13 +179,13 @@ export default function Home({ hero, install, locale = 'en' }: { hero: React.Rea
                 <pre>
                   <span className="c">{m.demoComments.record}</span>
                   {'\n'}
-                  <span className="p">$</span> <Hl code="ruby-anything app record . --http --effect-env SMTP_HOST=smtp_host -- npm start" />{'\n'}
-                  <span className="p">$</span> <Hl code="ruby-anything app front-door ." />{'\n'}
+                  <span className="p">$</span> <Hl code="rails-anything app record . --http --effect-env SMTP_HOST=smtp_host -- npm start" />{'\n'}
+                  <span className="p">$</span> <Hl code="rails-anything app front-door ." />{'\n'}
                   <span className="c">{m.demoComments.port}</span>
                   {'\n'}
-                  <span className="p">$</span> <Hl code="ruby-anything app wire . checkout" />{'\n'}
-                  <span className="p">$</span> <Hl code="ruby-anything app replay ." />{'\n'}
-                  <span className="p">$</span> <Hl code="ruby-anything gate . --app" />
+                  <span className="p">$</span> <Hl code="rails-anything app wire . checkout" />{'\n'}
+                  <span className="p">$</span> <Hl code="rails-anything app replay ." />{'\n'}
+                  <span className="p">$</span> <Hl code="rails-anything gate . --app" />
                 </pre>
               </div>
               <div>
@@ -236,7 +236,7 @@ export default function Home({ hero, install, locale = 'en' }: { hero: React.Rea
             <a className="btn btn-light" href={L('/docs/introduction/quick-start')}>
               {messages(locale).hero.cta}
             </a>
-            <a className="btn btn-ghost" href={L('/docs/introduction/what-is-ruby-anything')}>
+            <a className="btn btn-ghost" href={L('/docs/introduction/what-is-rails-anything')}>
               {m.ctaDocs}
             </a>
           </div>

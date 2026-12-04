@@ -6,7 +6,7 @@ description: "Periksa apakah Ruby, Rails, dan runtime yang dibutuhkan aplikasi a
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor` memeriksa Ruby, Rails, dan runtime yang dibutuhkan setiap bahasa sumber, lalu menampilkan

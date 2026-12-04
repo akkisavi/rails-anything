@@ -1,13 +1,13 @@
 ---
 title: "FAQ"
-description: "Ruby Anything에 대해 자주 묻는 질문."
+description: "Rails Anything에 대해 자주 묻는 질문."
 ---
 
 # FAQ
 
 ## 제 코드를 번역해 주나요?
 
-아니요. Ruby 코드는 코딩 에이전트가 작성합니다. Ruby Anything은 원본의 동작을 기록하고, Rails
+아니요. Ruby 코드는 코딩 에이전트가 작성합니다. Rails Anything은 원본의 동작을 기록하고, Rails
 프런트 도어 뒤에서 앱이 계속 동작하게 하며, 각 조각이 일치하는지 알려 줍니다.
 
 ## 원본을 수정하나요?
@@ -27,6 +27,6 @@ description: "Ruby Anything에 대해 자주 묻는 질문."
 
 ## 어디서 나온 아이디어인가요?
 
-Ruby Anything은 Erkam Yaman의 [rust-anything](https://github.com/erkamyaman/rust-anything)에서
+Rails Anything은 Erkam Yaman의 [rust-anything](https://github.com/erkamyaman/rust-anything)에서
 영감을 받았습니다. rust-anything은 같은 방식으로 앱을 Rust로 마이그레이션합니다. 코드를 Rust로
 옮긴다면 그쪽을 사용하세요.

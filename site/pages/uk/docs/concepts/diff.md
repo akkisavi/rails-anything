@@ -6,7 +6,7 @@ description: "Відтворіть записані кейси на Ruby-пор�
 # Diff, відомі розбіжності та дрейф
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` відтворює кожен записаний кейс на Ruby-порті. Результат має бути **N/N**. Він групує
@@ -37,7 +37,7 @@ ruby-anything diff <repo> <unit-id>
 ## Дрейф
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 Оригінал продовжує змінюватися? `drift` повторно запускає оригінал на кожному записаному кейсі юнітів

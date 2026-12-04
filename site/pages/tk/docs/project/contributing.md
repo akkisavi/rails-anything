@@ -1,11 +1,11 @@
 ---
 title: "Goşant goşmak"
-description: "Ruby Anything taslamasyna nähili goşant goşmaly."
+description: "Rails Anything taslamasyna nähili goşant goşmaly."
 ---
 
 # Goşant goşmak
 
-[GitHub](https://github.com/akkisavi/ruby-anything) arkaly issue we pull request iberip bilersiňiz.
+[GitHub](https://github.com/akkisavi/rails-anything) arkaly issue we pull request iberip bilersiňiz.
 
 Pull request açmazdan öň:
 

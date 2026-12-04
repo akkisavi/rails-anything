@@ -6,21 +6,21 @@ description: "Rails-ті түпнұсқаның алдына қойып, мар�
 # Front door және wire
 
 ```sh
-ruby-anything app front-door <repo>    # rails new + Tailwind + importmap + daisyUI + proxy
-ruby-anything app replay <repo>        # through Rails: must match 100% before any route moves
+rails-anything app front-door <repo>    # rails new + Tailwind + importmap + daisyUI + proxy
+rails-anything app replay <repo>        # through Rails: must match 100% before any route moves
 ```
 
-`front-door` Rails қолданбасын `rails/` ішінде жасайды, daisyUI қосады және Rails иеленбейтін әр сұрауды түпнұсқаға (`RUBY_ANYTHING_ORIGINAL_URL`) бағыттайтын шағын Rack middleware орнатады.
+`front-door` Rails қолданбасын `rails/` ішінде жасайды, daisyUI қосады және Rails иеленбейтін әр сұрауды түпнұсқаға (`RAILS_ANYTHING_ORIGINAL_URL`) бағыттайтын шағын Rack middleware орнатады.
 
 **Fallback үлесі** — жазылған жағдайлардың әлі де түпнұсқа жауап беретін бөлігі. Ол тек азаяды.
 
 ## Маршрутты wire арқылы қосу
 
 ```sh
-ruby-anything app wire <repo> <unit> --route "GET /products/:id"
+rails-anything app wire <repo> <unit> --route "GET /products/:id"
 ```
 
-Әр әдіс пен жолға біреуінен (`ANY /admin/*` префикс үшін). Әр қосылған маршрутта авариялық ажыратқыш бар: `RUBY_ANYTHING_UNIT_<NAME>=original` оны түпнұсқаға қайта бағыттайды.
+Әр әдіс пен жолға біреуінен (`ANY /admin/*` префикс үшін). Әр қосылған маршрутта авариялық ажыратқыш бар: `RAILS_ANYTHING_UNIT_<NAME>=original` оны түпнұсқаға қайта бағыттайды.
 
 Әр маршрут үшін ол шақыратын unit-терді, сол кестедегі модельді, бірдей жолы, параметрлері, статус кодтары, қайта бағыттаулары мен JSON құрылымы бар controller action-ды, содан кейін view-ды көшіріңіз. Оны wire арқылы қосыңыз; `app replay` fallback үлесі төмендеп, қайтадан 100% болуы керек.
 
@@ -31,5 +31,5 @@ CLI үшін front door — `rails/bin/<name>`: `app wire <repo> <unit> --comman
 ## Күйі
 
 ```sh
-ruby-anything app status <repo>     # fallback rate, wired routes, units done
+rails-anything app status <repo>     # fallback rate, wired routes, units done
 ```

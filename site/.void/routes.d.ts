@@ -127,7 +127,7 @@ declare module "void/routes" {
     "/en/docs/introduction/doctor": never;
     "/en/docs/introduction/install": never;
     "/en/docs/introduction/quick-start": never;
-    "/en/docs/introduction/what-is-ruby-anything": never;
+    "/en/docs/introduction/what-is-rails-anything": never;
     "/en/docs/languages/csharp": never;
     "/en/docs/languages/go": never;
     "/en/docs/languages/java": never;
@@ -187,7 +187,7 @@ declare module "void/routes" {
     "/en/docs/introduction/doctor": never;
     "/en/docs/introduction/install": never;
     "/en/docs/introduction/quick-start": never;
-    "/en/docs/introduction/what-is-ruby-anything": never;
+    "/en/docs/introduction/what-is-rails-anything": never;
     "/en/docs/languages/csharp": never;
     "/en/docs/languages/go": never;
     "/en/docs/languages/java": never;

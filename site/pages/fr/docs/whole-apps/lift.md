@@ -8,8 +8,8 @@ description: "Retirez le proxy dès que plus rien ne se replie sur l'original, p
 Quand le taux de repli est à 0 et que chaque unité passe `gate` :
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 Il reste une application Rails pure.

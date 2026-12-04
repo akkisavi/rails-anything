@@ -6,7 +6,7 @@ description: "Check that Ruby, Rails and the runtimes your original needs are in
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor` checks Ruby, Rails and the runtime each source language needs, and prints the fix for

@@ -1,6 +1,6 @@
 ---
 title: "Bahasa"
-description: "Bahasa sumber yang dimigrasikan Ruby Anything ke Rails."
+description: "Bahasa sumber yang dimigrasikan Rails Anything ke Rails."
 ---
 
 # Bahasa
@@ -21,4 +21,4 @@ membuat case terekam menjadi berbeda.
 | Rust | [Rust](/id/docs/languages/rust) |
 | Swift | [Swift](/id/docs/languages/swift) |
 
-Jalankan `ruby-anything doctor` untuk memeriksa runtime yang dibutuhkan aplikasi asli Anda.
+Jalankan `rails-anything doctor` untuk memeriksa runtime yang dibutuhkan aplikasi asli Anda.

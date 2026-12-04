@@ -1,13 +1,13 @@
 {
-  "name": "ruby-anything",
+  "name": "rails-anything",
   "owner": { "name": "PortPilot" },
-  "description": "ruby-anything: migrate any app to Ruby on Rails one piece at a time, and prove it still behaves the same.",
+  "description": "rails-anything: migrate any app to Ruby on Rails one piece at a time, and prove it still behaves the same.",
   "plugins": [
     {
-      "name": "ruby-anything",
-      "source": "./packages/ruby-anything",
-      "description": "Migrate any app to Rails + Hotwire + Tailwind + daisyUI, checked against the original's recorded behavior. Needs the ruby-anything CLI on PATH (npm i -g ruby-anything).",
-      "homepage": "https://ruby-anything.vercel.app",
+      "name": "rails-anything",
+      "source": "./packages/rails-anything",
+      "description": "Migrate any app to Rails + Hotwire + Tailwind + daisyUI, checked against the original's recorded behavior. Needs the rails-anything CLI on PATH (npm i -g rails-anything).",
+      "homepage": "https://rails-anything.vercel.app",
       "category": "development"
     }
   ]

@@ -1,12 +1,12 @@
 ---
 title: "エージェントの設定"
-description: "Ruby Anything のスキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline に追加します。"
+description: "Rails Anything のスキルと MCP サーバーを Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline に追加します。"
 ---
 
 # エージェントの設定
 
 ```sh
-ruby-anything setup
+rails-anything setup
 ```
 
 `setup` はスキルと MCP サーバーを **Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot、Cline** に追加します。
@@ -17,7 +17,7 @@ ruby-anything setup
 サーバーを自分で起動します。
 
 ```sh
-ruby-anything mcp
+rails-anything mcp
 ```
 
 すべてのステップがツールとして公開されます。詳しくは [MCP ツール](/ja/docs/reference/mcp-tools) を参照してください。
@@ -25,8 +25,8 @@ ruby-anything mcp
 ## Claude Code プラグインとして使う
 
 ```sh
-claude plugin marketplace add akkisavi/ruby-anything
-claude plugin install ruby-anything@ruby-anything
+claude plugin marketplace add akkisavi/rails-anything
+claude plugin install rails-anything@rails-anything
 ```
 
 ## スキルが行うこと
@@ -34,4 +34,4 @@ claude plugin install ruby-anything@ruby-anything
 スキルは決定事項 (データベース、認証、同等性の基準、切り替え) についてあなたに詳しく質問し、
 それを ADR として書き残します。あなたが選んだチェックポイントで停止し、3 回試しても一致するケースが
 増えないときは停止して質問します。あなたが加えた修正はルールになり、以降のすべての部分で守られます
-(`ruby-anything rules --add`)。
+(`rails-anything rules --add`)。

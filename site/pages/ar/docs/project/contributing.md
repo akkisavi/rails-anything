@@ -1,11 +1,11 @@
 ---
 title: "المساهمة"
-description: "كيف تساهم في Ruby Anything."
+description: "كيف تساهم في Rails Anything."
 ---
 
 # المساهمة
 
-نرحّب بالـ issues والـ pull requests على [GitHub](https://github.com/akkisavi/ruby-anything).
+نرحّب بالـ issues والـ pull requests على [GitHub](https://github.com/akkisavi/rails-anything).
 
 قبل فتح pull request:
 

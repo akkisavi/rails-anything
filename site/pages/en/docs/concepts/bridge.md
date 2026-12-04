@@ -6,7 +6,7 @@ description: "Generate the Ruby skeleton for one function of the original."
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Units are the original's functions: pricing rules, parsers, validators, formatters. `bridge`

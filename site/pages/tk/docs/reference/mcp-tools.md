@@ -5,7 +5,7 @@ description: "Migrasiýanyň ädimleri MCP gurallary hökmünde."
 
 # MCP gurallary
 
-`ruby-anything mcp` CLI bilen birmeňzeş ädimleri bolan MCP serwerini işledýär:
+`rails-anything mcp` CLI bilen birmeňzeş ädimleri bolan MCP serwerini işledýär:
 
 `status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.

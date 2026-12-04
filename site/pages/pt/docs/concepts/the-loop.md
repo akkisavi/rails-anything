@@ -6,7 +6,7 @@ description: "Como uma migração avança: plano, gravação, front door, port, 
 # O ciclo
 
 O original continua sendo a fonte da verdade. Uma migração passa pelas mesmas etapas para cada
-parte, e o `ruby-anything go` diz a você (ou ao seu agente) qual é a próxima.
+parte, e o `rails-anything go` diz a você (ou ao seu agente) qual é a próxima.
 
 1. **Planejar**: o `analyze` escreve `rails/port/PLAN.md` com as ondas e as decisões. Você toma
    as decisões; elas são registradas em `rails/port/DECISIONS.md` como ADRs.
@@ -23,7 +23,7 @@ parte, e o `ruby-anything go` diz a você (ou ao seu agente) qual é a próxima.
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 Cada execução avança para a próxima etapa e escreve a próxima tarefa em `rails/port/TASK.md`. A

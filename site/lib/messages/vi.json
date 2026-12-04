@@ -17,8 +17,8 @@
     "closeMenu": "Đóng menu",
     "menu": "Menu",
     "language": "Ngôn ngữ",
-    "home": "Trang chủ Ruby Anything",
-    "github": "Ruby Anything trên GitHub",
+    "home": "Trang chủ Rails Anything",
+    "github": "Rails Anything trên GitHub",
     "onThisPage": "Trên trang này",
     "editPage": "Sửa trang này trên GitHub",
     "previous": "Trước",
@@ -63,7 +63,7 @@
       "project": "Dự án"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Ruby Anything là gì",
+      "/docs/introduction/what-is-rails-anything": "Rails Anything là gì",
       "/docs/introduction/quick-start": "Bắt đầu nhanh",
       "/docs/introduction/install": "Cài đặt",
       "/docs/introduction/agents": "Thiết lập agent của bạn",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Chuyển ứng dụng của bạn sang Rails.",
     "title2": "Chứng minh nó hoạt động y hệt.",
-    "sub": "Ruby Anything ghi lại những gì ứng dụng của bạn làm, rồi phát lại mọi request và lời gọi đã ghi trên bản port Rails. Agent của bạn viết code Ruby. Không có gì được ship cho đến khi output khớp nhau.",
+    "sub": "Rails Anything ghi lại những gì ứng dụng của bạn làm, rồi phát lại mọi request và lời gọi đã ghi trên bản port Rails. Agent của bạn viết code Ruby. Không có gì được ship cho đến khi output khớp nhau.",
     "cta": "Đọc phần bắt đầu nhanh",
     "source": "Mã nguồn trên GitHub",
     "discord": "Tham gia Discord",
@@ -110,7 +110,7 @@
     "verified": "Route {lang} chuyển sang Rails phía sau front door. Replay: {count}",
     "tested": "Ứng dụng {lang} được ghi lại qua HTTP hoặc CLI.",
     "agentLabel": "Hoặc dán đoạn này vào coding agent của bạn",
-    "agentPrompt": "Cài Ruby Anything bằng npm i -g ruby-anything, rồi chạy ruby-anything setup. Chạy ruby-anything go -- <lệnh khởi động ứng dụng này> và hoàn tất bản port cho đến khi ruby-anything gate --app pass.",
+    "agentPrompt": "Cài Rails Anything bằng npm i -g rails-anything, rồi chạy rails-anything setup. Chạy rails-anything go -- <lệnh khởi động ứng dụng này> và hoàn tất bản port cho đến khi rails-anything gate --app pass.",
     "copy": "Sao chép",
     "copied": "Đã sao chép"
   },
@@ -124,10 +124,10 @@
     "installTitle": "Cài đặt",
     "installDesc": "Cài CLI, rồi thêm skill và MCP server vào Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot và Cline.",
     "installNote": "Việc ghi lại sẽ chạy code thật của bản gốc. Hãy làm việc trên một bản sao, với database test (`--db-reset \"<command>\"`).",
-    "agentPrompt": "Cài Ruby Anything: chạy `npm install -g ruby-anything`, rồi `ruby-anything setup`.",
+    "agentPrompt": "Cài Rails Anything: chạy `npm install -g rails-anything`, rồi `rails-anything setup`.",
     "agentRestart": "Hãy báo khi nào tôi cần khởi động lại bạn.",
     "loopTitle": "Một bản port được hoàn thành như thế nào",
-    "loopDesc": "Bản gốc luôn là nguồn chuẩn. Ruby Anything không dịch code: nó ghi lại hành vi, giữ ứng dụng chạy phía sau một front door Rails, và gate cho biết khi nào từng phần hoàn tất.",
+    "loopDesc": "Bản gốc luôn là nguồn chuẩn. Rails Anything không dịch code: nó ghi lại hành vi, giữ ứng dụng chạy phía sau một front door Rails, và gate cho biết khi nào từng phần hoàn tất.",
     "steps": [
       {
         "title": "Record",
@@ -159,10 +159,10 @@
       ["Replay giữ ở mức 100%", "Tỷ lệ fallback giảm về 0", "Proxy được gỡ bỏ; chỉ còn Rails thuần"]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Bản ghi bắt được những gì",
     "demoDesc": "Ví dụ: bản port đầu tiên của route checkout quên gửi email biên nhận. Trang trông vẫn đúng, nhưng replay thất bại.",
@@ -183,15 +183,15 @@
     "ctaDocs": "Đọc tài liệu",
     "installSteps": [
       { "title": "Cài CLI", "text": "Một package duy nhất từ npm." },
-      { "title": "Đăng ký với agent của bạn", "text": "`ruby-anything setup` thêm skill và MCP server vào Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot và Cline." },
-      { "title": "Kiểm tra toolchain", "text": "`ruby-anything doctor` kiểm tra Ruby, Rails và các runtime mà bản gốc của bạn cần." }
+      { "title": "Đăng ký với agent của bạn", "text": "`rails-anything setup` thêm skill và MCP server vào Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot và Cline." },
+      { "title": "Kiểm tra toolchain", "text": "`rails-anything doctor` kiểm tra Ruby, Rails và các runtime mà bản gốc của bạn cần." }
     ],
     "commands": [
-      { "cmd": "ruby-anything go", "tag": "Port", "text": "Đưa quá trình migration sang giai đoạn tiếp theo và viết task kế tiếp cho agent của bạn" },
-      { "cmd": "ruby-anything analyze", "tag": "Lên kế hoạch", "text": "Route, template, function theo từng đợt, dependency và các quyết định" },
-      { "cmd": "ruby-anything app record", "tag": "Ghi lại", "text": "Lưu phản hồi của mọi request, cùng các side effect" },
-      { "cmd": "ruby-anything gate", "tag": "Chặn", "text": "Xong nghĩa là gate pass: mọi case khớp, rubocop và brakeman pass" },
-      { "cmd": "ruby-anything app lift", "tag": "Ship", "text": "Gỡ bỏ proxy và để lại một ứng dụng Rails thuần" }
+      { "cmd": "rails-anything go", "tag": "Port", "text": "Đưa quá trình migration sang giai đoạn tiếp theo và viết task kế tiếp cho agent của bạn" },
+      { "cmd": "rails-anything analyze", "tag": "Lên kế hoạch", "text": "Route, template, function theo từng đợt, dependency và các quyết định" },
+      { "cmd": "rails-anything app record", "tag": "Ghi lại", "text": "Lưu phản hồi của mọi request, cùng các side effect" },
+      { "cmd": "rails-anything gate", "tag": "Chặn", "text": "Xong nghĩa là gate pass: mọi case khớp, rubocop và brakeman pass" },
+      { "cmd": "rails-anything app lift", "tag": "Ship", "text": "Gỡ bỏ proxy và để lại một ứng dụng Rails thuần" }
     ]
   }
 }

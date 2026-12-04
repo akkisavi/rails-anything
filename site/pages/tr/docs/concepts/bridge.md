@@ -6,7 +6,7 @@ description: "Orijinalin tek bir fonksiyonu için Ruby iskeletini üret."
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Birimler orijinalin fonksiyonlarıdır: fiyatlandırma kuralları, parser'lar, validator'lar,

@@ -38,4 +38,4 @@ lauffähig:
 Ein Port einer ganzen App dauert länger als eine Session, deshalb trägt `rails/port/MAP.md` ihn von
 Session zu Session: das Ziel, ein Index der ADRs, jede Route und Unit mit ihrem Zustand (`open`,
 `claimed`, `done`), offene Fragen und was außerhalb des Umfangs liegt.
-`ruby-anything app status <repo> --write` erzeugt `rails/port/PORT_MAP.md` aus den gemessenen Werten.
+`rails-anything app status <repo> --write` erzeugt `rails/port/PORT_MAP.md` aus den gemessenen Werten.

@@ -16,7 +16,7 @@ export const docsNav: NavGroup[] = [
     key: 'introduction',
     title: 'Introduction',
     items: [
-      { title: 'What is Ruby Anything', path: '/docs/introduction/what-is-ruby-anything' },
+      { title: 'What is Rails Anything', path: '/docs/introduction/what-is-rails-anything' },
       { title: 'Quick start', path: '/docs/introduction/quick-start' },
       { title: 'Install', path: '/docs/introduction/install' },
       { title: 'Set up your agent', path: '/docs/introduction/agents' },

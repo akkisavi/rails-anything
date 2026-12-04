@@ -6,8 +6,8 @@ description: "خطّط لعملية ترحيل: المسارات والقوال�
 # Analyze
 
 ```sh
-ruby-anything analyze <repo>          # for people: rails/port/PLAN.md
-ruby-anything analyze <repo> --json   # for agents: schema ruby-anything/analyze@1
+rails-anything analyze <repo>          # for people: rails/port/PLAN.md
+rails-anything analyze <repo> --json   # for agents: schema rails-anything/analyze@1
 ```
 
 يكتفي `analyze` بإعداد التقارير. إنه أمر عادي، لذا لا يستهلك التقرير أي tokens. ويسرد:

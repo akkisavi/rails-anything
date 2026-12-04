@@ -6,8 +6,8 @@ description: "Verhalten, das du korrigiert hast, und das jedes spätere Teilstü
 # Regeln
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 Wenn du korrigierst, wie sich der Port verhält, legt der Agent das sofort als Regel an. Jedes

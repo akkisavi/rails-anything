@@ -6,7 +6,7 @@ description: "Yozib olingan holatlarni Ruby portida qayta ijro eting."
 # Diff, ma'lum farqlar va drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` har bir yozilgan holatni Ruby portida qayta ijro etadi. Natija **N/N** bo'lishi kerak. U nomosliklarni guruhlaydi va har birining birinchi farq joyini ko'rsatadi. Nomoslik — xatti-harakat farqi: yozuvni emas, portni tuzating.
@@ -28,7 +28,7 @@ Port xatti-harakatni, shu jumladan xatolarni saqlaydi. Ma'lum xatoni qanday bo'l
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 Asl loyiha o'zgarishda davom etyaptimi? `drift` asl kodni har bir yozilgan unit va HTTP/CLI holatida qayta ishga tushiradi, endi boshqacha javob beradigan holatlarni va hech bir holatda yozilmagan route'larni sanaydi. Har bir drift bo'lgan unit uchun yana `record`, keyin `diff` ishlating: yangi nomosliklar asl loyihada nima o'zgarganini ko'rsatadi.

@@ -1,11 +1,11 @@
 ---
 title: "مشارکت"
-description: "چطور در Ruby Anything مشارکت کنیم."
+description: "چطور در Rails Anything مشارکت کنیم."
 ---
 
 # مشارکت
 
-از issueها و pull requestها در [GitHub](https://github.com/akkisavi/ruby-anything) استقبال می‌شود.
+از issueها و pull requestها در [GitHub](https://github.com/akkisavi/rails-anything) استقبال می‌شود.
 
 پیش از باز کردن یک pull request:
 

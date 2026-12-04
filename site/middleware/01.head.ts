@@ -51,7 +51,7 @@ function structuredData(path: string, title: string, description: string): strin
         alternateName: 'kæm',
         jobTitle: 'Software Engineer',
         image: 'https://github.com/erkamyaman.png?size=192',
-        email: 'mailto:hello@ruby-anything.vercel.app',
+        email: 'mailto:hello@rails-anything.vercel.app',
         homeLocation: { '@type': 'Place', name: 'Istanbul, Türkiye' },
         sameAs: [
           'https://erkamyaman.dev',
@@ -69,19 +69,19 @@ function structuredData(path: string, title: string, description: string): strin
       '@graph': [
         {
           '@type': 'SoftwareApplication',
-          name: 'Ruby Anything',
+          name: 'Rails Anything',
           applicationCategory: 'DeveloperApplication',
           operatingSystem: 'macOS, Linux, Windows',
           description,
           url: SITE_ORIGIN,
-          downloadUrl: 'https://crates.io/crates/ruby-anything',
+          downloadUrl: 'https://crates.io/crates/rails-anything',
           softwareHelp: `${SITE_ORIGIN}/docs/introduction/quick-start`,
           codeRepository: REPO_URL,
           license: 'https://opensource.org/licenses/MIT',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
           author: AUTHOR,
         },
-        { '@type': 'WebSite', name: 'Ruby Anything', url: SITE_ORIGIN },
+        { '@type': 'WebSite', name: 'Rails Anything', url: SITE_ORIGIN },
       ],
     })
   }
@@ -95,13 +95,13 @@ function structuredData(path: string, title: string, description: string): strin
           description,
           url,
           author: AUTHOR,
-          publisher: { '@type': 'Organization', name: 'Ruby Anything', url: SITE_ORIGIN },
+          publisher: { '@type': 'Organization', name: 'Rails Anything', url: SITE_ORIGIN },
         },
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Ruby Anything', item: `${SITE_ORIGIN}${withLocale('/', localeOf(path))}` },
-            { '@type': 'ListItem', position: 2, name: 'Docs', item: `${SITE_ORIGIN}${withLocale('/docs/introduction/what-is-ruby-anything', localeOf(path))}` },
+            { '@type': 'ListItem', position: 1, name: 'Rails Anything', item: `${SITE_ORIGIN}${withLocale('/', localeOf(path))}` },
+            { '@type': 'ListItem', position: 2, name: 'Docs', item: `${SITE_ORIGIN}${withLocale('/docs/introduction/what-is-rails-anything', localeOf(path))}` },
             { '@type': 'ListItem', position: 3, name: title, item: url },
           ],
         },
@@ -163,8 +163,8 @@ export default defineMiddleware(async (c, next) => {
     return rebuild(html.replace(/<html lang="en"/, `<html lang="${info0.lang}"${'rtl' in info0 && info0.rtl ? ' dir="rtl"' : ''}`))
   const head = html.slice(0, headEnd)
   const title =
-    decode(head.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '').replace(/\s+·\s+Ruby Anything\s*$/, '') ||
-    'Ruby Anything'
+    decode(head.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '').replace(/\s+·\s+Rails Anything\s*$/, '') ||
+    'Rails Anything'
   const descMatch = head.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/i)
   const description = descMatch ? decode(descMatch[1]) : DESCRIPTION
   const tags = [

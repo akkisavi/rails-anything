@@ -6,7 +6,7 @@ description: "원본 함수 하나에 대한 Ruby 뼈대 코드를 생성합니�
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 유닛은 원본의 함수입니다. 가격 규칙, 파서, 검증기, 포매터 같은 것들이죠. `bridge`는

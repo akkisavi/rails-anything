@@ -8,8 +8,8 @@ description: "Бернәрсә дә оригиналга юнәлтелмәгә�
 Fallback өлеше 0 булганда һәм һәр unit `gate` узганда:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 Нәтиҗәдә чиста Rails кушымтасы кала.

@@ -6,9 +6,9 @@ description: "Запишіть, що відповідає кожен HTTP-зап
 # Запис і відтворення
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 Команда запуску читає `PORT` або використовує `{port}` (`--port`, якщо порт фіксований). GET-маршрути
@@ -23,7 +23,7 @@ ruby-anything app replay <repo> --original     # the original must pass its own 
 Порт, який забуває списати кошти з картки або надіслати чек, має не пройти:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -36,7 +36,7 @@ Rails-застосунку, який теж має їх читати.
 ## CLI-застосунки
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 Перелічіть виклики в `cli.jsonl` (`{"name", "args": [...], "stdin", "env"}`). Кожен виконується двічі
@@ -45,8 +45,8 @@ ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl --
 ## Відтворення
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Сторінки порівнюються за видимим текстом, тож розмітка нова, але кожен заголовок, підпис, ціна й

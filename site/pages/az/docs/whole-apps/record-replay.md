@@ -6,9 +6,9 @@ description: "Yan təsirlər daxil olmaqla hər HTTP sorğusunun cavabını qeyd
 # Qeyd və təkrar icra
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 Başlatma əmri `PORT` dəyişənini oxuyur və ya `{port}` istifadə edir (sabitdirsə `--port`). Parametrsiz GET marşrutları koddan aşkarlanır; qalan hər şey `inputs.jsonl` faylından gəlir (hər sətirdə `{"name", "method", "path", "headers", "body"}`).
@@ -20,7 +20,7 @@ Hər hal statusu, yönləndirmələri, JSON-u və səhifə mətnini saxlayır. *
 Kartdan ödəniş almağı və ya qəbz göndərməyi unudan köçürmə uğursuz olmalıdır:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -30,7 +30,7 @@ ruby-anything app record <repo> --http --inputs ... \
 ## CLI tətbiqləri
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 Çağırışları `cli.jsonl` faylında sadalayın (`{"name", "args": [...], "stdin", "env"}`). Hər biri repozitoriyanın müvəqqəti surətində iki dəfə işləyir; çıxış kodu, stdout, stderr və yazdığı fayllar halı təşkil edir.
@@ -38,8 +38,8 @@ ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl --
 ## Təkrar icra
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Səhifələr görünən mətnə görə müqayisə edilir, buna görə markup yenidir, lakin hər başlıq, etiket, qiymət və boş vəziyyət yenə mövcud olmalıdır. JSON tam uyğun gəlməlidir.

@@ -37,5 +37,5 @@ uygulaması (Hotwire, Tailwind, daisyUI). Uygulama her adımda çalışır durum
 Bütün bir uygulamanın port'u tek bir oturumdan uzun sürer; bu yüzden `rails/port/MAP.md` işi
 oturumlar arasında taşır: hedef, ADR'lerin bir dizini, durumuyla (`open`, `claimed`, `done`)
 birlikte her route ve birim, açık sorular ve kapsam dışında kalanlar.
-`ruby-anything app status <repo> --write`, ölçülenlerden `rails/port/PORT_MAP.md` dosyasını
+`rails-anything app status <repo> --write`, ölçülenlerden `rails/port/PORT_MAP.md` dosyasını
 üretir.

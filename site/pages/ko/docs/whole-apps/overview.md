@@ -34,5 +34,5 @@ description: "원본 앱에서 독립적인 Rails 8 앱까지, 모든 단계에�
 
 앱 전체 포팅은 한 세션 안에 끝나지 않으므로 `rails/port/MAP.md`가 세션 사이에 작업을 이어 줍니다.
 목표, ADR 목록, 모든 라우트와 유닛의 상태(`open`, `claimed`, `done`), 열린 질문, 범위 밖의 항목이
-담깁니다. `ruby-anything app status <repo> --write`는 측정한 결과를 바탕으로
+담깁니다. `rails-anything app status <repo> --write`는 측정한 결과를 바탕으로
 `rails/port/PORT_MAP.md`를 생성합니다.

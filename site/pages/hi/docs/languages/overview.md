@@ -1,6 +1,6 @@
 ---
 title: "भाषाएँ"
-description: "वे source भाषाएँ जिन्हें Ruby Anything Rails पर migrate करता है।"
+description: "वे source भाषाएँ जिन्हें Rails Anything Rails पर migrate करता है।"
 ---
 
 # भाषाएँ
@@ -21,4 +21,4 @@ cases अलग निकले।
 | Rust | [Rust](/hi/docs/languages/rust) |
 | Swift | [Swift](/hi/docs/languages/swift) |
 
-आपके original को चाहिए runtime जाँचने के लिए `ruby-anything doctor` चलाएँ।
+आपके original को चाहिए runtime जाँचने के लिए `rails-anything doctor` चलाएँ।

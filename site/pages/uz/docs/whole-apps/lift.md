@@ -8,8 +8,8 @@ description: "Hech narsa asl ilovaga qaytmagach, proksini olib tashlang va o'tis
 Asl ilovaga qaytish ulushi 0 bo'lsa va barcha unit'lar `gate`dan o'tsa:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 Natijada sof Rails ilovasi qoladi.

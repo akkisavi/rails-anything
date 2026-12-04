@@ -1,13 +1,13 @@
 ---
 title: "FAQ"
-description: "Ruby Anything के बारे में आम सवाल।"
+description: "Rails Anything के बारे में आम सवाल।"
 ---
 
 # FAQ
 
 ## क्या यह मेरा code translate करता है?
 
-नहीं। Ruby आपका coding agent लिखता है। Ruby Anything original का behavior record करता है,
+नहीं। Ruby आपका coding agent लिखता है। Rails Anything original का behavior record करता है,
 app को Rails front door के पीछे चलता रखता है, और बताता है कि हर हिस्सा कब मेल खाता है।
 
 ## क्या यह original को बदलता है?
@@ -27,5 +27,5 @@ Tailwind और daisyUI से होती है। आपके ADRs कु�
 
 ## यह idea कहाँ से आया?
 
-Ruby Anything, Erkam Yaman के [rust-anything](https://github.com/erkamyaman/rust-anything) से प्रेरित है,
+Rails Anything, Erkam Yaman के [rust-anything](https://github.com/erkamyaman/rust-anything) से प्रेरित है,
 जो इसी तरह apps को Rust पर migrate करता है। अगर आप code को Rust पर ले जा रहे हैं, तो उसे इस्तेमाल करें।

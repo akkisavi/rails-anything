@@ -5,7 +5,7 @@ description: "迁移如何推进：规划、录制、前门、移植、对比、
 
 # 循环
 
-原应用始终是唯一的事实来源。每个部分的迁移都经过相同的步骤，`ruby-anything go` 会告诉你（或你的 Agent）下一步是什么。
+原应用始终是唯一的事实来源。每个部分的迁移都经过相同的步骤，`rails-anything go` 会告诉你（或你的 Agent）下一步是什么。
 
 1. **规划**：`analyze` 写入 `rails/port/PLAN.md`，包含批次和待定决策。由你确定这些决策；它们会以 ADR 的形式写入 `rails/port/DECISIONS.md`。
 2. **录制**：`app record` 捕获整个应用的响应；`record` 捕获单个函数的返回值、抛出的异常和打印的输出。
@@ -18,7 +18,7 @@ description: "迁移如何推进：规划、录制、前门、移植、对比、
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 每次运行都会推进到下一阶段，并把下一个任务写入 `rails/port/TASK.md`。第一次运行会做分析，然后停下来等你做决策；在 `DECISIONS.md` 中至少有一条 ADR 之前，`go` 会一直等待。

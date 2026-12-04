@@ -6,7 +6,7 @@ description: "Orijinalın bir funksiyası üçün Ruby skeletini yaradın."
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Unit-lər orijinalın funksiyalarıdır: qiymət qaydaları, parser-lər, validator-lar, formatlayıcılar.

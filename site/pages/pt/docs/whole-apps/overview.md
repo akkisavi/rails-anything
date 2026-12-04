@@ -35,4 +35,4 @@ faz, com o original mantido só como referência. A aplicação continua execut�
 O port de uma aplicação inteira dura mais do que uma sessão, então o `rails/port/MAP.md` o carrega de
 uma sessão para a outra: o objetivo, um índice dos ADRs, cada rota e unidade com seu estado (`open`,
 `claimed`, `done`), as perguntas em aberto e o que está fora do escopo. O
-`ruby-anything app status <repo> --write` gera o `rails/port/PORT_MAP.md` a partir do que é medido.
+`rails-anything app status <repo> --write` gera o `rails/port/PORT_MAP.md` a partir do que é medido.

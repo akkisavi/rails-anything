@@ -6,9 +6,9 @@ description: "Daxil edilmiş GitHub Action ilə hər pull request-də gate-i iş
 # CI
 
 ```yaml
-- uses: akkisavi/ruby-anything/packages/ruby-anything@master
+- uses: akkisavi/rails-anything/packages/rails-anything@master
   with:
     app: "true"      # also bin/rails test, rubocop, brakeman and the full replay
 ```
 
-Orijinalın inkişafı davam edərkən `ruby-anything drift <repo>` əlavə edin ki, mənbədəki dəyişikliklər fərqlənmiş hallar kimi görünsün.
+Orijinalın inkişafı davam edərkən `rails-anything drift <repo>` əlavə edin ki, mənbədəki dəyişikliklər fərqlənmiş hallar kimi görünsün.

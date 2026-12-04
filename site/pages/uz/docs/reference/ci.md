@@ -6,9 +6,9 @@ description: "Birga taqdim etilgan GitHub Action yordamida har bir pull requestd
 # CI
 
 ```yaml
-- uses: akkisavi/ruby-anything/packages/ruby-anything@master
+- uses: akkisavi/rails-anything/packages/rails-anything@master
   with:
     app: "true"      # also bin/rails test, rubocop, brakeman and the full replay
 ```
 
-Asl loyiha hali ishlab chiqilayotgan bo'lsa, `ruby-anything drift <repo>` qo'shing; shunda undagi o'zgarishlar tafovutli holatlar sifatida ko'rinadi.
+Asl loyiha hali ishlab chiqilayotgan bo'lsa, `rails-anything drift <repo>` qo'shing; shunda undagi o'zgarishlar tafovutli holatlar sifatida ko'rinadi.

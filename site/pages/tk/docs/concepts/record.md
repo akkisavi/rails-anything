@@ -6,10 +6,10 @@ description: "Asyl funksiýanyň gaýtarýan bahasyny, çykarýan ýalňyşlygyn
 # Record
 
 ```sh
-ruby-anything record <repo> <unit-id>                         # generated edge cases
-ruby-anything record <repo> <unit-id> --inputs real.jsonl     # {"fn": name, "args": [...]} per line
-ruby-anything record <repo> <unit-id> --from-tests -- pytest  # or: npx jest, npx vitest run, node --test
-ruby-anything record <repo> <unit-id> --pin-clock             # time and dates read 2026-01-01T00:00:00Z
+rails-anything record <repo> <unit-id>                         # generated edge cases
+rails-anything record <repo> <unit-id> --inputs real.jsonl     # {"fn": name, "args": [...]} per line
+rails-anything record <repo> <unit-id> --from-tests -- pytest  # or: npx jest, npx vitest run, node --test
+rails-anything record <repo> <unit-id> --pin-clock             # time and dates read 2026-01-01T00:00:00Z
 ```
 
 `record` asyl funksiýany döredilen we berlen girişlerde işledýär hem-de her çagyrmanyň gaýtarýan bahasyny, çykarýan ýalňyşlygyny we çap edýän zadyny `rails/port/cases/*.jsonl` içine ýazýar. Bu ýagdaýlar portuň gabat gelmeli spec'idir.

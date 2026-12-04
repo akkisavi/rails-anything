@@ -6,9 +6,9 @@ description: "Har bir HTTP so'rovining javobini, yon ta'sirlari bilan birga yozi
 # Yozib olish va qayta ijro
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 Ishga tushirish buyrug'i `PORT`ni o'qiydi yoki `{port}`dan foydalanadi (qat'iy bo'lsa, `--port`). Parametrsiz GET route'lar koddan aniqlanadi; qolgan hammasi `inputs.jsonl`dan olinadi (har bir satrda `{"name", "method", "path", "headers", "body"}`).
@@ -20,7 +20,7 @@ Har bir holat status, yo'naltirishlar, JSON va sahifa matnini saqlaydi. **Har bi
 Kartadan pul yechishni yoki chek yuborishni unutgan port tekshiruvdan o'tmasligi kerak:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -30,7 +30,7 @@ ruby-anything app record <repo> --http --inputs ... \
 ## CLI ilovalari
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 Chaqiruvlarni `cli.jsonl` faylida sanang (`{"name", "args": [...], "stdin", "env"}`). Har biri repository'ning vaqtinchalik nusxasida ikki marta ishlaydi; chiqish kodi, stdout, stderr va yozilgan fayllar holatni tashkil qiladi.
@@ -38,8 +38,8 @@ Chaqiruvlarni `cli.jsonl` faylida sanang (`{"name", "args": [...], "stdin", "env
 ## Qayta ijro
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Sahifalar ko'rinadigan matn bo'yicha taqqoslanadi: belgilash yangi bo'lsa ham, har bir sarlavha, yorliq, narx va bo'sh holat saqlanishi kerak. JSON aniq mos kelishi kerak.

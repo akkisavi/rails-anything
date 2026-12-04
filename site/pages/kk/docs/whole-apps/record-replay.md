@@ -6,9 +6,9 @@ description: "Әр HTTP сұрауының жауабын, соның ішінд
 # Жазу және қайта ойнату
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 Іске қосу командасы `PORT` айнымалысын оқиды немесе `{port}` пайдаланады (порт бекітілсе `--port`). Параметрлері жоқ GET маршруттары кодтан анықталады; қалғанының бәрі `inputs.jsonl` файлынан алынады (әр жолда `{"name", "method", "path", "headers", "body"}`).
@@ -20,7 +20,7 @@ ruby-anything app replay <repo> --original     # the original must pass its own 
 Картадан төлем алуды немесе түбіртек жіберуді ұмытқан көшіру сәтсіз болуы керек:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -30,7 +30,7 @@ ruby-anything app record <repo> --http --inputs ... \
 ## CLI қолданбалары
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 Шақыруларды `cli.jsonl` ішінде тізімдеңіз (`{"name", "args": [...], "stdin", "env"}`). Әрқайсысы репозиторийдің уақытша көшірмесінде екі рет орындалады; шығу коды, stdout, stderr және жазылған файлдар жағдайды құрайды.
@@ -38,8 +38,8 @@ ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl --
 ## Қайта ойнату
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Беттер көрінетін мәтін бойынша салыстырылады, сондықтан markup жаңа болғанымен, әр тақырып, белгі, баға және бос күй сақталуы керек. JSON толық сәйкес келуі тиіс.

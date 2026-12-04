@@ -1,21 +1,21 @@
 ---
 title: "Установка"
-description: "Установите CLI ruby-anything из npm."
+description: "Установите CLI rails-anything из npm."
 ---
 
 # Установка
 
 ```sh
-npm install -g ruby-anything
+npm install -g rails-anything
 ```
 
-Так устанавливается команда `ruby-anything`: CLI, MCP-сервер (`ruby-anything mcp`) и скилл
+Так устанавливается команда `rails-anything`: CLI, MCP-сервер (`rails-anything mcp`) и скилл
 для агента.
 
 ## Требования
 
 - **Node.js** для запуска CLI.
-- **Ruby и Rails 8** (7.2 тоже подойдёт) для порта. `ruby-anything doctor` проверяет и то, и другое.
+- **Ruby и Rails 8** (7.2 тоже подойдёт) для порта. `rails-anything doctor` проверяет и то, и другое.
 - **Рантайм самого оригинала**: Python, Node, Go, JDK, .NET, PHP, Rust или Swift — тот, который
   нужен вашему приложению, потому что запись его запускает.
 

@@ -1,6 +1,6 @@
 ---
 title: "Языки"
-description: "Исходные языки, с которых Ruby Anything переводит приложения на Rails."
+description: "Исходные языки, с которых Rails Anything переводит приложения на Rails."
 ---
 
 # Языки
@@ -21,4 +21,4 @@ description: "Исходные языки, с которых Ruby Anything пе�
 | Rust | [Rust](/ru/docs/languages/rust) |
 | Swift | [Swift](/ru/docs/languages/swift) |
 
-Запустите `ruby-anything doctor`, чтобы проверить рантайм, нужный оригиналу.
+Запустите `rails-anything doctor`, чтобы проверить рантайм, нужный оригиналу.

@@ -1,6 +1,6 @@
 ---
 title: "Languages"
-description: "The source languages Ruby Anything migrates to Rails."
+description: "The source languages Rails Anything migrates to Rails."
 ---
 
 # Languages
@@ -21,4 +21,4 @@ cases differ.
 | Rust | [Rust](/docs/languages/rust) |
 | Swift | [Swift](/docs/languages/swift) |
 
-Run `ruby-anything doctor` to check the runtime your original needs.
+Run `rails-anything doctor` to check the runtime your original needs.

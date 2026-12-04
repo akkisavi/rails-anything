@@ -8,8 +8,8 @@ description: "Remove the proxy once nothing falls back, then cut over."
 When the fallback rate is 0 and every unit passes `gate`:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 What is left is a pure Rails app.

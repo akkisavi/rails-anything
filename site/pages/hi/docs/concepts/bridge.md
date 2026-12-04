@@ -6,7 +6,7 @@ description: "Original के किसी एक function के लिए Ruby
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Units original के functions होते हैं: pricing rules, parsers, validators, formatters। `bridge`

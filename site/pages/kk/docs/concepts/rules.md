@@ -6,8 +6,8 @@ description: "Сіз түзеткен және кейінгі әр бөлікт�
 # Ережелер
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 Көшірілген нұсқаның әрекетін түзеткеніңізде, агент оны бірден ереже ретінде қосады. Кейінгі әр бөлік код жазар алдында ережелерді оқиды, сондықтан бір қате екі рет қайталанбайды. Ережелер `rails/port/RULES.md` ішінде сақталады.

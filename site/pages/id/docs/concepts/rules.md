@@ -6,8 +6,8 @@ description: "Perilaku yang Anda koreksi, dipatuhi oleh setiap bagian berikutnya
 # Rules
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 Saat Anda mengoreksi perilaku port, agent langsung menambahkannya sebagai rule. Setiap bagian

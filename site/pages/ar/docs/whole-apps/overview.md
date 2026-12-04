@@ -31,5 +31,5 @@ description: "من التطبيق الأصلي إلى تطبيق Rails 8 مست�
 
 نقل تطبيق كامل يستغرق أكثر من جلسة واحدة، لذا يحمله `rails/port/MAP.md` بين الجلسات: الهدف،
 وفهرس الـ ADRs، وكل مسار ووحدة مع حالتها (`open`، `claimed`، `done`)، والأسئلة المفتوحة وما هو
-خارج النطاق. ويولّد `ruby-anything app status <repo> --write` الملف
+خارج النطاق. ويولّد `rails-anything app status <repo> --write` الملف
 `rails/port/PORT_MAP.md` مما يُقاس فعليًا.

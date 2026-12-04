@@ -17,8 +17,8 @@
     "closeMenu": "메뉴 닫기",
     "menu": "메뉴",
     "language": "언어",
-    "home": "Ruby Anything 홈",
-    "github": "GitHub의 Ruby Anything",
+    "home": "Rails Anything 홈",
+    "github": "GitHub의 Rails Anything",
     "onThisPage": "이 페이지의 내용",
     "editPage": "GitHub에서 이 페이지 수정하기",
     "previous": "이전",
@@ -63,7 +63,7 @@
       "project": "프로젝트"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Ruby Anything이란",
+      "/docs/introduction/what-is-rails-anything": "Rails Anything이란",
       "/docs/introduction/quick-start": "빠른 시작",
       "/docs/introduction/install": "설치",
       "/docs/introduction/agents": "에이전트 설정",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "앱을 Rails로 마이그레이션하세요.",
     "title2": "똑같이 동작한다는 걸 증명하세요.",
-    "sub": "Ruby Anything은 앱이 하는 일을 기록한 뒤, 기록된 모든 요청과 호출을 Rails 포팅본에 대해 재생합니다. Ruby 코드는 에이전트가 작성합니다. 출력이 일치하기 전에는 아무것도 배포되지 않습니다.",
+    "sub": "Rails Anything은 앱이 하는 일을 기록한 뒤, 기록된 모든 요청과 호출을 Rails 포팅본에 대해 재생합니다. Ruby 코드는 에이전트가 작성합니다. 출력이 일치하기 전에는 아무것도 배포되지 않습니다.",
     "cta": "빠른 시작 읽기",
     "source": "GitHub에서 소스 보기",
     "discord": "Discord 참여하기",
@@ -110,7 +110,7 @@
     "verified": "{lang} 라우트가 프런트 도어 뒤에서 Rails로 옮겨집니다. Replay: {count}",
     "tested": "{lang} 앱은 HTTP나 CLI로 기록합니다.",
     "agentLabel": "또는 코딩 에이전트에 이렇게 붙여 넣으세요",
-    "agentPrompt": "npm i -g ruby-anything으로 Ruby Anything을 설치한 다음 ruby-anything setup을 실행해 주세요. 그리고 ruby-anything go -- <command that starts this app>(이 앱을 시작하는 명령)을 실행하고, ruby-anything gate --app이 통과할 때까지 포팅을 마무리해 주세요.",
+    "agentPrompt": "npm i -g rails-anything으로 Rails Anything을 설치한 다음 rails-anything setup을 실행해 주세요. 그리고 rails-anything go -- <command that starts this app>(이 앱을 시작하는 명령)을 실행하고, rails-anything gate --app이 통과할 때까지 포팅을 마무리해 주세요.",
     "copy": "복사",
     "copied": "복사됨"
   },
@@ -140,10 +140,10 @@
     "installTitle": "설치",
     "installDesc": "CLI를 설치한 뒤 Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline에 스킬과 MCP 서버를 추가합니다.",
     "installNote": "기록은 원본의 실제 코드를 실행합니다. 복사본에서 테스트 데이터베이스와 함께 작업하세요(`--db-reset \"<command>\"`).",
-    "agentPrompt": "Ruby Anything을 설치해 주세요. `npm install -g ruby-anything`을 실행한 다음 `ruby-anything setup`을 실행하면 됩니다.",
+    "agentPrompt": "Rails Anything을 설치해 주세요. `npm install -g rails-anything`을 실행한 다음 `rails-anything setup`을 실행하면 됩니다.",
     "agentRestart": "재시작이 필요하면 알려 주세요.",
     "loopTitle": "포팅이 완료되기까지",
-    "loopDesc": "원본이 계속 기준입니다. Ruby Anything은 코드를 번역하지 않습니다. 동작을 기록하고, Rails 프런트 도어 뒤에서 앱이 계속 돌아가게 하며, 각 조각이 언제 완료되는지는 gate가 판정합니다.",
+    "loopDesc": "원본이 계속 기준입니다. Rails Anything은 코드를 번역하지 않습니다. 동작을 기록하고, Rails 프런트 도어 뒤에서 앱이 계속 돌아가게 하며, 각 조각이 언제 완료되는지는 gate가 판정합니다.",
     "steps": [
       {
         "title": "기록",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "기록이 잡아내는 것",
     "demoDesc": "예시: checkout 라우트를 처음 포팅할 때 영수증 이메일 발송을 빠뜨렸습니다. 페이지는 멀쩡해 보였지만 replay는 실패했습니다.",
@@ -225,36 +225,36 @@
       },
       {
         "title": "에이전트에 등록",
-        "text": "`ruby-anything setup`이 Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline에 스킬과 MCP 서버를 추가합니다."
+        "text": "`rails-anything setup`이 Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot, Cline에 스킬과 MCP 서버를 추가합니다."
       },
       {
         "title": "툴체인 확인",
-        "text": "`ruby-anything doctor`가 Ruby, Rails, 그리고 원본에 필요한 런타임을 확인합니다."
+        "text": "`rails-anything doctor`가 Ruby, Rails, 그리고 원본에 필요한 런타임을 확인합니다."
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "포팅",
         "text": "마이그레이션을 다음 단계로 진행하고 에이전트가 할 다음 작업을 작성합니다"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "계획",
         "text": "라우트, 템플릿, 웨이브별 함수, 의존성, 결정 사항"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "기록",
         "text": "모든 요청의 응답과 부수 효과를 저장합니다"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "차단",
         "text": "gate를 통과해야 완료: 모든 케이스가 일치하고 rubocop과 brakeman을 통과해야 합니다"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "배포",
         "text": "프록시를 제거하고 순수한 Rails 앱만 남깁니다"
       }

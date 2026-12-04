@@ -6,10 +6,10 @@ description: "اجرای gate روی هر pull request با GitHub Action همر
 # CI
 
 ```yaml
-- uses: akkisavi/ruby-anything/packages/ruby-anything@master
+- uses: akkisavi/rails-anything/packages/rails-anything@master
   with:
     app: "true"      # also bin/rails test, rubocop, brakeman and the full replay
 ```
 
-تا وقتی نسخهٔ اصلی هنوز توسعه داده می‌شود، `ruby-anything drift <repo>` را اضافه کنید تا تغییرات upstream به‌صورت
+تا وقتی نسخهٔ اصلی هنوز توسعه داده می‌شود، `rails-anything drift <repo>` را اضافه کنید تا تغییرات upstream به‌صورت
 caseهای دچار drift نمایان شوند.

@@ -1,6 +1,6 @@
 ---
 title: "اللغات"
-description: "لغات المصدر التي ينقلها Ruby Anything إلى Rails."
+description: "لغات المصدر التي ينقلها Rails Anything إلى Rails."
 ---
 
 # اللغات
@@ -20,4 +20,4 @@ description: "لغات المصدر التي ينقلها Ruby Anything إلى R
 | Rust | [Rust](/ar/docs/languages/rust) |
 | Swift | [Swift](/ar/docs/languages/swift) |
 
-شغّل `ruby-anything doctor` للتحقق من بيئة التشغيل التي يحتاجها تطبيقك الأصلي.
+شغّل `rails-anything doctor` للتحقق من بيئة التشغيل التي يحتاجها تطبيقك الأصلي.

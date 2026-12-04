@@ -17,8 +17,8 @@
     "closeMenu": "Menu बंद करें",
     "menu": "मेन्यू",
     "language": "भाषा",
-    "home": "Ruby Anything होम",
-    "github": "GitHub पर Ruby Anything",
+    "home": "Rails Anything होम",
+    "github": "GitHub पर Rails Anything",
     "onThisPage": "इस page पर",
     "editPage": "इस page को GitHub पर edit करें",
     "previous": "पिछला",
@@ -63,7 +63,7 @@
       "project": "प्रोजेक्ट"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Ruby Anything क्या है",
+      "/docs/introduction/what-is-rails-anything": "Rails Anything क्या है",
       "/docs/introduction/quick-start": "Quick start",
       "/docs/introduction/install": "Install",
       "/docs/introduction/agents": "अपना agent सेट करें",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "अपने app को Rails पर migrate करें।",
     "title2": "साबित करें कि वह वैसा ही चलता है।",
-    "sub": "Ruby Anything record करता है कि आपका app क्या करता है, फिर हर recorded request और call को Rails port पर replay करता है। Ruby आपका agent लिखता है। जब तक outputs मेल नहीं खाते, कुछ ship नहीं होता।",
+    "sub": "Rails Anything record करता है कि आपका app क्या करता है, फिर हर recorded request और call को Rails port पर replay करता है। Ruby आपका agent लिखता है। जब तक outputs मेल नहीं खाते, कुछ ship नहीं होता।",
     "cta": "Quick start पढ़ें",
     "source": "GitHub पर source",
     "discord": "Discord से जुड़ें",
@@ -110,7 +110,7 @@
     "verified": "{lang} route front door के पीछे Rails पर जाता है। Replay: {count}",
     "tested": "{lang} apps को HTTP या CLI के ज़रिए record किया जाता है।",
     "agentLabel": "या इसे अपने coding agent में paste करें",
-    "agentPrompt": "Ruby Anything को npm i -g ruby-anything से install करें, फिर ruby-anything setup चलाएँ। ruby-anything go -- <command that starts this app> चलाएँ और port तब तक पूरा करें जब तक ruby-anything gate --app pass न हो जाए।",
+    "agentPrompt": "Rails Anything को npm i -g rails-anything से install करें, फिर rails-anything setup चलाएँ। rails-anything go -- <command that starts this app> चलाएँ और port तब तक पूरा करें जब तक rails-anything gate --app pass न हो जाए।",
     "copy": "Copy करें",
     "copied": "Copy हो गया"
   },
@@ -140,10 +140,10 @@
     "installTitle": "Install",
     "installDesc": "CLI install करें, फिर skill और MCP server को Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot और Cline में जोड़ें।",
     "installNote": "Recording के दौरान original का असली code चलता है। एक copy पर काम करें, test database के साथ (`--db-reset \"<command>\"`)।",
-    "agentPrompt": "Ruby Anything install करो: `npm install -g ruby-anything` चलाओ, फिर `ruby-anything setup`।",
+    "agentPrompt": "Rails Anything install करो: `npm install -g rails-anything` चलाओ, फिर `rails-anything setup`।",
     "agentRestart": "मुझे बताना कि तुम्हें कब restart करना है।",
     "loopTitle": "Port कैसे पूरा होता है",
-    "loopDesc": "Original ही source of truth रहता है। Ruby Anything code translate नहीं करता: यह behavior record करता है, app को Rails front door के पीछे चलता रखता है, और एक gate बताता है कि हर हिस्सा कब पूरा हुआ।",
+    "loopDesc": "Original ही source of truth रहता है। Rails Anything code translate नहीं करता: यह behavior record करता है, app को Rails front door के पीछे चलता रखता है, और एक gate बताता है कि हर हिस्सा कब पूरा हुआ।",
     "steps": [
       {
         "title": "Record",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Recording क्या पकड़ती है",
     "demoDesc": "एक उदाहरण: checkout route के पहले port में receipt email भेजना छूट गया। Page सही दिख रहा था, पर replay fail हुआ।",
@@ -225,36 +225,36 @@
       },
       {
         "title": "इसे अपने agent में register करें",
-        "text": "`ruby-anything setup` skill और MCP server को Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot और Cline में जोड़ता है।"
+        "text": "`rails-anything setup` skill और MCP server को Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot और Cline में जोड़ता है।"
       },
       {
         "title": "अपना toolchain जाँचें",
-        "text": "`ruby-anything doctor` Ruby, Rails और आपके original को चाहिए runtimes जाँचता है।"
+        "text": "`rails-anything doctor` Ruby, Rails और आपके original को चाहिए runtimes जाँचता है।"
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "Port करता है",
         "text": "Migration को अगले stage पर ले जाता है और आपके agent के लिए अगला task लिखता है"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "Plan करता है",
         "text": "Routes, templates, waves में functions, dependencies और फ़ैसले"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "Record करता है",
         "text": "हर request का जवाब सेव करता है, side effects के साथ"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "रोकता है",
         "text": "पूरा तभी जब gate pass हो: हर case मेल खाए, rubocop और brakeman pass हों"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "Ship करता है",
         "text": "Proxy हटाता है और सिर्फ़ Rails app छोड़ता है"
       }

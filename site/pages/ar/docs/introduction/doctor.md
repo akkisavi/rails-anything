@@ -6,7 +6,7 @@ description: "تحقّق من تثبيت Ruby وRails وبيئات التشغي�
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 يفحص `doctor` كلًّا من Ruby وRails وبيئة التشغيل التي تحتاجها كل لغة مصدر، ويطبع طريقة الإصلاح

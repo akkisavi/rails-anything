@@ -6,9 +6,9 @@ description: "Record what every HTTP request answers, side effects included, and
 # Record and replay
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 The start command reads `PORT` or uses `{port}` (`--port` if it is fixed). GET routes without
@@ -23,7 +23,7 @@ change between runs become `[..]` wildcards.
 A port that forgets to charge the card or send the receipt must fail:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -36,7 +36,7 @@ read them too.
 ## CLI apps
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 List invocations in `cli.jsonl` (`{"name", "args": [...], "stdin", "env"}`). Each runs twice in a
@@ -45,8 +45,8 @@ throwaway copy of the repo; exit code, stdout, stderr and the files it writes ar
 ## Replay
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Pages are compared by visible text, so the markup is new but every heading, label, price and

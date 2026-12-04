@@ -6,7 +6,7 @@ import Hl from '../Hl'
 
 export default function InstallBox({ ui, agent }: { ui: Messages['ui']; agent: [string, string] }) {
   const OPTIONS = [
-    { key: 'npm', label: 'npm', lines: ['npm install -g ruby-anything', 'ruby-anything setup'] },
+    { key: 'npm', label: 'npm', lines: ['npm install -g rails-anything', 'rails-anything setup'] },
     { key: 'agent', label: 'agent', lines: agent },
   ]
   const [tab, setTab] = useState('npm')

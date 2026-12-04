@@ -1,0 +1,39 @@
+name: rails-anything release
+
+# Push a tag like rails-anything-v0.2.0 (matching package.json) to publish to npm.
+# Publishes with npm Trusted Publishing (OIDC): no token. The package's npm settings trust
+# akkisavi/rails-anything with this workflow file (rails-anything-release.yml).
+on:
+  push:
+    tags: ["rails-anything-v*"]
+
+permissions:
+  contents: read
+  id-token: write # npm Trusted Publishing and provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/rails-anything
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Tag matches package.json
+        run: |
+          test "rails-anything-v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: npm 11.5.1+ (needed for Trusted Publishing)
+        run: npm install -g npm@latest
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm publish --provenance --access public

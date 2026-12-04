@@ -1,11 +1,11 @@
 ---
 title: "Contribute करें"
-description: "Ruby Anything में contribute कैसे करें।"
+description: "Rails Anything में contribute कैसे करें।"
 ---
 
 # Contribute करें
 
-[GitHub](https://github.com/akkisavi/ruby-anything) पर issues और pull requests का स्वागत है।
+[GitHub](https://github.com/akkisavi/rails-anything) पर issues और pull requests का स्वागत है।
 
 Pull request खोलने से पहले:
 

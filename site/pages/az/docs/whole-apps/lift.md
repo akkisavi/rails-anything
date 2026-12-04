@@ -8,8 +8,8 @@ description: "Heç nə orijinala yönləndirilmədikdə proksini silin, sonra ke
 Fallback payı 0 olduqda və hər unit `gate` yoxlamasından keçdikdə:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 Nəticədə təmiz Rails tətbiqi qalır.

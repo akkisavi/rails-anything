@@ -6,7 +6,7 @@ description: "بازپخش caseهای ضبط‌شده روی پورت Ruby."
 # Diff، known diffها و drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` همهٔ caseهای ضبط‌شده را روی پورت Ruby بازپخش می‌کند. نتیجه باید **N/N** باشد. ناهمخوانی‌ها را
@@ -37,7 +37,7 @@ ruby-anything diff <repo> <unit-id>
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 نسخهٔ اصلی همچنان تغییر می‌کند؟ `drift` نسخهٔ اصلی را روی همهٔ caseهای ضبط‌شدهٔ unitها و caseهای HTTP/CLI

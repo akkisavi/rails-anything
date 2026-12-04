@@ -6,8 +6,8 @@ description: "마이그레이션을 계획합니다. 라우트, 템플릿, 웨�
 # Analyze
 
 ```sh
-ruby-anything analyze <repo>          # for people: rails/port/PLAN.md
-ruby-anything analyze <repo> --json   # for agents: schema ruby-anything/analyze@1
+rails-anything analyze <repo>          # for people: rails/port/PLAN.md
+rails-anything analyze <repo> --json   # for agents: schema rails-anything/analyze@1
 ```
 
 `analyze`는 보고만 합니다. 일반 명령이라 보고서를 만드는 데 토큰이 들지 않습니다. 다음을

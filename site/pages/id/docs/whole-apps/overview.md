@@ -36,4 +36,4 @@ bisa dijalankan di setiap langkah:
 Port seluruh aplikasi berlangsung lebih lama dari satu sesi, jadi `rails/port/MAP.md` membawanya
 dari sesi ke sesi: tujuan, indeks ADR, setiap route dan unit beserta statusnya (`open`, `claimed`,
 `done`), pertanyaan yang masih terbuka, dan apa saja yang di luar cakupan.
-`ruby-anything app status <repo> --write` membuat `rails/port/PORT_MAP.md` dari hasil pengukuran.
+`rails-anything app status <repo> --write` membuat `rails/port/PORT_MAP.md` dari hasil pengukuran.

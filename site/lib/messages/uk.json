@@ -17,8 +17,8 @@
     "closeMenu": "Закрити меню",
     "menu": "Меню",
     "language": "Мова",
-    "home": "Головна Ruby Anything",
-    "github": "Ruby Anything на GitHub",
+    "home": "Головна Rails Anything",
+    "github": "Rails Anything на GitHub",
     "onThisPage": "На цій сторінці",
     "editPage": "Редагувати цю сторінку на GitHub",
     "previous": "Назад",
@@ -63,7 +63,7 @@
       "project": "Проєкт"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Що таке Ruby Anything",
+      "/docs/introduction/what-is-rails-anything": "Що таке Rails Anything",
       "/docs/introduction/quick-start": "Швидкий старт",
       "/docs/introduction/install": "Встановлення",
       "/docs/introduction/agents": "Налаштування агента",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Мігруйте застосунок на Rails.",
     "title2": "Доведіть, що він поводиться так само.",
-    "sub": "Ruby Anything записує, що робить ваш застосунок, а потім відтворює кожен записаний запит і виклик на Rails-порті. Код на Ruby пише ваш агент. Нічого не йде в реліз, доки результати не збігаються.",
+    "sub": "Rails Anything записує, що робить ваш застосунок, а потім відтворює кожен записаний запит і виклик на Rails-порті. Код на Ruby пише ваш агент. Нічого не йде в реліз, доки результати не збігаються.",
     "cta": "Читати швидкий старт",
     "source": "Код на GitHub",
     "discord": "Приєднатися до Discord",
@@ -110,7 +110,7 @@
     "verified": "Маршрут {lang} переходить на Rails за front door. Відтворення: {count}",
     "tested": "Застосунки на {lang} записуються через HTTP або CLI.",
     "agentLabel": "Або вставте це у свого агента для кодування",
-    "agentPrompt": "Встанови Ruby Anything командою npm i -g ruby-anything, потім запусти ruby-anything setup. Запусти ruby-anything go -- <команда, що запускає цей застосунок> і доведи портування до кінця, доки ruby-anything gate --app не пройде.",
+    "agentPrompt": "Встанови Rails Anything командою npm i -g rails-anything, потім запусти rails-anything setup. Запусти rails-anything go -- <команда, що запускає цей застосунок> і доведи портування до кінця, доки rails-anything gate --app не пройде.",
     "copy": "Копіювати",
     "copied": "Скопійовано"
   },
@@ -124,10 +124,10 @@
     "installTitle": "Встановлення",
     "installDesc": "Встановіть CLI, потім додайте скіл і MCP-сервер до Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot та Cline.",
     "installNote": "Запис виконує справжній код оригіналу. Працюйте з копією і тестовою базою даних (`--db-reset \"<command>\"`).",
-    "agentPrompt": "Встанови Ruby Anything: виконай `npm install -g ruby-anything`, потім `ruby-anything setup`.",
+    "agentPrompt": "Встанови Rails Anything: виконай `npm install -g rails-anything`, потім `rails-anything setup`.",
     "agentRestart": "Скажи, коли мене перезапустити.",
     "loopTitle": "Як відбувається портування",
-    "loopDesc": "Оригінал залишається джерелом істини. Ruby Anything не перекладає код: він записує поведінку, тримає застосунок робочим за Rails front door, а gate каже, коли кожна частина готова.",
+    "loopDesc": "Оригінал залишається джерелом істини. Rails Anything не перекладає код: він записує поведінку, тримає застосунок робочим за Rails front door, а gate каже, коли кожна частина готова.",
     "steps": [
       {
         "title": "Запис",
@@ -159,10 +159,10 @@
       ["Відтворення тримається на 100%", "Частка fallback падає до нуля", "Проксі зникає, залишається чистий Rails"]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Що ловить запис",
     "demoDesc": "Приклад: перша версія порту маршруту оформлення замовлення забула надіслати лист із чеком. Сторінка виглядала правильно, а відтворення впало.",
@@ -183,15 +183,15 @@
     "ctaDocs": "Читати документацію",
     "installSteps": [
       { "title": "Встановіть CLI", "text": "Один пакет з npm." },
-      { "title": "Зареєструйте його в агенті", "text": "`ruby-anything setup` додає скіл і MCP-сервер до Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot та Cline." },
-      { "title": "Перевірте інструменти", "text": "`ruby-anything doctor` перевіряє Ruby, Rails і середовища виконання, потрібні вашому оригіналу." }
+      { "title": "Зареєструйте його в агенті", "text": "`rails-anything setup` додає скіл і MCP-сервер до Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot та Cline." },
+      { "title": "Перевірте інструменти", "text": "`rails-anything doctor` перевіряє Ruby, Rails і середовища виконання, потрібні вашому оригіналу." }
     ],
     "commands": [
-      { "cmd": "ruby-anything go", "tag": "Портує", "text": "Переводить міграцію на наступний етап і пише наступне завдання для вашого агента" },
-      { "cmd": "ruby-anything analyze", "tag": "Планує", "text": "Маршрути, шаблони, функції за хвилями, залежності й рішення" },
-      { "cmd": "ruby-anything app record", "tag": "Записує", "text": "Зберігає, що відповідає кожен запит, разом із побічними ефектами" },
-      { "cmd": "ruby-anything gate", "tag": "Блокує", "text": "Готово означає, що gate пройдено: кожен кейс збігається, rubocop і brakeman проходять" },
-      { "cmd": "ruby-anything app lift", "tag": "Випускає", "text": "Прибирає проксі й залишає чистий Rails-застосунок" }
+      { "cmd": "rails-anything go", "tag": "Портує", "text": "Переводить міграцію на наступний етап і пише наступне завдання для вашого агента" },
+      { "cmd": "rails-anything analyze", "tag": "Планує", "text": "Маршрути, шаблони, функції за хвилями, залежності й рішення" },
+      { "cmd": "rails-anything app record", "tag": "Записує", "text": "Зберігає, що відповідає кожен запит, разом із побічними ефектами" },
+      { "cmd": "rails-anything gate", "tag": "Блокує", "text": "Готово означає, що gate пройдено: кожен кейс збігається, rubocop і brakeman проходять" },
+      { "cmd": "rails-anything app lift", "tag": "Випускає", "text": "Прибирає проксі й залишає чистий Rails-застосунок" }
     ]
   }
 }

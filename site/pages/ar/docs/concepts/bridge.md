@@ -6,7 +6,7 @@ description: "ولّد هيكل Ruby لدالة واحدة من التطبيق �
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 الوحدات هي دوال التطبيق الأصلي: قواعد التسعير، والمحلّلات (parsers)، والمدقّقات (validators)،

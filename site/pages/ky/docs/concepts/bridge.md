@@ -6,7 +6,7 @@ description: "Түп нускадагы бир функция үчүн Ruby не
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Юниттер — түп нусканын функциялары: баа эрежелери, парсерлер, валидаторлор жана форматтоочулар. `bridge` Ruby негизин `rails/app/services/<module>.rb` файлына (модулдук методдор же абалы жок сервис объекттери үчүн класс), ал эми кийинки тапшырманы `rails/port/TASK.md` файлына жазат.

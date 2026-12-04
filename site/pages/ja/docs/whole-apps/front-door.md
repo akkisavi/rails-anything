@@ -6,12 +6,12 @@ description: "元のアプリの前に Rails を置き、ルートを 1 つず�
 # フロントドアと wire
 
 ```sh
-ruby-anything app front-door <repo>    # rails new + Tailwind + importmap + daisyUI + proxy
-ruby-anything app replay <repo>        # through Rails: must match 100% before any route moves
+rails-anything app front-door <repo>    # rails new + Tailwind + importmap + daisyUI + proxy
+rails-anything app replay <repo>        # through Rails: must match 100% before any route moves
 ```
 
 `front-door` は `rails/` に Rails アプリを作成し、daisyUI を追加し、Rails が担当していないすべての
-リクエストを元のアプリ (`RUBY_ANYTHING_ORIGINAL_URL`) へプロキシする小さな Rack ミドルウェアを
+リクエストを元のアプリ (`RAILS_ANYTHING_ORIGINAL_URL`) へプロキシする小さな Rack ミドルウェアを
 インストールします。
 
 **フォールバック率** とは、記録済みケースのうち、まだ元のアプリが応答している割合です。この値は
@@ -20,11 +20,11 @@ ruby-anything app replay <repo>        # through Rails: must match 100% before a
 ## ルートを wire する
 
 ```sh
-ruby-anything app wire <repo> <unit> --route "GET /products/:id"
+rails-anything app wire <repo> <unit> --route "GET /products/:id"
 ```
 
 メソッドとパスの組ごとに 1 つです (プレフィックスには `ANY /admin/*`)。wire した各ルートには
-キルスイッチがあります: `RUBY_ANYTHING_UNIT_<NAME>=original` でそのルートを元のアプリへ戻せます。
+キルスイッチがあります: `RAILS_ANYTHING_UNIT_<NAME>=original` でそのルートを元のアプリへ戻せます。
 
 各ルートについて、呼び出しているユニット、同じテーブルを使うモデル、同じパス・パラメーター・
 ステータスコード・リダイレクト・JSON の形を持つコントローラーアクション、最後にビューの順に移植します。
@@ -38,5 +38,5 @@ CLI のフロントドアは `rails/bin/<name>` です。`app wire <repo> <unit>
 ## ステータス
 
 ```sh
-ruby-anything app status <repo>     # fallback rate, wired routes, units done
+rails-anything app status <repo>     # fallback rate, wired routes, units done
 ```

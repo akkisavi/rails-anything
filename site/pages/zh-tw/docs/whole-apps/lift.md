@@ -8,8 +8,8 @@ description: "在不再有任何回退時移除代理，然後進行切換。"
 當回退率為 0 且每個單元都通過 `gate` 時：
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 剩下的就是一個純 Rails 應用程式。

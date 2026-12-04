@@ -1,12 +1,12 @@
 ---
 title: "Configure seu agente"
-description: "Adicione a skill e o servidor MCP do Ruby Anything ao Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e Cline."
+description: "Adicione a skill e o servidor MCP do Rails Anything ao Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e Cline."
 ---
 
 # Configure seu agente
 
 ```sh
-ruby-anything setup
+rails-anything setup
 ```
 
 O `setup` adiciona a skill e o servidor MCP ao **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot e
@@ -17,7 +17,7 @@ Cline**. Reinicie o agente em seguida para que ele os carregue.
 Execute o servidor você mesmo:
 
 ```sh
-ruby-anything mcp
+rails-anything mcp
 ```
 
 Ele expõe cada etapa como uma ferramenta; veja [Ferramentas MCP](/pt/docs/reference/mcp-tools).
@@ -25,8 +25,8 @@ Ele expõe cada etapa como uma ferramenta; veja [Ferramentas MCP](/pt/docs/refer
 ## Como plugin do Claude Code
 
 ```sh
-claude plugin marketplace add akkisavi/ruby-anything
-claude plugin install ruby-anything@ruby-anything
+claude plugin marketplace add akkisavi/rails-anything
+claude plugin install rails-anything@rails-anything
 ```
 
 ## O que a skill faz
@@ -34,4 +34,4 @@ claude plugin install ruby-anything@ruby-anything
 A skill questiona você sobre as decisões (banco de dados, autenticação, critério de equivalência,
 cut-over) e as registra como ADRs, faz uma pausa nos checkpoints que você escolher e pergunta a você
 quando três tentativas não fazem nenhum caso a mais bater. As correções que você faz viram regras
-que todas as partes seguintes respeitam (`ruby-anything rules --add`).
+que todas as partes seguintes respeitam (`rails-anything rules --add`).

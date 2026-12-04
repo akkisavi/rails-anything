@@ -6,10 +6,10 @@ description: "Rekam apa yang dikembalikan, di-raise, dan dicetak oleh fungsi asl
 # Record
 
 ```sh
-ruby-anything record <repo> <unit-id>                         # generated edge cases
-ruby-anything record <repo> <unit-id> --inputs real.jsonl     # {"fn": name, "args": [...]} per line
-ruby-anything record <repo> <unit-id> --from-tests -- pytest  # or: npx jest, npx vitest run, node --test
-ruby-anything record <repo> <unit-id> --pin-clock             # time and dates read 2026-01-01T00:00:00Z
+rails-anything record <repo> <unit-id>                         # generated edge cases
+rails-anything record <repo> <unit-id> --inputs real.jsonl     # {"fn": name, "args": [...]} per line
+rails-anything record <repo> <unit-id> --from-tests -- pytest  # or: npx jest, npx vitest run, node --test
+rails-anything record <repo> <unit-id> --pin-clock             # time and dates read 2026-01-01T00:00:00Z
 ```
 
 `record` menjalankan aplikasi asli dengan input yang dibuat otomatis maupun yang diberikan, lalu

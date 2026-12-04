@@ -6,11 +6,11 @@ import { REPO_ROOT, WEBSITE_ROOT } from './md-include.mjs'
 function findBinary() {
   const candidates = [
     process.argv[2],
-    process.env.RUBY_ANYTHING_BIN,
-    join(REPO_ROOT, 'target', 'release', 'ruby-anything'),
-    join(REPO_ROOT, 'target', 'debug', 'ruby-anything'),
+    process.env.RAILS_ANYTHING_BIN,
+    join(REPO_ROOT, 'target', 'release', 'rails-anything'),
+    join(REPO_ROOT, 'target', 'debug', 'rails-anything'),
   ].filter(Boolean)
-  return candidates.find((c) => existsSync(c)) ?? 'ruby-anything'
+  return candidates.find((c) => existsSync(c)) ?? 'rails-anything'
 }
 
 function run(bin, args) {
@@ -28,7 +28,7 @@ function subcommands(help) {
 }
 
 const bin = findBinary()
-const version = run(bin, ['--version']).trim().replace(/^ruby-anything\s+/, '')
+const version = run(bin, ['--version']).trim().replace(/^rails-anything\s+/, '')
 const commands = []
 function walk(path) {
   const help = run(bin, [...path, '--help'])

@@ -6,7 +6,7 @@ description: "기록된 케이스를 Ruby 포팅 코드에 대해 재생합니�
 # Diff, known diffs, drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff`는 기록된 모든 케이스를 Ruby 포팅 코드에 대해 재생합니다. 결과는 반드시 **N/N**이어야 합니다.
@@ -38,7 +38,7 @@ ruby-anything diff <repo> <unit-id>
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 원본이 계속 바뀌고 있나요? `drift`는 기록된 모든 유닛 케이스와 HTTP/CLI 케이스로 원본을 다시

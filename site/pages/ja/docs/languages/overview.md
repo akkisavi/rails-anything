@@ -1,6 +1,6 @@
 ---
 title: "言語"
-description: "Ruby Anything が Rails へ移行できる移行元言語。"
+description: "Rails Anything が Rails へ移行できる移行元言語。"
 ---
 
 # 言語
@@ -21,4 +21,4 @@ description: "Ruby Anything が Rails へ移行できる移行元言語。"
 | Rust | [Rust](/ja/docs/languages/rust) |
 | Swift | [Swift](/ja/docs/languages/swift) |
 
-元のアプリに必要なランタイムを確認するには `ruby-anything doctor` を実行します。
+元のアプリに必要なランタイムを確認するには `rails-anything doctor` を実行します。

@@ -6,7 +6,7 @@ description: "Sinh khung Ruby cho một function của bản gốc."
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Unit là các function của bản gốc: quy tắc tính giá, parser, validator, formatter. `bridge`

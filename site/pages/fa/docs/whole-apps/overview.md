@@ -31,5 +31,5 @@ description: "از اپ اصلی تا یک اپ مستقل Rails 8، در حال
 
 پورت یک اپ کامل بیش از یک session طول می‌کشد، پس `rails/port/MAP.md` آن را بین sessionها منتقل می‌کند: هدف،
 فهرستی از ADRها، هر route و unit با وضعیتش (`open`، `claimed`، `done`)، پرسش‌های باز
-و آنچه خارج از دامنه است. `ruby-anything app status <repo> --write` فایل
+و آنچه خارج از دامنه است. `rails-anything app status <repo> --write` فایل
 `rails/port/PORT_MAP.md` را از روی آنچه اندازه‌گیری شده تولید می‌کند.

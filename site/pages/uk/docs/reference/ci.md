@@ -6,10 +6,10 @@ description: "Запускайте gate на кожному pull request за д
 # CI
 
 ```yaml
-- uses: akkisavi/ruby-anything/packages/ruby-anything@master
+- uses: akkisavi/rails-anything/packages/rails-anything@master
   with:
     app: "true"      # also bin/rails test, rubocop, brakeman and the full replay
 ```
 
-Додайте `ruby-anything drift <repo>`, поки оригінал ще розробляється, щоб зміни в ньому
+Додайте `rails-anything drift <repo>`, поки оригінал ще розробляється, щоб зміни в ньому
 проявлялися як кейси з дрейфом.

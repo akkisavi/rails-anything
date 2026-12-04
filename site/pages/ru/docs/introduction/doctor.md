@@ -6,7 +6,7 @@ description: "Проверьте, что установлены Ruby, Rails и �
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor` проверяет Ruby, Rails и рантайм, который нужен каждому исходному языку, и выводит

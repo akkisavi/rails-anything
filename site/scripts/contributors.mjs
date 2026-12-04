@@ -7,7 +7,7 @@ const SKIP = new Set(['claude'])
 
 const out = execFileSync(
   'gh',
-  ['api', '--paginate', 'repos/erkamyaman/ruby-anything/contributors?per_page=100', '-q', '.[] | select(.type == "User") | [.login, .contributions] | @tsv'],
+  ['api', '--paginate', 'repos/erkamyaman/rails-anything/contributors?per_page=100', '-q', '.[] | select(.type == "User") | [.login, .contributions] | @tsv'],
   { encoding: 'utf8' },
 )
 const people = out

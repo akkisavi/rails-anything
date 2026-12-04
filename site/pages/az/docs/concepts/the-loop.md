@@ -6,7 +6,7 @@ description: "Miqrasiya necə irəliləyir: plan, record, front door, port, diff
 # Dövr
 
 Həqiqət mənbəyi orijinal olaraq qalır. Miqrasiya hər hissə üçün eyni addımlardan keçir və
-`ruby-anything go` sizə (və ya agentinizə) növbəti addımın hansı olduğunu deyir.
+`rails-anything go` sizə (və ya agentinizə) növbəti addımın hansı olduğunu deyir.
 
 1. **Plan**: `analyze` dalğalar və qərarlarla birlikdə `rails/port/PLAN.md` faylını yazır.
    Qərarları siz verirsiniz; onlar ADR kimi `rails/port/DECISIONS.md` faylına yazılır.
@@ -23,7 +23,7 @@ Həqiqət mənbəyi orijinal olaraq qalır. Miqrasiya hər hissə üçün eyni a
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 Hər işə salma növbəti mərhələyə keçir və növbəti tapşırığı `rails/port/TASK.md` faylına yazır.

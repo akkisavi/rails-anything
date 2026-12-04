@@ -5,7 +5,7 @@ description: "以 MCP 工具形式提供的迁移步骤。"
 
 # MCP 工具
 
-`ruby-anything mcp` 会运行一个 MCP 服务器，提供与 CLI 相同的步骤：
+`rails-anything mcp` 会运行一个 MCP 服务器，提供与 CLI 相同的步骤：
 
 `status`、`go`、`analyze`、`bridge`、`record`、`diff`、`gate`、`rules`、`app_record`、`app_replay`、`app_front_door`、`app_wire`、`app_status`、`app_lift`、`doctor`。
 

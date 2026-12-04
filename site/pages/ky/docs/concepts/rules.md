@@ -6,8 +6,8 @@ description: "Сиз оңдогон жүрүм-турум кийинки бар�
 # Эрежелер
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 Порттун жүрүм-турумун оңдогонуңузда, агент аны дароо эреже катары кошот. Кийинки ар бир бөлүк код жазуудан мурда эрежелерди окуйт, ошондуктан ошол эле ката кайталанбайт. Эрежелер `rails/port/RULES.md` файлында сакталат.

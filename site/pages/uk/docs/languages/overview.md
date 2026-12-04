@@ -1,6 +1,6 @@
 ---
 title: "Мови"
-description: "Вихідні мови, з яких Ruby Anything мігрує на Rails."
+description: "Вихідні мови, з яких Rails Anything мігрує на Rails."
 ---
 
 # Мови
@@ -21,4 +21,4 @@ description: "Вихідні мови, з яких Ruby Anything мігрує н
 | Rust | [Rust](/uk/docs/languages/rust) |
 | Swift | [Swift](/uk/docs/languages/swift) |
 
-Запустіть `ruby-anything doctor`, щоб перевірити середовище виконання, потрібне вашому оригіналу.
+Запустіть `rails-anything doctor`, щоб перевірити середовище виконання, потрібне вашому оригіналу.

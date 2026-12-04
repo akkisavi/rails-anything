@@ -1,6 +1,6 @@
 ---
 title: "Diller"
-description: "Ruby Anything-iň Rails-e geçirýän çeşme dilleri."
+description: "Rails Anything-iň Rails-e geçirýän çeşme dilleri."
 ---
 
 # Diller
@@ -19,4 +19,4 @@ Dil we framework repository-den kesgitlenýär. Kod geçirilmezden öň agent ş
 | Rust | [Rust](/tk/docs/languages/rust) |
 | Swift | [Swift](/tk/docs/languages/swift) |
 
-Asyl programma üçin zerur runtime'y barlamak üçin `ruby-anything doctor` işlediň.
+Asyl programma üçin zerur runtime'y barlamak üçin `rails-anything doctor` işlediň.

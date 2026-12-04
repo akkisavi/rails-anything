@@ -26,4 +26,4 @@ Məqsəd orijinalın etdiklərini edən müstəqil Rails 8 tətbiqidir (Hotwire,
 
 ## Xəritə
 
-Bütün tətbiqin köçürülməsi bir sessiyadan uzun çəkir, buna görə `rails/port/MAP.md` məlumatı sessiyalar arasında saxlayır: məqsəd, ADR indeksi, vəziyyəti (`open`, `claimed`, `done`) ilə hər marşrut və unit, açıq suallar və əhatədən kənar olanlar. `ruby-anything app status <repo> --write` ölçülən məlumatlardan `rails/port/PORT_MAP.md` yaradır.
+Bütün tətbiqin köçürülməsi bir sessiyadan uzun çəkir, buna görə `rails/port/MAP.md` məlumatı sessiyalar arasında saxlayır: məqsəd, ADR indeksi, vəziyyəti (`open`, `claimed`, `done`) ilə hər marşrut və unit, açıq suallar və əhatədən kənar olanlar. `rails-anything app status <repo> --write` ölçülən məlumatlardan `rails/port/PORT_MAP.md` yaradır.

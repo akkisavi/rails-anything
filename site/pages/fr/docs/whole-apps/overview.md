@@ -40,5 +40,5 @@ chaque étape :
 Le portage d'une application complète dure plus d'une session, donc `rails/port/MAP.md` le fait
 passer d'une session à l'autre : l'objectif, un index des ADR, chaque route et unité avec son état
 (`open`, `claimed`, `done`), les questions ouvertes et ce qui est hors périmètre.
-`ruby-anything app status <repo> --write` génère `rails/port/PORT_MAP.md` à partir de ce qui est
+`rails-anything app status <repo> --write` génère `rails/port/PORT_MAP.md` à partir de ce qui est
 mesuré.

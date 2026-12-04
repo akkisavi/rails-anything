@@ -17,8 +17,8 @@
     "closeMenu": "أغلق القائمة",
     "menu": "القائمة",
     "language": "اللغة",
-    "home": "الصفحة الرئيسية لـ Ruby Anything",
-    "github": "Ruby Anything على GitHub",
+    "home": "الصفحة الرئيسية لـ Rails Anything",
+    "github": "Rails Anything على GitHub",
     "onThisPage": "في هذه الصفحة",
     "editPage": "عدّل هذه الصفحة على GitHub",
     "previous": "السابق",
@@ -63,7 +63,7 @@
       "project": "المشروع"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "ما هو Ruby Anything",
+      "/docs/introduction/what-is-rails-anything": "ما هو Rails Anything",
       "/docs/introduction/quick-start": "البدء السريع",
       "/docs/introduction/install": "التثبيت",
       "/docs/introduction/agents": "إعداد الوكيل",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "انقل تطبيقك إلى Rails.",
     "title2": "وأثبت أنه يتصرف بالطريقة نفسها.",
-    "sub": "يسجّل Ruby Anything ما يفعله تطبيقك، ثم يعيد تشغيل كل طلب واستدعاء مسجَّل على نسخة Rails. وكيلك يكتب كود Ruby، ولا يُشحن شيء حتى تتطابق المخرجات.",
+    "sub": "يسجّل Rails Anything ما يفعله تطبيقك، ثم يعيد تشغيل كل طلب واستدعاء مسجَّل على نسخة Rails. وكيلك يكتب كود Ruby، ولا يُشحن شيء حتى تتطابق المخرجات.",
     "cta": "اقرأ دليل البدء السريع",
     "source": "الكود المصدري على GitHub",
     "discord": "انضم إلى Discord",
@@ -110,7 +110,7 @@
     "verified": "ينتقل مسار {lang} إلى Rails خلف الـ front door. إعادة التشغيل: {count}",
     "tested": "تُسجَّل تطبيقات {lang} عبر HTTP أو CLI.",
     "agentLabel": "أو الصق هذا في وكيل البرمجة لديك",
-    "agentPrompt": "ثبّت Ruby Anything باستخدام npm i -g ruby-anything، ثم شغّل ruby-anything setup. شغّل ruby-anything go -- <command that starts this app> وأكمل النقل حتى ينجح ruby-anything gate --app.",
+    "agentPrompt": "ثبّت Rails Anything باستخدام npm i -g rails-anything، ثم شغّل rails-anything setup. شغّل rails-anything go -- <command that starts this app> وأكمل النقل حتى ينجح rails-anything gate --app.",
     "copy": "نسخ",
     "copied": "تم النسخ"
   },
@@ -140,10 +140,10 @@
     "installTitle": "التثبيت",
     "installDesc": "ثبّت CLI، ثم أضف الـ skill وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline.",
     "installNote": "التسجيل يشغّل الكود الحقيقي للتطبيق الأصلي. اعمل على نسخة، مع قاعدة بيانات للاختبار (`--db-reset \"<command>\"`).",
-    "agentPrompt": "ثبّت Ruby Anything: شغّل `npm install -g ruby-anything`، ثم `ruby-anything setup`.",
+    "agentPrompt": "ثبّت Rails Anything: شغّل `npm install -g rails-anything`، ثم `rails-anything setup`.",
     "agentRestart": "أخبرني متى أعيد تشغيلك.",
     "loopTitle": "كيف يُنجَز النقل",
-    "loopDesc": "يبقى التطبيق الأصلي مصدر الحقيقة. لا يترجم Ruby Anything الكود: بل يسجّل السلوك، ويُبقي التطبيق يعمل خلف front door من Rails، وتحدد الـ gate متى تكتمل كل قطعة.",
+    "loopDesc": "يبقى التطبيق الأصلي مصدر الحقيقة. لا يترجم Rails Anything الكود: بل يسجّل السلوك، ويُبقي التطبيق يعمل خلف front door من Rails، وتحدد الـ gate متى تكتمل كل قطعة.",
     "steps": [
       {
         "title": "التسجيل",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "ما يكشفه التسجيل",
     "demoDesc": "مثال: نسخة أولى منقولة من مسار الدفع نسيت إرسال بريد الإيصال. بدت الصفحة صحيحة، لكن إعادة التشغيل فشلت.",
@@ -225,36 +225,36 @@
       },
       {
         "title": "سجّله لدى وكيلك",
-        "text": "يضيف `ruby-anything setup` الـ skill وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline."
+        "text": "يضيف `rails-anything setup` الـ skill وخادم MCP إلى Claude Code وCodex وCursor وGemini CLI وOpenCode وWindsurf وGitHub Copilot وCline."
       },
       {
         "title": "افحص أدواتك",
-        "text": "يفحص `ruby-anything doctor` كلًّا من Ruby وRails وبيئات التشغيل التي يحتاجها تطبيقك الأصلي."
+        "text": "يفحص `rails-anything doctor` كلًّا من Ruby وRails وبيئات التشغيل التي يحتاجها تطبيقك الأصلي."
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "ينقل",
         "text": "ينقل عملية الترحيل إلى مرحلتها التالية ويكتب المهمة التالية لوكيلك"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "يخطط",
         "text": "المسارات والقوالب والدوال على دفعات، والاعتماديات والقرارات"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "يسجّل",
         "text": "يحفظ ما يجيب به كل طلب، إضافةً إلى الآثار الجانبية"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "يمنع",
         "text": "الاكتمال يعني نجاح gate: تتطابق كل الحالات، وينجح rubocop وbrakeman"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "يشحن",
         "text": "يزيل الـ proxy ويترك تطبيق Rails خالصًا"
       }

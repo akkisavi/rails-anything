@@ -6,8 +6,8 @@ description: "Behavior you corrected, kept by every later piece."
 # Rules
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 When you correct how the port behaves, the agent adds it as a rule right away. Every later piece

@@ -1,13 +1,13 @@
 ---
 title: "پرسش‌های متداول"
-description: "پرسش‌های رایج دربارهٔ Ruby Anything."
+description: "پرسش‌های رایج دربارهٔ Rails Anything."
 ---
 
 # پرسش‌های متداول
 
 ## آیا کد من را ترجمه می‌کند؟
 
-نه. کد Ruby را ایجنت کدنویسی شما می‌نویسد. Ruby Anything رفتار نسخهٔ اصلی را ضبط می‌کند، اپ را
+نه. کد Ruby را ایجنت کدنویسی شما می‌نویسد. Rails Anything رفتار نسخهٔ اصلی را ضبط می‌کند، اپ را
 پشت یک front door در Rails در حال اجرا نگه می‌دارد، و اعلام می‌کند هر تکه کِی یکسان شده است.
 
 ## آیا نسخهٔ اصلی را تغییر می‌دهد؟
@@ -27,5 +27,5 @@ Tailwind و daisyUI. ADRهای شما می‌توانند چیز دیگری ان
 
 ## این ایده از کجا آمد؟
 
-Ruby Anything از [rust-anything](https://github.com/erkamyaman/rust-anything) ساختهٔ
+Rails Anything از [rust-anything](https://github.com/erkamyaman/rust-anything) ساختهٔ
 Erkam Yaman الهام گرفته است، که اپ‌ها را به همین روش به Rust مهاجرت می‌دهد. اگر کدتان را به Rust منتقل می‌کنید، از آن استفاده کنید.

@@ -6,8 +6,8 @@ description: "Поведінка, яку ви виправили, і якої д
 # Правила
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 Коли ви виправляєте поведінку порту, агент одразу додає це як правило. Кожна наступна частина читає

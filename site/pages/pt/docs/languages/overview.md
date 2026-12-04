@@ -1,6 +1,6 @@
 ---
 title: "Linguagens"
-description: "As linguagens de origem que o Ruby Anything migra para Rails."
+description: "As linguagens de origem que o Rails Anything migra para Rails."
 ---
 
 # Linguagens
@@ -21,4 +21,4 @@ fizeram casos gravados divergirem.
 | Rust | [Rust](/pt/docs/languages/rust) |
 | Swift | [Swift](/pt/docs/languages/swift) |
 
-Execute `ruby-anything doctor` para verificar o runtime de que seu original precisa.
+Execute `rails-anything doctor` para verificar o runtime de que seu original precisa.

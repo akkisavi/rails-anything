@@ -6,9 +6,9 @@ description: "Graba lo que responde cada petición HTTP, efectos secundarios inc
 # Grabar y reproducir
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 El comando de arranque lee `PORT` o usa `{port}` (`--port` si es fijo). Las rutas GET sin
@@ -23,7 +23,7 @@ ejecuta dos veces**: los valores que cambian entre ejecuciones se convierten en 
 Un port que se olvida de cobrar la tarjeta o de enviar el recibo tiene que fallar:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -36,7 +36,7 @@ para la app Rails, que también tiene que leerlas.
 ## Apps de CLI
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 Lista las invocaciones en `cli.jsonl` (`{"name", "args": [...], "stdin", "env"}`). Cada una se
@@ -46,8 +46,8 @@ archivos que escribe forman el caso.
 ## Replay
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Las páginas se comparan por su texto visible, así que el markup es nuevo, pero cada encabezado,

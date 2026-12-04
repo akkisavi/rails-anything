@@ -6,9 +6,9 @@ description: "Кошо берилген GitHub Action менен ар бир pul
 # CI
 
 ```yaml
-- uses: akkisavi/ruby-anything/packages/ruby-anything@master
+- uses: akkisavi/rails-anything/packages/rails-anything@master
   with:
     app: "true"      # also bin/rails test, rubocop, brakeman and the full replay
 ```
 
-Түп нуска өнүктүрүлүп жатканда `ruby-anything drift <repo>` кошуңуз, ошондо баштапкы долбоордогу өзгөрүүлөр айырмаланган учурлар катары көрүнөт.
+Түп нуска өнүктүрүлүп жатканда `rails-anything drift <repo>` кошуңуз, ошондо баштапкы долбоордогу өзгөрүүлөр айырмаланган учурлар катары көрүнөт.

@@ -5,7 +5,7 @@ description: "Migratsiya qanday davom etadi: reja, yozuv, front door, port, diff
 
 # Sikl
 
-Asl loyiha ishonchli manba bo'lib qoladi. Migratsiya har bir qism uchun bir xil qadamlardan o'tadi, `ruby-anything go` esa sizga (yoki agentingizga) keyingi qadamni aytadi.
+Asl loyiha ishonchli manba bo'lib qoladi. Migratsiya har bir qism uchun bir xil qadamlardan o'tadi, `rails-anything go` esa sizga (yoki agentingizga) keyingi qadamni aytadi.
 
 1. **Reja**: `analyze` to'lqinlar va qarorlar bilan `rails/port/PLAN.md` yozadi. Siz qarorlarni hal qilasiz; ular `rails/port/DECISIONS.md` fayliga ADR sifatida yoziladi.
 2. **Yozib olish**: `app record` butun ilovaning javoblarini, `record` esa alohida funksiyalarning qaytargan qiymati, xatosi va chop etgan matnini yozadi.
@@ -18,7 +18,7 @@ Asl loyiha ishonchli manba bo'lib qoladi. Migratsiya har bir qism uchun bir xil 
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 Har bir ishga tushirish keyingi bosqichga o'tadi va keyingi vazifani `rails/port/TASK.md` fayliga yozadi. Birinchi ishga tushirish tahlil qiladi va qarorlaringiz uchun to'xtaydi; `go` `DECISIONS.md` faylida kamida bitta ADR bo'lguncha kutadi.

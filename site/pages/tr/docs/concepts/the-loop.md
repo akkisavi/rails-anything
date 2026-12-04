@@ -6,7 +6,7 @@ description: "Bir migration nasıl ilerler: plan, kayıt, front door, port, diff
 # Döngü
 
 Orijinal, doğruluğun tek kaynağı olarak kalır. Bir migration her parça için aynı adımlardan
-geçer ve `ruby-anything go` sana (ya da agent'ına) sıradakinin hangisi olduğunu söyler.
+geçer ve `rails-anything go` sana (ya da agent'ına) sıradakinin hangisi olduğunu söyler.
 
 1. **Plan**: `analyze`, dalgaları ve kararları içeren `rails/port/PLAN.md` dosyasını yazar.
    Kararları sen netleştirirsin; bunlar ADR olarak `rails/port/DECISIONS.md` içine yazılır.
@@ -23,7 +23,7 @@ geçer ve `ruby-anything go` sana (ya da agent'ına) sıradakinin hangisi olduğ
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 Her çalıştırma bir sonraki aşamaya geçer ve sıradaki görevi `rails/port/TASK.md` içine yazar. İlk

@@ -6,7 +6,7 @@ description: "記録したケースを Ruby 移植版に対してリプレイし
 # Diff、既知の差分とドリフト
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` は記録したすべてのケースを Ruby 移植版に対してリプレイします。結果は **N/N** でなければ
@@ -37,7 +37,7 @@ ruby-anything diff <repo> <unit-id>
 ## ドリフト
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 元のアプリが変わり続けている場合は、`drift` が記録済みのすべてのユニットケースと HTTP/CLI ケースで

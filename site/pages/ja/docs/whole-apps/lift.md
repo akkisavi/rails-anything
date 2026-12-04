@@ -8,8 +8,8 @@ description: "フォールバックがなくなったらプロキシを取り除
 フォールバック率が 0 になり、すべてのユニットが `gate` を通過したら、次を実行します。
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 残るのは純粋な Rails アプリです。

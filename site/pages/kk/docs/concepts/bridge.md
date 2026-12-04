@@ -6,7 +6,7 @@ description: "Түпнұсқаның бір функциясына Ruby қаңқ
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Unit-тер — түпнұсқа функциялары: баға ережелері, парсерлер, валидаторлар, пішімдегіштер. `bridge` Ruby қаңқасын `rails/app/services/<module>.rb` ішіне (модуль әдістері немесе күйсіз сервис объектілеріне арналған класс), ал келесі тапсырманы `rails/port/TASK.md` ішіне жазады.

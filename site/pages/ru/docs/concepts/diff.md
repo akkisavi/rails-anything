@@ -6,7 +6,7 @@ description: "Воспроизведите записанные кейсы на 
 # Diff, known diffs и drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` воспроизводит каждый записанный кейс на порте на Ruby. Результат должен быть **N/N**. Команда
@@ -37,7 +37,7 @@ ruby-anything diff <repo> <unit-id>
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 Оригинал продолжает меняться? `drift` заново запускает оригинал на каждом записанном кейсе юнитов и

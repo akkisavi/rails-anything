@@ -1,13 +1,13 @@
 ---
 title: "常见问题"
-description: "关于 Ruby Anything 的常见问题。"
+description: "关于 Rails Anything 的常见问题。"
 ---
 
 # 常见问题
 
 ## 它会翻译我的代码吗？
 
-不会。Ruby 代码由你的编程 Agent 编写。Ruby Anything 录制原应用的行为，让应用在 Rails 前门后面持续运行，并告诉你每个部分何时已经匹配。
+不会。Ruby 代码由你的编程 Agent 编写。Rails Anything 录制原应用的行为，让应用在 Rails 前门后面持续运行，并告诉你每个部分何时已经匹配。
 
 ## 它会修改原应用吗？
 
@@ -23,4 +23,4 @@ description: "关于 Ruby Anything 的常见问题。"
 
 ## 这个想法从何而来？
 
-Ruby Anything 的灵感来自 Erkam Yaman 的 [rust-anything](https://github.com/erkamyaman/rust-anything)，它以同样的方式把应用迁移到 Rust。如果你要把代码迁移到 Rust，就用它。
+Rails Anything 的灵感来自 Erkam Yaman 的 [rust-anything](https://github.com/erkamyaman/rust-anything)，它以同样的方式把应用迁移到 Rust。如果你要把代码迁移到 Rust，就用它。

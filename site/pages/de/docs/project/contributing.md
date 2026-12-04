@@ -1,11 +1,11 @@
 ---
 title: "Mitwirken"
-description: "Wie du zu Ruby Anything beitragen kannst."
+description: "Wie du zu Rails Anything beitragen kannst."
 ---
 
 # Mitwirken
 
-Issues und Pull Requests sind auf [GitHub](https://github.com/akkisavi/ruby-anything) willkommen.
+Issues und Pull Requests sind auf [GitHub](https://github.com/akkisavi/rails-anything) willkommen.
 
 Bevor du einen Pull Request aufmachst:
 

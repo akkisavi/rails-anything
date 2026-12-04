@@ -1,6 +1,6 @@
 ---
 title: "Тилдер"
-description: "Ruby Anything Railsке көчүргөн баштапкы тилдер."
+description: "Rails Anything Railsке көчүргөн баштапкы тилдер."
 ---
 
 # Тилдер
@@ -19,4 +19,4 @@ description: "Ruby Anything Railsке көчүргөн баштапкы тилд
 | Rust | [Rust](/ky/docs/languages/rust) |
 | Swift | [Swift](/ky/docs/languages/swift) |
 
-Түп нускага керектүү аткаруу чөйрөсүн текшерүү үчүн `ruby-anything doctor` иштетиңиз.
+Түп нускага керектүү аткаруу чөйрөсүн текшерүү үчүн `rails-anything doctor` иштетиңиз.

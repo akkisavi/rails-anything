@@ -1,13 +1,13 @@
 ---
 title: "Câu hỏi thường gặp"
-description: "Những câu hỏi thường gặp về Ruby Anything."
+description: "Những câu hỏi thường gặp về Rails Anything."
 ---
 
 # Câu hỏi thường gặp
 
 ## Nó có dịch code của tôi không?
 
-Không. Coding agent của bạn viết code Ruby. Ruby Anything ghi lại hành vi của bản gốc, giữ
+Không. Coding agent của bạn viết code Ruby. Rails Anything ghi lại hành vi của bản gốc, giữ
 ứng dụng chạy phía sau một front door Rails, và cho biết khi nào từng phần khớp.
 
 ## Nó có thay đổi bản gốc không?
@@ -27,5 +27,5 @@ Tailwind và daisyUI. Các ADR của bạn có thể chọn khác.
 
 ## Ý tưởng này đến từ đâu?
 
-Ruby Anything lấy cảm hứng từ [rust-anything](https://github.com/erkamyaman/rust-anything) của
+Rails Anything lấy cảm hứng từ [rust-anything](https://github.com/erkamyaman/rust-anything) của
 Erkam Yaman, công cụ chuyển ứng dụng sang Rust theo cùng cách. Nếu bạn đang chuyển code sang Rust, hãy dùng nó.

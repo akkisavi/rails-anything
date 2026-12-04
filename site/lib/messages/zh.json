@@ -17,8 +17,8 @@
     "closeMenu": "关闭菜单",
     "menu": "菜单",
     "language": "语言",
-    "home": "Ruby Anything 首页",
-    "github": "GitHub 上的 Ruby Anything",
+    "home": "Rails Anything 首页",
+    "github": "GitHub 上的 Rails Anything",
     "onThisPage": "本页内容",
     "editPage": "在 GitHub 上编辑此页",
     "previous": "上一页",
@@ -63,7 +63,7 @@
       "project": "项目"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "什么是 Ruby Anything",
+      "/docs/introduction/what-is-rails-anything": "什么是 Rails Anything",
       "/docs/introduction/quick-start": "快速开始",
       "/docs/introduction/install": "安装",
       "/docs/introduction/agents": "配置你的 Agent",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "把你的应用迁移到 Rails。",
     "title2": "并证明行为完全一致。",
-    "sub": "Ruby Anything 录制你的应用的行为，然后针对 Rails 移植版回放每一个录制的请求和调用。Ruby 代码由你的 Agent 编写。在输出完全一致之前，什么都不会上线。",
+    "sub": "Rails Anything 录制你的应用的行为，然后针对 Rails 移植版回放每一个录制的请求和调用。Ruby 代码由你的 Agent 编写。在输出完全一致之前，什么都不会上线。",
     "cta": "阅读快速开始",
     "source": "GitHub 源码",
     "discord": "加入 Discord",
@@ -110,7 +110,7 @@
     "verified": "{lang} 路由在前门后面迁移到 Rails。回放：{count}",
     "tested": "{lang} 应用通过 HTTP 或 CLI 进行录制。",
     "agentLabel": "或者把这段粘贴到你的编程 Agent 中",
-    "agentPrompt": "使用 npm i -g ruby-anything 安装 Ruby Anything，然后运行 ruby-anything setup。运行 ruby-anything go -- <启动此应用的命令>，并持续完成移植，直到 ruby-anything gate --app 通过。",
+    "agentPrompt": "使用 npm i -g rails-anything 安装 Rails Anything，然后运行 rails-anything setup。运行 rails-anything go -- <启动此应用的命令>，并持续完成移植，直到 rails-anything gate --app 通过。",
     "copy": "复制",
     "copied": "已复制"
   },
@@ -124,10 +124,10 @@
     "installTitle": "安装",
     "installDesc": "安装 CLI，然后把 skill 和 MCP 服务器添加到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 和 Cline。",
     "installNote": "录制会运行原应用的真实代码。请在副本上操作，并使用测试数据库（`--db-reset \"<command>\"`）。",
-    "agentPrompt": "安装 Ruby Anything：运行 `npm install -g ruby-anything`，然后运行 `ruby-anything setup`。",
+    "agentPrompt": "安装 Rails Anything：运行 `npm install -g rails-anything`，然后运行 `rails-anything setup`。",
     "agentRestart": "需要重启你的时候告诉我。",
     "loopTitle": "移植是怎样完成的",
-    "loopDesc": "原应用始终是唯一的事实来源。Ruby Anything 不翻译代码：它录制行为，让应用在 Rails 前门后面持续运行，并由 gate 判定每个部分何时完成。",
+    "loopDesc": "原应用始终是唯一的事实来源。Rails Anything 不翻译代码：它录制行为，让应用在 Rails 前门后面持续运行，并由 gate 判定每个部分何时完成。",
     "steps": [
       {
         "title": "录制",
@@ -159,10 +159,10 @@
       ["回放保持 100%", "回退率降到零", "代理移除，只留下纯 Rails"]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "录制能发现什么",
     "demoDesc": "举个例子：结账路由的第一版移植忘了发送收据邮件。页面看起来没问题，但回放失败了。",
@@ -183,15 +183,15 @@
     "ctaDocs": "阅读文档",
     "installSteps": [
       { "title": "安装 CLI", "text": "从 npm 安装一个包即可。" },
-      { "title": "注册到你的 Agent", "text": "`ruby-anything setup` 会把 skill 和 MCP 服务器添加到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 和 Cline。" },
-      { "title": "检查工具链", "text": "`ruby-anything doctor` 会检查 Ruby、Rails 以及原应用所需的运行时。" }
+      { "title": "注册到你的 Agent", "text": "`rails-anything setup` 会把 skill 和 MCP 服务器添加到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 和 Cline。" },
+      { "title": "检查工具链", "text": "`rails-anything doctor` 会检查 Ruby、Rails 以及原应用所需的运行时。" }
     ],
     "commands": [
-      { "cmd": "ruby-anything go", "tag": "移植", "text": "把迁移推进到下一阶段，并为你的 Agent 写好下一个任务" },
-      { "cmd": "ruby-anything analyze", "tag": "规划", "text": "路由、模板、按批次划分的函数、依赖和决策" },
-      { "cmd": "ruby-anything app record", "tag": "录制", "text": "保存每个请求的响应，以及副作用" },
-      { "cmd": "ruby-anything gate", "tag": "把关", "text": "gate 通过才算完成：每个用例都匹配，rubocop 和 brakeman 都通过" },
-      { "cmd": "ruby-anything app lift", "tag": "上线", "text": "移除代理，留下一个纯 Rails 应用" }
+      { "cmd": "rails-anything go", "tag": "移植", "text": "把迁移推进到下一阶段，并为你的 Agent 写好下一个任务" },
+      { "cmd": "rails-anything analyze", "tag": "规划", "text": "路由、模板、按批次划分的函数、依赖和决策" },
+      { "cmd": "rails-anything app record", "tag": "录制", "text": "保存每个请求的响应，以及副作用" },
+      { "cmd": "rails-anything gate", "tag": "把关", "text": "gate 通过才算完成：每个用例都匹配，rubocop 和 brakeman 都通过" },
+      { "cmd": "rails-anything app lift", "tag": "上线", "text": "移除代理，留下一个纯 Rails 应用" }
     ]
   }
 }

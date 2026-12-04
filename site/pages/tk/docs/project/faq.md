@@ -1,13 +1,13 @@
 ---
 title: "Soraglar we jogaplar"
-description: "Ruby Anything barada ýygy berilýän soraglar."
+description: "Rails Anything barada ýygy berilýän soraglar."
 ---
 
 # Soraglar we jogaplar
 
 ## Kodumy terjime edýärmi?
 
-Ýok. Ruby koduny siziň kod ýazýan agentiňiz ýazýar. Ruby Anything asyl programmanyň özüni alyp barşyny ýazga alýar, programmany Rails front door-yň aňyrsynda işledýär we her bölegiň haçan gabat gelýändigini aýdýar.
+Ýok. Ruby koduny siziň kod ýazýan agentiňiz ýazýar. Rails Anything asyl programmanyň özüni alyp barşyny ýazga alýar, programmany Rails front door-yň aňyrsynda işledýär we her bölegiň haçan gabat gelýändigini aýdýar.
 
 ## Asyl programmany üýtgedýärmi?
 
@@ -23,4 +23,4 @@ Bular adaty maksat stekidir: Turbo we Stimulus bilen serwerde render edilen HTML
 
 ## Pikir nireden geldi?
 
-Ruby Anything Erkam Yaman-yň [rust-anything](https://github.com/erkamyaman/rust-anything) taslamasyndan ylham aldy; ol programmalary şol bir usulda Rust-a geçirýär. Kody Rust-a geçirýän bolsaňyz, ony ulanyň.
+Rails Anything Erkam Yaman-yň [rust-anything](https://github.com/erkamyaman/rust-anything) taslamasyndan ylham aldy; ol programmalary şol bir usulda Rust-a geçirýär. Kody Rust-a geçirýän bolsaňyz, ony ulanyň.

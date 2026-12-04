@@ -6,8 +6,8 @@ description: "आपका सुधारा हुआ behavior, जिसे �
 # Rules
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 जब आप port के behavior में कोई सुधार करते हैं, तो agent उसे तुरंत एक rule के रूप में जोड़ देता है। आगे का हर हिस्सा

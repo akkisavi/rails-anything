@@ -8,8 +8,8 @@ description: "जब कुछ भी fall back न करे तो proxy ह�
 जब fallback rate 0 हो और हर unit `gate` pass करे:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 जो बचता है, वह एक शुद्ध Rails app है।

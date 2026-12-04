@@ -31,5 +31,5 @@ còn bản gốc chỉ được giữ lại để tham chiếu. Ứng dụng lu�
 
 Một bản port cả ứng dụng kéo dài hơn một phiên làm việc, nên `rails/port/MAP.md` mang nó qua các phiên: mục
 tiêu, danh mục các ADR, mọi route và unit kèm trạng thái (`open`, `claimed`, `done`), các câu hỏi
-còn mở và những gì nằm ngoài phạm vi. `ruby-anything app status <repo> --write` sinh ra
+còn mở và những gì nằm ngoài phạm vi. `rails-anything app status <repo> --write` sinh ra
 `rails/port/PORT_MAP.md` từ những gì đo được.

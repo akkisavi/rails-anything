@@ -6,7 +6,7 @@ description: "أعد تشغيل الحالات المسجَّلة على نسخ�
 # Diff والفروق المعروفة والانحراف
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 يعيد `diff` تشغيل كل حالة مسجَّلة على نسخة Ruby المنقولة. يجب أن تكون النتيجة **N/N**. يجمّع
@@ -37,7 +37,7 @@ ruby-anything diff <repo> <unit-id>
 ## الانحراف
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 هل يستمر التطبيق الأصلي في التغيّر؟ يعيد `drift` تشغيل الأصل على كل حالة وحدة مسجَّلة وكل حالة

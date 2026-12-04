@@ -1,6 +1,6 @@
 ---
 title: "Тілдер"
-description: "Ruby Anything Rails-ке көшіретін бастапқы тілдер."
+description: "Rails Anything Rails-ке көшіретін бастапқы тілдер."
 ---
 
 # Тілдер
@@ -19,4 +19,4 @@ description: "Ruby Anything Rails-ке көшіретін бастапқы ті�
 | Rust | [Rust](/kk/docs/languages/rust) |
 | Swift | [Swift](/kk/docs/languages/swift) |
 
-Түпнұсқаға қажет орындау ортасын тексеру үшін `ruby-anything doctor` іске қосыңыз.
+Түпнұсқаға қажет орындау ортасын тексеру үшін `rails-anything doctor` іске қосыңыз.

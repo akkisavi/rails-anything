@@ -1,6 +1,6 @@
-export const SITE_NAME = 'Ruby Anything'
-export const SITE_ORIGIN = 'https://ruby-anything.vercel.app'
-export const REPO = 'akkisavi/ruby-anything'
+export const SITE_NAME = 'Rails Anything'
+export const SITE_ORIGIN = 'https://rails-anything.vercel.app'
+export const REPO = 'akkisavi/rails-anything'
 export const REPO_URL = `https://github.com/${REPO}`
 export const EDIT_BASE = `${REPO_URL}/edit/main`
 export const TAGLINE = 'Migrate your app to Rails. Keep it working the whole way.'

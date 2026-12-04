@@ -1,6 +1,6 @@
 ---
 title: "Diller"
-description: "Ruby Anything'in Rails'e taşıdığı kaynak diller."
+description: "Rails Anything'in Rails'e taşıdığı kaynak diller."
 ---
 
 # Diller
@@ -21,4 +21,4 @@ rehberini okur: dilin yapılarının Ruby'ye nasıl eşlendiğini ve kaydedilen 
 | Rust | [Rust](/tr/docs/languages/rust) |
 | Swift | [Swift](/tr/docs/languages/swift) |
 
-Orijinalinin ihtiyaç duyduğu runtime'ı kontrol etmek için `ruby-anything doctor` çalıştır.
+Orijinalinin ihtiyaç duyduğu runtime'ı kontrol etmek için `rails-anything doctor` çalıştır.

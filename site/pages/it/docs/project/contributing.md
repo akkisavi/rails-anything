@@ -1,11 +1,11 @@
 ---
 title: "Contribuire"
-description: "Come contribuire a Ruby Anything."
+description: "Come contribuire a Rails Anything."
 ---
 
 # Contribuire
 
-Issue e pull request sono benvenute su [GitHub](https://github.com/akkisavi/ruby-anything).
+Issue e pull request sono benvenute su [GitHub](https://github.com/akkisavi/rails-anything).
 
 Prima di aprire una pull request:
 

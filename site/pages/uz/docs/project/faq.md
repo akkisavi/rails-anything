@@ -1,13 +1,13 @@
 ---
 title: "Ko'p so'raladigan savollar"
-description: "Ruby Anything haqida ko'p so'raladigan savollar."
+description: "Rails Anything haqida ko'p so'raladigan savollar."
 ---
 
 # Ko'p so'raladigan savollar
 
 ## Kodimni tarjima qiladimi?
 
-Yo'q. Ruby kodini sizning dasturlash agentingiz yozadi. Ruby Anything asl ilovaning xatti-harakatini yozib oladi, ilovani Rails front door ortida ishlatib turadi va har bir qism qachon mos kelishini aytadi.
+Yo'q. Ruby kodini sizning dasturlash agentingiz yozadi. Rails Anything asl ilovaning xatti-harakatini yozib oladi, ilovani Rails front door ortida ishlatib turadi va har bir qism qachon mos kelishini aytadi.
 
 ## Asl loyihani o'zgartiradimi?
 
@@ -23,4 +23,4 @@ Ular standart maqsad stekidir: Turbo va Stimulus yordamida serverda render qilin
 
 ## G'oya qayerdan kelgan?
 
-Ruby Anything Erkam Yaman yaratgan [rust-anything](https://github.com/erkamyaman/rust-anything) loyihasidan ilhomlangan; u ilovalarni xuddi shu usulda Rust'ga ko'chiradi. Kodni Rust'ga o'tkazayotgan bo'lsangiz, undan foydalaning.
+Rails Anything Erkam Yaman yaratgan [rust-anything](https://github.com/erkamyaman/rust-anything) loyihasidan ilhomlangan; u ilovalarni xuddi shu usulda Rust'ga ko'chiradi. Kodni Rust'ga o'tkazayotgan bo'lsangiz, undan foydalaning.

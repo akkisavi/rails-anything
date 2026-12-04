@@ -8,8 +8,8 @@ description: "더 이상 원본으로 넘어가는 요청이 없으면 프록시
 fallback rate가 0이고 모든 유닛이 `gate`를 통과하면 다음을 실행합니다.
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 남는 것은 순수한 Rails 앱입니다.

@@ -5,7 +5,7 @@ description: "خطوات عملية الترحيل على شكل أدوات MCP.
 
 # أدوات MCP
 
-يشغّل `ruby-anything mcp` خادم MCP يحتوي على الخطوات نفسها الموجودة في CLI:
+يشغّل `rails-anything mcp` خادم MCP يحتوي على الخطوات نفسها الموجودة في CLI:
 
 `status`، `go`، `analyze`، `bridge`، `record`، `diff`، `gate`، `rules`، `app_record`، `app_replay`،
 `app_front_door`، `app_wire`، `app_status`، `app_lift`، `doctor`.

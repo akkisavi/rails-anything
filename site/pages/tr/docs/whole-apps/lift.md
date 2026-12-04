@@ -8,8 +8,8 @@ description: "Hiçbir şey fallback yapmadığında proxy'yi kaldır, ardından 
 Fallback oranı 0 olduğunda ve her birim `gate`'ten geçtiğinde:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 Geriye saf bir Rails uygulaması kalır.

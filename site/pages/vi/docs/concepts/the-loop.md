@@ -6,7 +6,7 @@ description: "Một migration diễn ra thế nào: plan, record, front door, po
 # Vòng lặp
 
 Bản gốc luôn là nguồn chuẩn. Một migration đi qua cùng các bước cho mọi
-phần, và `ruby-anything go` cho bạn (hoặc agent của bạn) biết bước nào là tiếp theo.
+phần, và `rails-anything go` cho bạn (hoặc agent của bạn) biết bước nào là tiếp theo.
 
 1. **Plan**: `analyze` viết `rails/port/PLAN.md` gồm các đợt và các quyết định. Bạn chốt
    các quyết định; chúng được ghi vào `rails/port/DECISIONS.md` dưới dạng ADR.
@@ -23,7 +23,7 @@ phần, và `ruby-anything go` cho bạn (hoặc agent của bạn) biết bư�
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 Mỗi lần chạy sẽ chuyển sang giai đoạn tiếp theo và ghi task kế tiếp vào `rails/port/TASK.md`. Lần chạy đầu tiên

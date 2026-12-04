@@ -6,9 +6,9 @@ description: "Һәр HTTP соравының җавабын, ян тәэсирл
 # Яздыру һәм кабат уйнау
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 Башлау командасы `PORT` үзгәрүчесен укый яки `{port}` куллана (порт тотрыклы булса `--port`). Параметрсыз GET маршрутлары кодтан табыла; калганы `inputs.jsonl` файлыннан килә (һәр юлда `{"name", "method", "path", "headers", "body"}`).
@@ -20,7 +20,7 @@ ruby-anything app replay <repo> --original     # the original must pass its own 
 Картадан түләү алуны яки чек җибәрүне оныткан күчермә тикшерүдән үтмәскә тиеш:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -30,7 +30,7 @@ ruby-anything app record <repo> --http --inputs ... \
 ## CLI кушымталары
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 Чакыруларны `cli.jsonl` эчендә санап чыгыгыз (`{"name", "args": [...], "stdin", "env"}`). Һәркайсы репозиторийның вакытлы күчермәсендә ике тапкыр эшли; чыгу коды, stdout, stderr һәм язылган файллар очракны тәшкил итә.
@@ -38,8 +38,8 @@ ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl --
 ## Кабат уйнау
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Битләр күренгән текст буенча чагыштырыла, шуңа markup яңа булса да, һәр башлык, тамга, бәя һәм буш халәт сакланырга тиеш. JSON төгәл туры килергә тиеш.

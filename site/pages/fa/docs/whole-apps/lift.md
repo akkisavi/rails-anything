@@ -8,8 +8,8 @@ description: "حذف پروکسی وقتی دیگر هیچ چیز fallback نم�
 وقتی نرخ fallback صفر باشد و همهٔ unitها از `gate` عبور کنند:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 آنچه باقی می‌ماند یک اپ خالص Rails است.

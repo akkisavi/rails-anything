@@ -6,7 +6,7 @@ description: "移行の進み方: 計画、記録、フロントドア、移植�
 # ループ
 
 元のアプリが常に正解の基準です。移行はどの部分でも同じステップをたどり、次にどれを行うかは
-`ruby-anything go` があなた (またはエージェント) に伝えます。
+`rails-anything go` があなた (またはエージェント) に伝えます。
 
 1. **計画**: `analyze` がウェーブと決定事項を含む `rails/port/PLAN.md` を書き出します。あなたが
    決定事項を決めると、それが ADR として `rails/port/DECISIONS.md` に書き込まれます。
@@ -23,7 +23,7 @@ description: "移行の進み方: 計画、記録、フロントドア、移植�
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 実行するたびに次の段階へ進み、次のタスクを `rails/port/TASK.md` に書き出します。最初の実行では分析を

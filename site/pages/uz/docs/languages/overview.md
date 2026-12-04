@@ -1,6 +1,6 @@
 ---
 title: "Tillar"
-description: "Ruby Anything Rails'ga ko'chiradigan manba tillari."
+description: "Rails Anything Rails'ga ko'chiradigan manba tillari."
 ---
 
 # Tillar
@@ -19,4 +19,4 @@ Til va framework repository'dan aniqlanadi. Kodni ko'chirishdan oldin agent shu 
 | Rust | [Rust](/uz/docs/languages/rust) |
 | Swift | [Swift](/uz/docs/languages/swift) |
 
-Asl ilova talab qiladigan runtime'ni tekshirish uchun `ruby-anything doctor` buyrug'ini ishga tushiring.
+Asl ilova talab qiladigan runtime'ni tekshirish uchun `rails-anything doctor` buyrug'ini ishga tushiring.

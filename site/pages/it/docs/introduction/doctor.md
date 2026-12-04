@@ -6,7 +6,7 @@ description: "Controlla che Ruby, Rails e i runtime di cui ha bisogno l'original
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor` controlla Ruby, Rails e il runtime di cui ha bisogno ogni linguaggio di origine, e stampa

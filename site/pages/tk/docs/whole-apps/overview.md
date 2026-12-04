@@ -26,4 +26,4 @@ Maksat: asyl programmanyň edýän zadyny ýerine ýetirýän özbaşdak Rails 8
 
 ## Karta
 
-Tutuş programmany geçirmek bir sessiýadan uzak dowam edýär, şonuň üçin `rails/port/MAP.md` ony sessiýalar arasynda saklaýar: maksat, ADR indeksi, ýagdaýy (`open`, `claimed`, `done`) bilen her route we unit, açyk soraglar hem-de çäkden daşardaky zatlar. `ruby-anything app status <repo> --write` ölçenen maglumatlardan `rails/port/PORT_MAP.md` döredýär.
+Tutuş programmany geçirmek bir sessiýadan uzak dowam edýär, şonuň üçin `rails/port/MAP.md` ony sessiýalar arasynda saklaýar: maksat, ADR indeksi, ýagdaýy (`open`, `claimed`, `done`) bilen her route we unit, açyk soraglar hem-de çäkden daşardaky zatlar. `rails-anything app status <repo> --write` ölçenen maglumatlardan `rails/port/PORT_MAP.md` döredýär.

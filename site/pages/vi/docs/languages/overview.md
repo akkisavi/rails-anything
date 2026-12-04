@@ -1,6 +1,6 @@
 ---
 title: "Ngôn ngữ"
-description: "Các ngôn ngữ nguồn mà Ruby Anything chuyển sang Rails."
+description: "Các ngôn ngữ nguồn mà Rails Anything chuyển sang Rails."
 ---
 
 # Ngôn ngữ
@@ -19,4 +19,4 @@ Ngôn ngữ và framework được nhận diện từ repository. Trước khi c
 | Rust | [Rust](/vi/docs/languages/rust) |
 | Swift | [Swift](/vi/docs/languages/swift) |
 
-Chạy `ruby-anything doctor` để kiểm tra runtime mà bản gốc cần.
+Chạy `rails-anything doctor` để kiểm tra runtime mà bản gốc cần.

@@ -17,8 +17,8 @@
     "closeMenu": "Menüyü kapat",
     "menu": "Menü",
     "language": "Dil",
-    "home": "Ruby Anything ana sayfa",
-    "github": "GitHub'da Ruby Anything",
+    "home": "Rails Anything ana sayfa",
+    "github": "GitHub'da Rails Anything",
     "onThisPage": "Bu sayfada",
     "editPage": "Bu sayfayı GitHub'da düzenle",
     "previous": "Önceki",
@@ -63,7 +63,7 @@
       "project": "Proje"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Ruby Anything nedir",
+      "/docs/introduction/what-is-rails-anything": "Rails Anything nedir",
       "/docs/introduction/quick-start": "Hızlı başlangıç",
       "/docs/introduction/install": "Kurulum",
       "/docs/introduction/agents": "Agent'ını kur",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Uygulamanı Rails'e taşı.",
     "title2": "Aynı davrandığını kanıtla.",
-    "sub": "Ruby Anything uygulamanın ne yaptığını kaydeder, ardından kaydedilen her isteği ve çağrıyı Rails port'una karşı yeniden oynatır. Ruby kodunu agent'ın yazar. Çıktılar eşleşmeden hiçbir şey yayına çıkmaz.",
+    "sub": "Rails Anything uygulamanın ne yaptığını kaydeder, ardından kaydedilen her isteği ve çağrıyı Rails port'una karşı yeniden oynatır. Ruby kodunu agent'ın yazar. Çıktılar eşleşmeden hiçbir şey yayına çıkmaz.",
     "cta": "Hızlı başlangıcı oku",
     "source": "GitHub'da kaynak kod",
     "discord": "Discord'a katıl",
@@ -110,7 +110,7 @@
     "verified": "{lang} route'u front door'un arkasında Rails'e taşınır. Replay: {count}",
     "tested": "{lang} uygulamaları HTTP veya CLI üzerinden kaydedilir.",
     "agentLabel": "Ya da bunu kodlama agent'ına yapıştır",
-    "agentPrompt": "Ruby Anything'i npm i -g ruby-anything ile kur, ardından ruby-anything setup komutunu çalıştır. ruby-anything go -- <bu uygulamayı başlatan komut> komutunu çalıştır ve ruby-anything gate --app geçene kadar port'u tamamla.",
+    "agentPrompt": "Rails Anything'i npm i -g rails-anything ile kur, ardından rails-anything setup komutunu çalıştır. rails-anything go -- <bu uygulamayı başlatan komut> komutunu çalıştır ve rails-anything gate --app geçene kadar port'u tamamla.",
     "copy": "Kopyala",
     "copied": "Kopyalandı"
   },
@@ -124,10 +124,10 @@
     "installTitle": "Kurulum",
     "installDesc": "CLI'ı kur, ardından skill'i ve MCP sunucusunu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot ve Cline'a ekle.",
     "installNote": "Kayıt, orijinalin gerçek kodunu çalıştırır. Bir kopya üzerinde, test veritabanıyla çalış (`--db-reset \"<command>\"`).",
-    "agentPrompt": "Ruby Anything'i kur: `npm install -g ruby-anything` komutunu, ardından `ruby-anything setup` komutunu çalıştır.",
+    "agentPrompt": "Rails Anything'i kur: `npm install -g rails-anything` komutunu, ardından `rails-anything setup` komutunu çalıştır.",
     "agentRestart": "Seni ne zaman yeniden başlatmam gerektiğini söyle.",
     "loopTitle": "Bir port nasıl tamamlanır",
-    "loopDesc": "Orijinal, doğruluğun tek kaynağı olarak kalır. Ruby Anything kodu çevirmez: davranışı kaydeder, uygulamayı bir Rails front door'unun arkasında çalışır halde tutar ve her parçanın ne zaman bittiğini bir gate söyler.",
+    "loopDesc": "Orijinal, doğruluğun tek kaynağı olarak kalır. Rails Anything kodu çevirmez: davranışı kaydeder, uygulamayı bir Rails front door'unun arkasında çalışır halde tutar ve her parçanın ne zaman bittiğini bir gate söyler.",
     "steps": [
       {
         "title": "Kaydet",
@@ -159,10 +159,10 @@
       ["Replay %100'de kalır", "Fallback oranı sıfıra iner", "Proxy kalkar; geriye saf Rails kalır"]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Kayıt neleri yakalar",
     "demoDesc": "Bir örnek: bir checkout route'unun ilk port'u makbuz e-postasını göndermeyi unuttu. Sayfa doğru görünüyordu ama replay başarısız oldu.",
@@ -183,15 +183,15 @@
     "ctaDocs": "Dokümantasyonu oku",
     "installSteps": [
       { "title": "CLI'ı kur", "text": "npm'den tek bir paket." },
-      { "title": "Agent'ına kaydet", "text": "`ruby-anything setup` skill'i ve MCP sunucusunu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot ve Cline'a ekler." },
-      { "title": "Toolchain'ini kontrol et", "text": "`ruby-anything doctor` Ruby'yi, Rails'i ve orijinalinin ihtiyaç duyduğu runtime'ları kontrol eder." }
+      { "title": "Agent'ına kaydet", "text": "`rails-anything setup` skill'i ve MCP sunucusunu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot ve Cline'a ekler." },
+      { "title": "Toolchain'ini kontrol et", "text": "`rails-anything doctor` Ruby'yi, Rails'i ve orijinalinin ihtiyaç duyduğu runtime'ları kontrol eder." }
     ],
     "commands": [
-      { "cmd": "ruby-anything go", "tag": "Port eder", "text": "Migration'ı bir sonraki aşamasına taşır ve agent'ın için sıradaki görevi yazar" },
-      { "cmd": "ruby-anything analyze", "tag": "Planlar", "text": "Route'lar, template'ler, dalgalar halinde fonksiyonlar, bağımlılıklar ve kararlar" },
-      { "cmd": "ruby-anything app record", "tag": "Kaydeder", "text": "Her isteğin verdiği yanıtı ve yan etkileri kaydeder" },
-      { "cmd": "ruby-anything gate", "tag": "Engeller", "text": "Bitti demek gate'in geçmesi demektir: tüm vakalar eşleşir, rubocop ve brakeman geçer" },
-      { "cmd": "ruby-anything app lift", "tag": "Yayına alır", "text": "Proxy'yi kaldırır ve geriye saf bir Rails uygulaması bırakır" }
+      { "cmd": "rails-anything go", "tag": "Port eder", "text": "Migration'ı bir sonraki aşamasına taşır ve agent'ın için sıradaki görevi yazar" },
+      { "cmd": "rails-anything analyze", "tag": "Planlar", "text": "Route'lar, template'ler, dalgalar halinde fonksiyonlar, bağımlılıklar ve kararlar" },
+      { "cmd": "rails-anything app record", "tag": "Kaydeder", "text": "Her isteğin verdiği yanıtı ve yan etkileri kaydeder" },
+      { "cmd": "rails-anything gate", "tag": "Engeller", "text": "Bitti demek gate'in geçmesi demektir: tüm vakalar eşleşir, rubocop ve brakeman geçer" },
+      { "cmd": "rails-anything app lift", "tag": "Yayına alır", "text": "Proxy'yi kaldırır ve geriye saf bir Rails uygulaması bırakır" }
     ]
   }
 }

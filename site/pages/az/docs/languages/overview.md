@@ -1,6 +1,6 @@
 ---
 title: "Dillər"
-description: "Ruby Anything-in Rails-ə köçürdüyü mənbə dilləri."
+description: "Rails Anything-in Rails-ə köçürdüyü mənbə dilləri."
 ---
 
 # Dillər
@@ -19,4 +19,4 @@ Dil və framework repozitoriyadan müəyyən edilir. Hər hansı kodu köçürm�
 | Rust | [Rust](/az/docs/languages/rust) |
 | Swift | [Swift](/az/docs/languages/swift) |
 
-Orijinalın tələb etdiyi işləmə mühitini yoxlamaq üçün `ruby-anything doctor` işlədin.
+Orijinalın tələb etdiyi işləmə mühitini yoxlamaq üçün `rails-anything doctor` işlədin.

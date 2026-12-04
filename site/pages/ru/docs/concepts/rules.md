@@ -6,8 +6,8 @@ description: "Поведение, которое вы исправили, сох
 # Правила
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 Когда вы исправляете поведение порта, агент сразу добавляет это исправление как правило. Каждая

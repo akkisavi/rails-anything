@@ -6,7 +6,7 @@ description: "Genera el esqueleto en Ruby de una función del original."
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Las unidades son las funciones del original: reglas de precios, parsers, validadores, formateadores.

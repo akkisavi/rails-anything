@@ -6,10 +6,10 @@ description: "錄下原版函式的回傳值、拋出的例外與輸出。"
 # Record
 
 ```sh
-ruby-anything record <repo> <unit-id>                         # generated edge cases
-ruby-anything record <repo> <unit-id> --inputs real.jsonl     # {"fn": name, "args": [...]} per line
-ruby-anything record <repo> <unit-id> --from-tests -- pytest  # or: npx jest, npx vitest run, node --test
-ruby-anything record <repo> <unit-id> --pin-clock             # time and dates read 2026-01-01T00:00:00Z
+rails-anything record <repo> <unit-id>                         # generated edge cases
+rails-anything record <repo> <unit-id> --inputs real.jsonl     # {"fn": name, "args": [...]} per line
+rails-anything record <repo> <unit-id> --from-tests -- pytest  # or: npx jest, npx vitest run, node --test
+rails-anything record <repo> <unit-id> --pin-clock             # time and dates read 2026-01-01T00:00:00Z
 ```
 
 `record` 會用產生的輸入與給定的輸入執行原版，並把每次呼叫的回傳值、拋出的例外與輸出存到 `rails/port/cases/*.jsonl`。這些案例就是移植版必須符合的規格。

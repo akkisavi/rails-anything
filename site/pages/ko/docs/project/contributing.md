@@ -1,11 +1,11 @@
 ---
 title: "기여하기"
-description: "Ruby Anything에 기여하는 방법."
+description: "Rails Anything에 기여하는 방법."
 ---
 
 # 기여하기
 
-[GitHub](https://github.com/akkisavi/ruby-anything)에서 이슈와 pull request를 환영합니다.
+[GitHub](https://github.com/akkisavi/rails-anything)에서 이슈와 pull request를 환영합니다.
 
 pull request를 열기 전에 다음을 확인하세요.
 

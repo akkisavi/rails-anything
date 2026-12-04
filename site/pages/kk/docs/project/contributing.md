@@ -1,11 +1,11 @@
 ---
 title: "Үлес қосу"
-description: "Ruby Anything жобасына қалай үлес қосуға болады."
+description: "Rails Anything жобасына қалай үлес қосуға болады."
 ---
 
 # Үлес қосу
 
-[GitHub](https://github.com/akkisavi/ruby-anything) арқылы мәселелер мен pull request жіберуге болады.
+[GitHub](https://github.com/akkisavi/rails-anything) арқылы мәселелер мен pull request жіберуге болады.
 
 Pull request ашпас бұрын:
 

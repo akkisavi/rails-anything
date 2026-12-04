@@ -6,7 +6,7 @@ description: "Spiele die aufgezeichneten Fälle gegen den Ruby-Port ab."
 # Diff, Known Diffs und Drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` spielt jeden aufgezeichneten Fall gegen den Ruby-Port ab. Das Ergebnis muss **N/N** sein.
@@ -38,7 +38,7 @@ des Users.
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 Das Original ändert sich weiter? `drift` führt das Original erneut für jeden aufgezeichneten

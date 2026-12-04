@@ -1,11 +1,11 @@
 ---
 title: "Katkıda bulunma"
-description: "Ruby Anything'e nasıl katkıda bulunulur."
+description: "Rails Anything'e nasıl katkıda bulunulur."
 ---
 
 # Katkıda bulunma
 
-Issue'lar ve pull request'ler [GitHub](https://github.com/akkisavi/ruby-anything)'da memnuniyetle
+Issue'lar ve pull request'ler [GitHub](https://github.com/akkisavi/rails-anything)'da memnuniyetle
 karşılanır.
 
 Bir pull request açmadan önce:

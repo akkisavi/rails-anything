@@ -6,7 +6,7 @@ description: "Buat kerangka Ruby untuk satu fungsi dari aplikasi asli."
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Unit adalah fungsi-fungsi aplikasi asli: aturan harga, parser, validator, formatter. `bridge`

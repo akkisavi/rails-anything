@@ -6,10 +6,10 @@ description: "شغّل الـ gate على كل pull request باستخدام Git
 # CI
 
 ```yaml
-- uses: akkisavi/ruby-anything/packages/ruby-anything@master
+- uses: akkisavi/rails-anything/packages/rails-anything@master
   with:
     app: "true"      # also bin/rails test, rubocop, brakeman and the full replay
 ```
 
-أضف `ruby-anything drift <repo>` ما دام الأصل قيد التطوير، لكي تظهر التغييرات في المصدر
+أضف `rails-anything drift <repo>` ما دام الأصل قيد التطوير، لكي تظهر التغييرات في المصدر
 على شكل حالات منحرفة.

@@ -1,20 +1,20 @@
 ---
 title: "Gurnamak"
-description: "ruby-anything CLI-ni npm arkaly gurnaň."
+description: "rails-anything CLI-ni npm arkaly gurnaň."
 ---
 
 # Gurnamak
 
 ```sh
-npm install -g ruby-anything
+npm install -g rails-anything
 ```
 
-Bu `ruby-anything` buýrugyny gurnaýar: CLI, MCP serweri (`ruby-anything mcp`) we agent skill'i.
+Bu `rails-anything` buýrugyny gurnaýar: CLI, MCP serweri (`rails-anything mcp`) we agent skill'i.
 
 ## Talaplar
 
 - CLI-ni işletmek üçin **Node.js**.
-- Port üçin **Ruby we Rails 8** (7.2 hem işleýär). `ruby-anything doctor` ikisini hem barlaýar.
+- Port üçin **Ruby we Rails 8** (7.2 hem işleýär). `rails-anything doctor` ikisini hem barlaýar.
 - **Asyl programmanyň öz runtime'y**: Python, Node, Go, JDK, .NET, PHP, Rust ýa-da Swift — programmaňyzyň işlemegi üçin haýsysy gerek bolsa, sebäbi ýazga almak ony işledýär.
 
 Soň ony agentleriňizde bellige alyň: [Agentiňizi sazlaň](/tk/docs/introduction/agents).

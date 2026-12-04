@@ -6,8 +6,8 @@ description: "Сез төзәткән һәм киләсе һәр өлештә с
 # Кагыйдәләр
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 Күчермәнең тәртибен төзәткәндә агент аны шунда ук кагыйдә итеп өсти. Киләсе һәр өлеш код язганчы кагыйдәләрне укый, шуңа бер үк хата ике тапкыр ясалмый. Кагыйдәләр `rails/port/RULES.md` эчендә саклана.

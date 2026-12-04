@@ -6,7 +6,7 @@ description: "Bagaimana migrasi berjalan: plan, record, front door, port, diff, 
 # Loop
 
 Aplikasi asli tetap menjadi sumber kebenaran. Migrasi melewati langkah-langkah yang sama untuk
-setiap bagian, dan `ruby-anything go` memberi tahu Anda (atau agent Anda) langkah mana yang
+setiap bagian, dan `rails-anything go` memberi tahu Anda (atau agent Anda) langkah mana yang
 berikutnya.
 
 1. **Plan**: `analyze` menulis `rails/port/PLAN.md` berisi wave dan keputusan. Anda menetapkan
@@ -24,7 +24,7 @@ berikutnya.
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 Setiap kali dijalankan, migrasi maju ke tahap berikutnya dan task berikutnya ditulis ke

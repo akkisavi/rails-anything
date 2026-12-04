@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rails-anything": {
+      "command": "rails-anything",
+      "args": ["mcp"]
+    }
+  }
+}

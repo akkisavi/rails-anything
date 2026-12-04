@@ -6,9 +6,9 @@ description: "完了とは gate を通過することです。"
 # Gate
 
 ```sh
-ruby-anything gate <repo> <unit-id>       # one unit
-ruby-anything gate <repo> --all           # every bridged unit
-ruby-anything gate <repo> --app           # the whole app: units, bin/rails test, rubocop, brakeman, replay
+rails-anything gate <repo> <unit-id>       # one unit
+rails-anything gate <repo> --all           # every bridged unit
+rails-anything gate <repo> --app           # the whole app: units, bin/rails test, rubocop, brakeman, replay
 ```
 
 ## ユニットの gate がチェックすること

@@ -6,7 +6,7 @@ description: "针对 Ruby 移植版回放录制的用例。"
 # Diff、已知差异和漂移
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` 会针对 Ruby 移植版回放每一个录制的用例，结果必须是 **N/N**。它会对不匹配项进行分组，并指出每一项最先出现差异的位置。不匹配就是行为差异：要修的是移植代码，绝不是录制结果。
@@ -28,7 +28,7 @@ ruby-anything diff <repo> <unit-id>
 ## 漂移
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 原应用还在不断变化？`drift` 会在每个录制的单元用例和 HTTP/CLI 用例上重新运行原应用，列出现在响应不同的部分，以及没有任何用例录制到的路由。对每个发生漂移的单元，重新 `record`，然后运行 `diff`：新出现的不匹配项就是上游的变化。

@@ -5,7 +5,7 @@ description: "Көшіру қадамдары MCP құралдары ретін�
 
 # MCP құралдары
 
-`ruby-anything mcp` CLI-дегі қадамдары бар MCP серверін іске қосады:
+`rails-anything mcp` CLI-дегі қадамдары бар MCP серверін іске қосады:
 
 `status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.

@@ -17,8 +17,8 @@
     "closeMenu": "關閉選單",
     "menu": "選單",
     "language": "語言",
-    "home": "Ruby Anything 首頁",
-    "github": "GitHub 上的 Ruby Anything",
+    "home": "Rails Anything 首頁",
+    "github": "GitHub 上的 Rails Anything",
     "onThisPage": "本頁內容",
     "editPage": "在 GitHub 上編輯此頁",
     "previous": "上一頁",
@@ -63,7 +63,7 @@
       "project": "專案"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "什麼是 Ruby Anything",
+      "/docs/introduction/what-is-rails-anything": "什麼是 Rails Anything",
       "/docs/introduction/quick-start": "快速入門",
       "/docs/introduction/install": "安裝",
       "/docs/introduction/agents": "設定你的代理",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "把你的應用程式遷移到 Rails。",
     "title2": "並證明行為完全一致。",
-    "sub": "Ruby Anything 會錄下你的應用程式做了什麼，再把每個錄下的請求與呼叫對 Rails 移植版重播。Ruby 程式碼由你的代理撰寫，輸出全部一致之前，什麼都不會上線。",
+    "sub": "Rails Anything 會錄下你的應用程式做了什麼，再把每個錄下的請求與呼叫對 Rails 移植版重播。Ruby 程式碼由你的代理撰寫，輸出全部一致之前，什麼都不會上線。",
     "cta": "閱讀快速入門",
     "source": "GitHub 原始碼",
     "discord": "加入 Discord",
@@ -110,7 +110,7 @@
     "verified": "{lang} 路由在 front door 後方移到 Rails。重播：{count}",
     "tested": "{lang} 應用程式透過 HTTP 或 CLI 錄製。",
     "agentLabel": "或把這段貼給你的程式設計代理",
-    "agentPrompt": "用 npm i -g ruby-anything 安裝 Ruby Anything，然後執行 ruby-anything setup。執行 ruby-anything go -- <啟動此應用程式的指令>，並持續完成移植，直到 ruby-anything gate --app 通過為止。",
+    "agentPrompt": "用 npm i -g rails-anything 安裝 Rails Anything，然後執行 rails-anything setup。執行 rails-anything go -- <啟動此應用程式的指令>，並持續完成移植，直到 rails-anything gate --app 通過為止。",
     "copy": "複製",
     "copied": "已複製"
   },
@@ -140,10 +140,10 @@
     "installTitle": "安裝",
     "installDesc": "安裝 CLI，再把 skill 與 MCP 伺服器加到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 與 Cline。",
     "installNote": "錄製時會執行原版的真實程式碼。請在副本上操作，並使用測試資料庫（`--db-reset \"<command>\"`）。",
-    "agentPrompt": "安裝 Ruby Anything：執行 `npm install -g ruby-anything`，然後執行 `ruby-anything setup`。",
+    "agentPrompt": "安裝 Rails Anything：執行 `npm install -g rails-anything`，然後執行 `rails-anything setup`。",
     "agentRestart": "需要重新啟動你時請告訴我。",
     "loopTitle": "移植是怎麼完成的",
-    "loopDesc": "原版始終是唯一的標準答案。Ruby Anything 不翻譯程式碼：它錄下行為，讓應用程式在 Rails front door 後方持續運作，並由 gate 判斷每個部分何時完成。",
+    "loopDesc": "原版始終是唯一的標準答案。Rails Anything 不翻譯程式碼：它錄下行為，讓應用程式在 Rails front door 後方持續運作，並由 gate 判斷每個部分何時完成。",
     "steps": [
       {
         "title": "錄製",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "錄製能抓到什麼",
     "demoDesc": "舉個例子：結帳路由的第一版移植忘了寄出收據電子郵件。頁面看起來沒問題，但重播失敗了。",
@@ -225,36 +225,36 @@
       },
       {
         "title": "註冊到你的代理",
-        "text": "`ruby-anything setup` 會把 skill 與 MCP 伺服器加到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 與 Cline。"
+        "text": "`rails-anything setup` 會把 skill 與 MCP 伺服器加到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Windsurf、GitHub Copilot 與 Cline。"
       },
       {
         "title": "檢查你的工具鏈",
-        "text": "`ruby-anything doctor` 會檢查 Ruby、Rails 以及原版需要的執行環境。"
+        "text": "`rails-anything doctor` 會檢查 Ruby、Rails 以及原版需要的執行環境。"
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "移植",
         "text": "把遷移推進到下一個階段，並為你的代理寫好下一個任務"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "規劃",
         "text": "路由、模板、依波次排列的函式、相依套件與決策"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "錄製",
         "text": "儲存每個請求的回應，以及副作用"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "把關",
         "text": "完成的定義是 gate 通過：每個案例一致，rubocop 與 brakeman 通過"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "上線",
         "text": "移除代理，只留下純 Rails 應用程式"
       }

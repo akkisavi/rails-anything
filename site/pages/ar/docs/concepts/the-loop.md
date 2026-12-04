@@ -6,7 +6,7 @@ description: "كيف تتقدم عملية الترحيل: التخطيط، وا
 # الحلقة
 
 يبقى التطبيق الأصلي مصدر الحقيقة. تمر عملية الترحيل بالخطوات نفسها لكل قطعة، ويخبرك
-`ruby-anything go` (أو يخبر وكيلك) بالخطوة التالية.
+`rails-anything go` (أو يخبر وكيلك) بالخطوة التالية.
 
 1. **التخطيط**: يكتب `analyze` الملف `rails/port/PLAN.md` متضمنًا الدفعات والقرارات. أنت تحسم
    القرارات؛ وتُكتب في `rails/port/DECISIONS.md` على شكل ADRs.
@@ -23,7 +23,7 @@ description: "كيف تتقدم عملية الترحيل: التخطيط، وا
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 كل تشغيل ينتقل إلى المرحلة التالية ويكتب المهمة التالية في `rails/port/TASK.md`. التشغيل الأول

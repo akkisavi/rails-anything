@@ -6,8 +6,8 @@ description: "رفتاری که اصلاح کرده‌اید و همهٔ تکه�
 # قواعد
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 وقتی رفتار پورت را اصلاح می‌کنید، ایجنت بلافاصله آن را به‌صورت یک قاعده اضافه می‌کند. هر تکهٔ بعدی

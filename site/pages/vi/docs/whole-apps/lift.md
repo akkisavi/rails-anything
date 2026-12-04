@@ -8,8 +8,8 @@ description: "Gỡ bỏ proxy khi không còn gì fallback, rồi cut-over."
 Khi tỷ lệ fallback bằng 0 và mọi unit đều pass `gate`:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 Thứ còn lại là một ứng dụng Rails thuần.

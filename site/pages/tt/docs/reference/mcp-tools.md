@@ -5,7 +5,7 @@ description: "Күчерү адымнары MCP кораллары булара�
 
 # MCP кораллары
 
-`ruby-anything mcp` CLI белән бер үк адымнары булган MCP серверын эшләтә:
+`rails-anything mcp` CLI белән бер үк адымнары булган MCP серверын эшләтә:
 
 `status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.

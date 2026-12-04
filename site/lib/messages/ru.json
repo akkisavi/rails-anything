@@ -17,8 +17,8 @@
     "closeMenu": "Закрыть меню",
     "menu": "Меню",
     "language": "Язык",
-    "home": "Главная Ruby Anything",
-    "github": "Ruby Anything на GitHub",
+    "home": "Главная Rails Anything",
+    "github": "Rails Anything на GitHub",
     "onThisPage": "На этой странице",
     "editPage": "Редактировать страницу на GitHub",
     "previous": "Назад",
@@ -63,7 +63,7 @@
       "project": "Проект"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Что такое Ruby Anything",
+      "/docs/introduction/what-is-rails-anything": "Что такое Rails Anything",
       "/docs/introduction/quick-start": "Быстрый старт",
       "/docs/introduction/install": "Установка",
       "/docs/introduction/agents": "Настройка агента",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Переведите приложение на Rails.",
     "title2": "Докажите, что оно работает так же.",
-    "sub": "Ruby Anything записывает, что делает ваше приложение, а затем воспроизводит каждый записанный запрос и вызов на Rails-порте. Код на Ruby пишет ваш агент. Ничего не уходит в релиз, пока результаты не совпадут.",
+    "sub": "Rails Anything записывает, что делает ваше приложение, а затем воспроизводит каждый записанный запрос и вызов на Rails-порте. Код на Ruby пишет ваш агент. Ничего не уходит в релиз, пока результаты не совпадут.",
     "cta": "Читать быстрый старт",
     "source": "Исходный код на GitHub",
     "discord": "Присоединиться к Discord",
@@ -110,7 +110,7 @@
     "verified": "Маршрут на {lang} переходит в Rails за front door. Воспроизведение: {count}",
     "tested": "Приложения на {lang} записываются через HTTP или CLI.",
     "agentLabel": "Или вставьте это в своего агента для кодинга",
-    "agentPrompt": "Установи Ruby Anything командой npm i -g ruby-anything, затем выполни ruby-anything setup. Запусти ruby-anything go -- <command that starts this app> и доведи портирование до конца, пока ruby-anything gate --app не пройдёт.",
+    "agentPrompt": "Установи Rails Anything командой npm i -g rails-anything, затем выполни rails-anything setup. Запусти rails-anything go -- <command that starts this app> и доведи портирование до конца, пока rails-anything gate --app не пройдёт.",
     "copy": "Копировать",
     "copied": "Скопировано"
   },
@@ -140,10 +140,10 @@
     "installTitle": "Установка",
     "installDesc": "Установите CLI, затем добавьте скилл и MCP-сервер в Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot и Cline.",
     "installNote": "Запись выполняет настоящий код оригинала. Работайте с копией и тестовой базой данных (`--db-reset \"<command>\"`).",
-    "agentPrompt": "Установи Ruby Anything: выполни `npm install -g ruby-anything`, затем `ruby-anything setup`.",
+    "agentPrompt": "Установи Rails Anything: выполни `npm install -g rails-anything`, затем `rails-anything setup`.",
     "agentRestart": "Скажи, когда тебя перезапустить.",
     "loopTitle": "Как проходит портирование",
-    "loopDesc": "Оригинал остаётся источником истины. Ruby Anything не переводит код: он записывает поведение, держит приложение рабочим за Rails front door, а gate говорит, когда каждая часть готова.",
+    "loopDesc": "Оригинал остаётся источником истины. Rails Anything не переводит код: он записывает поведение, держит приложение рабочим за Rails front door, а gate говорит, когда каждая часть готова.",
     "steps": [
       {
         "title": "Запись",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Что ловит запись",
     "demoDesc": "Пример: в первой версии порта маршрута checkout забыли отправить письмо с чеком. Страница выглядела правильно, а воспроизведение упало.",
@@ -225,36 +225,36 @@
       },
       {
         "title": "Подключите его к агенту",
-        "text": "`ruby-anything setup` добавляет скилл и MCP-сервер в Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot и Cline."
+        "text": "`rails-anything setup` добавляет скилл и MCP-сервер в Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot и Cline."
       },
       {
         "title": "Проверьте тулчейн",
-        "text": "`ruby-anything doctor` проверяет Ruby, Rails и рантаймы, нужные оригиналу."
+        "text": "`rails-anything doctor` проверяет Ruby, Rails и рантаймы, нужные оригиналу."
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "Портирует",
         "text": "Переводит миграцию на следующий этап и пишет следующую задачу для агента"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "Планирует",
         "text": "Маршруты, шаблоны, функции по волнам, зависимости и решения"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "Записывает",
         "text": "Сохраняет, что отвечает каждый запрос, плюс побочные эффекты"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "Блокирует",
         "text": "Готово — значит gate пройден: все кейсы совпадают, rubocop и brakeman проходят"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "Выпускает",
         "text": "Убирает прокси и оставляет чистое Rails-приложение"
       }

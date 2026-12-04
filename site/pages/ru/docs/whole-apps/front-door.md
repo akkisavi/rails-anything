@@ -6,12 +6,12 @@ description: "Поставьте Rails перед оригиналом и пер
 # Front door и wire
 
 ```sh
-ruby-anything app front-door <repo>    # rails new + Tailwind + importmap + daisyUI + proxy
-ruby-anything app replay <repo>        # through Rails: must match 100% before any route moves
+rails-anything app front-door <repo>    # rails new + Tailwind + importmap + daisyUI + proxy
+rails-anything app replay <repo>        # through Rails: must match 100% before any route moves
 ```
 
 `front-door` создаёт Rails-приложение в `rails/`, добавляет daisyUI и устанавливает небольшой Rack middleware,
-который проксирует в оригинал (`RUBY_ANYTHING_ORIGINAL_URL`) каждый запрос, которым Rails не владеет.
+который проксирует в оригинал (`RAILS_ANYTHING_ORIGINAL_URL`) каждый запрос, которым Rails не владеет.
 
 **Доля fallback** — это доля записанных кейсов, на которые всё ещё отвечает оригинал. Она может
 только уменьшаться.
@@ -19,11 +19,11 @@ ruby-anything app replay <repo>        # through Rails: must match 100% before a
 ## Подключение маршрута
 
 ```sh
-ruby-anything app wire <repo> <unit> --route "GET /products/:id"
+rails-anything app wire <repo> <unit> --route "GET /products/:id"
 ```
 
 Один маршрут на метод и путь (`ANY /admin/*` для префикса). У каждого подключённого маршрута есть
-аварийный выключатель: `RUBY_ANYTHING_UNIT_<NAME>=original` возвращает его в оригинал.
+аварийный выключатель: `RAILS_ANYTHING_UNIT_<NAME>=original` возвращает его в оригинал.
 
 Для каждого маршрута: портируйте юниты, которые он вызывает, модель на той же таблице, действие
 контроллера с тем же путём, параметрами, кодами статуса, редиректами и структурой JSON, затем
@@ -37,5 +37,5 @@ Front door для CLI — это `rails/bin/<name>`: команда, подкл�
 ## Статус
 
 ```sh
-ruby-anything app status <repo>     # fallback rate, wired routes, units done
+rails-anything app status <repo>     # fallback rate, wired routes, units done
 ```

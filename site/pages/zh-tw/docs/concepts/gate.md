@@ -6,9 +6,9 @@ description: "完成的定義就是 gate 通過。"
 # Gate
 
 ```sh
-ruby-anything gate <repo> <unit-id>       # one unit
-ruby-anything gate <repo> --all           # every bridged unit
-ruby-anything gate <repo> --app           # the whole app: units, bin/rails test, rubocop, brakeman, replay
+rails-anything gate <repo> <unit-id>       # one unit
+rails-anything gate <repo> --all           # every bridged unit
+rails-anything gate <repo> --app           # the whole app: units, bin/rails test, rubocop, brakeman, replay
 ```
 
 ## 單元 gate 會檢查什麼

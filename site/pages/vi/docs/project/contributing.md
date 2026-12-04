@@ -1,11 +1,11 @@
 ---
 title: "Đóng góp"
-description: "Cách đóng góp cho Ruby Anything."
+description: "Cách đóng góp cho Rails Anything."
 ---
 
 # Đóng góp
 
-Chúng tôi luôn hoan nghênh issue và pull request trên [GitHub](https://github.com/akkisavi/ruby-anything).
+Chúng tôi luôn hoan nghênh issue và pull request trên [GitHub](https://github.com/akkisavi/rails-anything).
 
 Trước khi mở pull request:
 

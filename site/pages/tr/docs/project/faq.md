@@ -1,13 +1,13 @@
 ---
 title: "SSS"
-description: "Ruby Anything hakkında sık sorulan sorular."
+description: "Rails Anything hakkında sık sorulan sorular."
 ---
 
 # SSS
 
 ## Kodumu çeviriyor mu?
 
-Hayır. Ruby kodunu kodlama agent'ın yazar. Ruby Anything orijinalin davranışını kaydeder,
+Hayır. Ruby kodunu kodlama agent'ın yazar. Rails Anything orijinalin davranışını kaydeder,
 uygulamayı bir Rails front door'unun arkasında çalışır halde tutar ve her parçanın ne zaman
 eşleştiğini söyler.
 
@@ -28,6 +28,6 @@ daisyUI ile stillendirilmiş HTML. ADR'lerin farklı bir seçim yapabilir.
 
 ## Fikir nereden çıktı?
 
-Ruby Anything, Erkam Yaman'ın uygulamaları aynı yöntemle Rust'a taşıyan
+Rails Anything, Erkam Yaman'ın uygulamaları aynı yöntemle Rust'a taşıyan
 [rust-anything](https://github.com/erkamyaman/rust-anything) projesinden ilham alır. Kodunu
 Rust'a taşıyorsan onu kullan.

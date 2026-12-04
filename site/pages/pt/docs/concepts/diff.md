@@ -6,7 +6,7 @@ description: "Reproduza os casos gravados contra o port em Ruby."
 # Diff, known diffs e drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 O `diff` reproduz cada caso gravado contra o port em Ruby. O resultado precisa ser **N/N**. Ele agrupa
@@ -37,7 +37,7 @@ em uma alteração separada depois que o `gate` passar, registrando cada caso qu
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 O original continua mudando? O `drift` executa de novo o original em cada caso de unidade gravado e em

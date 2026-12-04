@@ -5,7 +5,7 @@ description: "I passi di una migrazione come tool MCP."
 
 # Tool MCP
 
-`ruby-anything mcp` avvia un server MCP con gli stessi passi della CLI:
+`rails-anything mcp` avvia un server MCP con gli stessi passi della CLI:
 
 `status`, `go`, `analyze`, `bridge`, `record`, `diff`, `gate`, `rules`, `app_record`, `app_replay`,
 `app_front_door`, `app_wire`, `app_status`, `app_lift`, `doctor`.

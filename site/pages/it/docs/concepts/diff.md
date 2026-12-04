@@ -6,7 +6,7 @@ description: "Riesegui i casi registrati sul port Ruby."
 # Diff, known diff e drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` riesegue ogni caso registrato sul port Ruby. Il risultato deve essere **N/N**. Raggruppa le
@@ -37,7 +37,7 @@ modifica separata dopo che `gate` è passato, con ogni caso che cambia in `rails
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 L'originale continua a cambiare? `drift` riesegue l'originale su ogni caso di unità registrato e su

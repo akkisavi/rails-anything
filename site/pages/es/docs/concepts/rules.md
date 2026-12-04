@@ -6,8 +6,8 @@ description: "El comportamiento que corregiste, respetado por todas las piezas p
 # Rules
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 Cuando corriges cómo se comporta el port, el agente lo añade como regla al momento. Cada pieza

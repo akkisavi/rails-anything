@@ -6,7 +6,7 @@ description: "Rejouez les cas enregistrés contre le portage Ruby."
 # Diff, différences connues et dérive
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` rejoue chaque cas enregistré contre le portage Ruby. Le résultat doit être **N/N**. Il
@@ -38,7 +38,7 @@ l'utilisateur.
 ## Dérive
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 L'original continue d'évoluer ? `drift` réexécute l'original sur chaque cas d'unité et chaque cas

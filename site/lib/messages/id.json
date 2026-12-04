@@ -17,8 +17,8 @@
     "closeMenu": "Tutup menu",
     "menu": "Menu",
     "language": "Bahasa",
-    "home": "Beranda Ruby Anything",
-    "github": "Ruby Anything di GitHub",
+    "home": "Beranda Rails Anything",
+    "github": "Rails Anything di GitHub",
     "onThisPage": "Di halaman ini",
     "editPage": "Edit halaman ini di GitHub",
     "previous": "Sebelumnya",
@@ -63,7 +63,7 @@
       "project": "Proyek"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Apa itu Ruby Anything",
+      "/docs/introduction/what-is-rails-anything": "Apa itu Rails Anything",
       "/docs/introduction/quick-start": "Mulai cepat",
       "/docs/introduction/install": "Instalasi",
       "/docs/introduction/agents": "Menyiapkan agen",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Migrasikan aplikasimu ke Rails.",
     "title2": "Buktikan perilakunya tetap sama.",
-    "sub": "Ruby Anything merekam perilaku aplikasimu, lalu memutar ulang setiap permintaan dan panggilan terhadap port Rails. Agenmu menulis Ruby. Tidak ada yang dirilis sebelum keluarannya cocok.",
+    "sub": "Rails Anything merekam perilaku aplikasimu, lalu memutar ulang setiap permintaan dan panggilan terhadap port Rails. Agenmu menulis Ruby. Tidak ada yang dirilis sebelum keluarannya cocok.",
     "cta": "Baca mulai cepat",
     "source": "Kode sumber di GitHub",
     "discord": "Bergabung di Discord",
@@ -110,7 +110,7 @@
     "verified": "Rute {lang} pindah ke Rails di belakang front door. Replay: {count}",
     "tested": "Aplikasi {lang} direkam melalui HTTP atau CLI.",
     "agentLabel": "Atau tempel ini ke agen coding-mu",
-    "agentPrompt": "Instal Ruby Anything dengan npm i -g ruby-anything, lalu jalankan ruby-anything setup. Jalankan ruby-anything go -- <perintah untuk menjalankan aplikasi ini> dan selesaikan port hingga ruby-anything gate --app lulus.",
+    "agentPrompt": "Instal Rails Anything dengan npm i -g rails-anything, lalu jalankan rails-anything setup. Jalankan rails-anything go -- <perintah untuk menjalankan aplikasi ini> dan selesaikan port hingga rails-anything gate --app lulus.",
     "copy": "Salin",
     "copied": "Tersalin"
   },
@@ -140,10 +140,10 @@
     "installTitle": "Instal",
     "installDesc": "Instal CLI, lalu tambahkan skill dan server MCP ke Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot dan Cline.",
     "installNote": "Perekaman menjalankan kode asli yang sebenarnya. Gunakan salinan dengan database pengujian (`--db-reset \"<command>\"`).",
-    "agentPrompt": "Instal Ruby Anything: jalankan `npm install -g ruby-anything`, lalu `ruby-anything setup`.",
+    "agentPrompt": "Instal Rails Anything: jalankan `npm install -g rails-anything`, lalu `rails-anything setup`.",
     "agentRestart": "Beri tahu aku kapan harus memulai ulang kamu.",
     "loopTitle": "Bagaimana sebuah port dibuat",
-    "loopDesc": "Aplikasi asli tetap menjadi sumber kebenaran. Ruby Anything tidak menerjemahkan kode: ia merekam perilaku, menjaga aplikasi tetap berjalan di belakang front door Rails, dan gate menentukan kapan setiap bagian selesai.",
+    "loopDesc": "Aplikasi asli tetap menjadi sumber kebenaran. Rails Anything tidak menerjemahkan kode: ia merekam perilaku, menjaga aplikasi tetap berjalan di belakang front door Rails, dan gate menentukan kapan setiap bagian selesai.",
     "steps": [
       {
         "title": "Rekam",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Apa yang ditangkap rekaman",
     "demoDesc": "Contoh: port pertama rute checkout lupa mengirim email tanda terima. Halaman tampak benar, tetapi replay gagal.",
@@ -225,36 +225,36 @@
       },
       {
         "title": "Daftarkan ke agenmu",
-        "text": "`ruby-anything setup` menambahkan skill dan server MCP ke Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot dan Cline."
+        "text": "`rails-anything setup` menambahkan skill dan server MCP ke Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot dan Cline."
       },
       {
         "title": "Periksa toolchain",
-        "text": "`ruby-anything doctor` memeriksa Ruby, Rails dan runtime yang dibutuhkan aplikasi asli."
+        "text": "`rails-anything doctor` memeriksa Ruby, Rails dan runtime yang dibutuhkan aplikasi asli."
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "Port",
         "text": "Memajukan migrasi ke tahap berikutnya dan menulis tugas berikutnya untuk agenmu"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "Rencana",
         "text": "Rute, template, fungsi dalam gelombang, dependensi dan keputusan"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "Rekam",
         "text": "Menyimpan respons setiap permintaan beserta efek samping"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "Blokir",
         "text": "Selesai berarti gate lulus: semua kasus cocok, rubocop dan brakeman lulus"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "Rilis",
         "text": "Menghapus proxy dan menyisakan aplikasi Rails murni"
       }

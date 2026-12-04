@@ -6,7 +6,7 @@ description: "Erzeuge das Ruby-Gerüst für eine Funktion des Originals."
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Units sind die Funktionen des Originals: Preisregeln, Parser, Validatoren, Formatter. `bridge`

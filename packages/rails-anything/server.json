@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.akkisavi/rails-anything",
+  "title": "Rails Anything",
+  "description": "Migrate any app to Ruby on Rails one piece at a time, checked against the original's behavior.",
+  "websiteUrl": "https://rails-anything.vercel.app",
+  "repository": {
+    "url": "https://github.com/akkisavi/rails-anything",
+    "source": "github",
+    "subfolder": "packages/rails-anything"
+  },
+  "version": "0.2.3",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "rails-anything",
+      "version": "0.2.3",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }]
+    }
+  ]
+}

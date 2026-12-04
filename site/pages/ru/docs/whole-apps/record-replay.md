@@ -6,9 +6,9 @@ description: "Запишите, что отвечает каждый HTTP-зап
 # Запись и воспроизведение
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 Команда запуска читает `PORT` или использует `{port}` (`--port`, если порт фиксирован). GET-маршруты
@@ -23,7 +23,7 @@ ruby-anything app replay <repo> --original     # the original must pass its own 
 Порт, который забыл списать деньги с карты или отправить чек, должен падать:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -36,7 +36,7 @@ Rails-приложения, и оно тоже должно их читать.
 ## CLI-приложения
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 Перечислите вызовы в `cli.jsonl` (`{"name", "args": [...], "stdin", "env"}`). Каждый выполняется дважды
@@ -45,8 +45,8 @@ ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl --
 ## Воспроизведение
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Страницы сравниваются по видимому тексту, поэтому разметка новая, но каждый заголовок, подпись, цена и

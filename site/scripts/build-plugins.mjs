@@ -25,7 +25,7 @@ export function faviconPlugin() {
     })
   }
   return {
-    name: 'ruby-anything-favicon',
+    name: 'rails-anything-favicon',
     configureServer: serve,
     configurePreviewServer: serve,
     writeBundle(options) {
@@ -52,7 +52,7 @@ function searchEntries(locale = 'en') {
 
 export function searchIndexPlugin() {
   return {
-    name: 'ruby-anything-search-index',
+    name: 'rails-anything-search-index',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const m = /^\/search-index\.([a-z-]+)\.json$/.exec(req.url?.split('?')[0] ?? '')
@@ -115,7 +115,7 @@ export async function renderOg({ title, eyebrow, home = false }) {
   const url = h(
     'div',
     { alignSelf: 'flex-start', fontSize: 26, fontWeight: 500, backgroundColor: '#ffffff', border: '2px solid #111111', borderRadius: '12px', padding: '8px 16px' },
-    'ruby-anything.vercel.app',
+    'rails-anything.vercel.app',
   )
   const tree = home
     ? h(
@@ -155,7 +155,7 @@ export async function renderOg({ title, eyebrow, home = false }) {
 
 export function ogImagePlugin(groupOf) {
   return {
-    name: 'ruby-anything-og-images',
+    name: 'rails-anything-og-images',
     apply: 'build',
     async writeBundle(options) {
       if (!isClientDir(this, options)) return
@@ -175,7 +175,7 @@ export function ogImagePlugin(groupOf) {
 
 export function notFoundPlugin() {
   return {
-    name: 'ruby-anything-404',
+    name: 'rails-anything-404',
     apply: 'build',
     writeBundle(options) {
       if (!isClientDir(this, options)) return
@@ -187,7 +187,7 @@ export function notFoundPlugin() {
   }
 }
 
-const SITE = 'https://ruby-anything.vercel.app'
+const SITE = 'https://rails-anything.vercel.app'
 
 export function llmsFull(order = []) {
   const rank = new Map(order.map((path, i) => [path, i]))
@@ -204,12 +204,12 @@ export function llmsFull(order = []) {
       .trim()
     return `<!-- ${SITE}${p.route} -->\n\n${body}`
   })
-  return `# Ruby Anything: full documentation\n\n> Every page of ${SITE}/docs in one file. The short index is ${SITE}/llms.txt.\n\n${parts.join('\n\n---\n\n')}\n`
+  return `# Rails Anything: full documentation\n\n> Every page of ${SITE}/docs in one file. The short index is ${SITE}/llms.txt.\n\n${parts.join('\n\n---\n\n')}\n`
 }
 
 export function llmsFullPlugin(order) {
   return {
-    name: 'ruby-anything-llms-full',
+    name: 'rails-anything-llms-full',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         if (req.url?.split('?')[0] !== '/llms-full.txt') return next()

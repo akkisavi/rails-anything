@@ -1,6 +1,6 @@
 ---
 title: "語言"
-description: "Ruby Anything 能遷移到 Rails 的來源語言。"
+description: "Rails Anything 能遷移到 Rails 的來源語言。"
 ---
 
 # 語言
@@ -19,4 +19,4 @@ description: "Ruby Anything 能遷移到 Rails 的來源語言。"
 | Rust | [Rust](/zh-tw/docs/languages/rust) |
 | Swift | [Swift](/zh-tw/docs/languages/swift) |
 
-執行 `ruby-anything doctor` 來檢查原版需要的執行環境。
+執行 `rails-anything doctor` 來檢查原版需要的執行環境。

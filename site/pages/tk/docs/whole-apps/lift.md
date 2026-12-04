@@ -8,8 +8,8 @@ description: "Hiç zat asyl programma gaýdyp gelmänsoň proksini aýryň we ge
 Asyl programma gaýdyş paýy 0 bolup, ähli unit'ler `gate`-den geçende:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 Netijede arassa Rails programmasy galýar.

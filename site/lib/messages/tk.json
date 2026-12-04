@@ -17,8 +17,8 @@
     "closeMenu": "Menýuny ýap",
     "menu": "Menýu",
     "language": "Dil",
-    "home": "Ruby Anything baş sahypasy",
-    "github": "GitHub-da Ruby Anything",
+    "home": "Rails Anything baş sahypasy",
+    "github": "GitHub-da Rails Anything",
     "onThisPage": "Bu sahypada",
     "editPage": "Bu sahypany GitHub-da üýtget",
     "previous": "Öňki",
@@ -63,7 +63,7 @@
       "project": "Taslama"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "ruby-anything näme",
+      "/docs/introduction/what-is-rails-anything": "rails-anything näme",
       "/docs/introduction/quick-start": "Çalt başlangyç",
       "/docs/introduction/install": "Gurnamak",
       "/docs/introduction/agents": "Agentiňizi sazlaň",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Programmaňyzy Rails-e geçiriň.",
     "title2": "Şol bir görnüşde işleýändigini subut ediň.",
-    "sub": "Ruby Anything programmaňyzyň edýän zadyny ýazga alýar, soňra her ýazylan islegi we çagyrmany Rails portunda gaýtadan işledýär. Ruby koduny agentiňiz ýazýar. Netijeler gabat gelýänçä hiç zat çykarylmaýar.",
+    "sub": "Rails Anything programmaňyzyň edýän zadyny ýazga alýar, soňra her ýazylan islegi we çagyrmany Rails portunda gaýtadan işledýär. Ruby koduny agentiňiz ýazýar. Netijeler gabat gelýänçä hiç zat çykarylmaýar.",
     "cta": "Çalt başlangyjy okaň",
     "source": "GitHub-daky çeşme kody",
     "discord": "Discord-a goşulyň",
@@ -110,7 +110,7 @@
     "verified": "{lang} route front door aňyrsynda Rails-e geçýär. Gaýtadan işletmek: {count}",
     "tested": "{lang} programmalary HTTP ýa-da CLI arkaly ýazga alynýar.",
     "agentLabel": "Ýa-da muny kod ýazýan agentiňize giriziň",
-    "agentPrompt": "Ruby Anything-i npm i -g ruby-anything bilen gurnaň, soň ruby-anything setup işlediň. ruby-anything go -- <programmany başlatýan buýruk> işlediň we ruby-anything gate --app geçýänçä porty tamamlaň.",
+    "agentPrompt": "Rails Anything-i npm i -g rails-anything bilen gurnaň, soň rails-anything setup işlediň. rails-anything go -- <programmany başlatýan buýruk> işlediň we rails-anything gate --app geçýänçä porty tamamlaň.",
     "copy": "Göçür",
     "copied": "Göçürildi"
   },
@@ -140,10 +140,10 @@
     "installTitle": "Gurnamak",
     "installDesc": "CLI-ni gurnaň, soň skill we MCP serwerini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot we Cline-a goşuň.",
     "installNote": "Ýazga almak asyl programmanyň hakyky koduny işledýär. Nusgada we test maglumatlar bazasy (`--db-reset \"<command>\"`) bilen işläň.",
-    "agentPrompt": "Ruby Anything-i gurnaň: `npm install -g ruby-anything`, soň `ruby-anything setup` işlediň.",
+    "agentPrompt": "Rails Anything-i gurnaň: `npm install -g rails-anything`, soň `rails-anything setup` işlediň.",
     "agentRestart": "Sizi haçan täzeden başlatmalydygymy aýdyň.",
     "loopTitle": "Port nähili tamamlanýar",
-    "loopDesc": "Asyl nusga ygtybarly çeşme bolup galýar. Ruby Anything kody terjime etmeýär: ol özüni alyp barşy ýazga alýar, programmany Rails front door aňyrsynda işledýär we gate her bölegiň haçan taýýardygyny aýdýar.",
+    "loopDesc": "Asyl nusga ygtybarly çeşme bolup galýar. Rails Anything kody terjime etmeýär: ol özüni alyp barşy ýazga alýar, programmany Rails front door aňyrsynda işledýär we gate her bölegiň haçan taýýardygyny aýdýar.",
     "steps": [
       {
         "title": "Ýazga almak",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Ýazgy nämeleri tapýar",
     "demoDesc": "Mysal: checkout route-yň ilkinji portunda çek email-ini ibermek unutdyryldy. Sahypa dogry görünýärdi, ýöne gaýtadan işletmek başa barmady.",
@@ -225,36 +225,36 @@
       },
       {
         "title": "Agentiňizde bellige alyň",
-        "text": "`ruby-anything setup` skill we MCP serwerini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot we Cline-a goşýar."
+        "text": "`rails-anything setup` skill we MCP serwerini Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot we Cline-a goşýar."
       },
       {
         "title": "Gurallaryňyzy barlaň",
-        "text": "`ruby-anything doctor` Ruby, Rails we asyl programmaňyza zerur runtime-lary barlaýar."
+        "text": "`rails-anything doctor` Ruby, Rails we asyl programmaňyza zerur runtime-lary barlaýar."
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "Geçirýär",
         "text": "Migrasiýany indiki tapgyra geçirýär we agentiňiz üçin indiki işi ýazýar"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "Meýilleşdirýär",
         "text": "Route-lar, şablonlar, tolkunlardaky funksiýalar, baglanyşyklar we kararlar"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "Ýazýar",
         "text": "Her islegiň jogabyny we gapdal täsirleri saklaýar"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "Bloklaýar",
         "text": "Tamamlanmak üçin gate geçmeli: ähli ýagdaýlar gabat gelýär, rubocop we brakeman geçýär"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "Tamamlaýar",
         "text": "Proksini aýryp, arassa Rails programmasyny galdyrýar"
       }

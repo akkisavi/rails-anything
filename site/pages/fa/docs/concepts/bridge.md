@@ -6,7 +6,7 @@ description: "تولید اسکلت Ruby برای یک function از نسخهٔ 
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 unitها functionهای نسخهٔ اصلی‌اند: قواعد قیمت‌گذاری، parserها، validatorها، formatterها. `bridge`

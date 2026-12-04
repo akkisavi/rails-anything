@@ -1,11 +1,11 @@
 ---
 title: "コントリビュート"
-description: "Ruby Anything へのコントリビュート方法。"
+description: "Rails Anything へのコントリビュート方法。"
 ---
 
 # コントリビュート
 
-Issue と pull request は [GitHub](https://github.com/akkisavi/ruby-anything) で歓迎しています。
+Issue と pull request は [GitHub](https://github.com/akkisavi/rails-anything) で歓迎しています。
 
 pull request を出す前に、次を実行してください。
 

@@ -1,11 +1,11 @@
 ---
 title: "Hissa qo'shish"
-description: "Ruby Anything loyihasiga qanday hissa qo'shish mumkin."
+description: "Rails Anything loyihasiga qanday hissa qo'shish mumkin."
 ---
 
 # Hissa qo'shish
 
-[GitHub](https://github.com/akkisavi/ruby-anything) orqali issue va pull requestlar yuborishingiz mumkin.
+[GitHub](https://github.com/akkisavi/rails-anything) orqali issue va pull requestlar yuborishingiz mumkin.
 
 Pull request ochishdan oldin:
 

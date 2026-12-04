@@ -1,12 +1,12 @@
 ---
 title: "Настройка агента"
-description: "Добавьте скилл Ruby Anything и MCP-сервер в Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot и Cline."
+description: "Добавьте скилл Rails Anything и MCP-сервер в Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot и Cline."
 ---
 
 # Настройка агента
 
 ```sh
-ruby-anything setup
+rails-anything setup
 ```
 
 `setup` добавляет скилл и MCP-сервер в **Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot и
@@ -17,7 +17,7 @@ Cline**. После этого перезапустите агента, чтоб
 Запустите сервер сами:
 
 ```sh
-ruby-anything mcp
+rails-anything mcp
 ```
 
 Он открывает каждый шаг как инструмент; см. [Инструменты MCP](/ru/docs/reference/mcp-tools).
@@ -25,8 +25,8 @@ ruby-anything mcp
 ## Как плагин Claude Code
 
 ```sh
-claude plugin marketplace add akkisavi/ruby-anything
-claude plugin install ruby-anything@ruby-anything
+claude plugin marketplace add akkisavi/rails-anything
+claude plugin install rails-anything@rails-anything
 ```
 
 ## Что делает скилл
@@ -35,4 +35,4 @@ claude plugin install ruby-anything@ruby-anything
 эквивалентности, переключение) и записывает их в виде ADR, останавливается на выбранных вами
 контрольных точках и спрашивает вас, если три попытки подряд не дали ни одного нового совпавшего
 кейса. Ваши исправления становятся правилами, которые соблюдает каждая следующая часть
-(`ruby-anything rules --add`).
+(`rails-anything rules --add`).

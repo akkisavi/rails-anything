@@ -6,7 +6,7 @@ description: "元のアプリの関数 1 つについて Ruby のスケルトン
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 ユニットとは元のアプリの関数のことです。価格ルール、パーサー、バリデーター、フォーマッターなどです。

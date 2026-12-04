@@ -17,8 +17,8 @@
     "closeMenu": "Менюну жабуу",
     "menu": "Меню",
     "language": "Тил",
-    "home": "Ruby Anything башкы барагы",
-    "github": "GitHub'дагы Ruby Anything",
+    "home": "Rails Anything башкы барагы",
+    "github": "GitHub'дагы Rails Anything",
     "onThisPage": "Бул баракта",
     "editPage": "Бул баракты GitHub'да оңдоо",
     "previous": "Мурунку",
@@ -63,7 +63,7 @@
       "project": "Долбоор"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "ruby-anything деген эмне",
+      "/docs/introduction/what-is-rails-anything": "rails-anything деген эмне",
       "/docs/introduction/quick-start": "Тез баштоо",
       "/docs/introduction/install": "Орнотуу",
       "/docs/introduction/agents": "Агентиңизди жөндөө",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Тиркемеңизди Railsке көчүрүңүз.",
     "title2": "Жүрүм-туруму бирдей экенин далилдеңиз.",
-    "sub": "Ruby Anything тиркемеңиздин жүрүм-турумун жазып, ар бир сурам менен чакырууну Rails портуна каршы кайра ойнотот. Ruby кодун агентиңиз жазат. Натыйжалар дал келмейинче эч нерсе чыгарылбайт.",
+    "sub": "Rails Anything тиркемеңиздин жүрүм-турумун жазып, ар бир сурам менен чакырууну Rails портуна каршы кайра ойнотот. Ruby кодун агентиңиз жазат. Натыйжалар дал келмейинче эч нерсе чыгарылбайт.",
     "cta": "Тез баштоону окуу",
     "source": "GitHub'дагы баштапкы код",
     "discord": "Discordго кошулуу",
@@ -110,7 +110,7 @@
     "verified": "{lang} маршруту front door артындагы Railsке өтөт. Replay: {count}",
     "tested": "{lang} тиркемелери HTTP же CLI аркылуу жазылат.",
     "agentLabel": "Же муну программалоочу агентиңизге чаптаңыз",
-    "agentPrompt": "Ruby Anything орнотуу үчүн npm i -g ruby-anything, андан соң ruby-anything setup иштетиңиз. ruby-anything go -- <тиркемени баштоочу буйрук> иштетип, ruby-anything gate --app өткөнгө чейин портту бүтүрүңүз.",
+    "agentPrompt": "Rails Anything орнотуу үчүн npm i -g rails-anything, андан соң rails-anything setup иштетиңиз. rails-anything go -- <тиркемени баштоочу буйрук> иштетип, rails-anything gate --app өткөнгө чейин портту бүтүрүңүз.",
     "copy": "Көчүрүү",
     "copied": "Көчүрүлдү"
   },
@@ -140,10 +140,10 @@
     "installTitle": "Орнотуу",
     "installDesc": "CLI орнотуп, skill менен MCP серверин Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot жана Clineго кошуңуз.",
     "installNote": "Жазуу түп нусканын чыныгы кодун иштетет. Көчүрмөдө жана тест базасы менен иштеңиз (`--db-reset \"<command>\"`).",
-    "agentPrompt": "Ruby Anything орнотуңуз: `npm install -g ruby-anything`, анан `ruby-anything setup` иштетиңиз.",
+    "agentPrompt": "Rails Anything орнотуңуз: `npm install -g rails-anything`, анан `rails-anything setup` иштетиңиз.",
     "agentRestart": "Tell me when to restart you.",
     "loopTitle": "Порт кантип бүтөт",
-    "loopDesc": "Түп нуска чындыктын булагы бойдон калат. Ruby Anything кодду которбойт: ал жүрүм-турумду жазат, тиркемени Rails front door артында иштетет жана gate ар бир бөлүк качан бүткөнүн аныктайт.",
+    "loopDesc": "Түп нуска чындыктын булагы бойдон калат. Rails Anything кодду которбойт: ал жүрүм-турумду жазат, тиркемени Rails front door артында иштетет жана gate ар бир бөлүк качан бүткөнүн аныктайт.",
     "steps": [
       {
         "title": "Жазуу",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Жазуу эмнени аныктайт",
     "demoDesc": "Мисал: checkout маршруту биринчи көчүрүлгөндө дүмүрчөк email жөнөтүлбөй калган. Барак туура көрүнгөн, бирок replay өтпөй калган.",
@@ -225,36 +225,36 @@
       },
       {
         "title": "Агентиңизге каттоо",
-        "text": "`ruby-anything setup` skill менен MCP серверин Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot жана Clineго кошот."
+        "text": "`rails-anything setup` skill менен MCP серверин Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot жана Clineго кошот."
       },
       {
         "title": "Куралдарды текшерүү",
-        "text": "`ruby-anything doctor` Ruby, Rails жана түп нускага керектүү аткаруу чөйрөлөрүн текшерет."
+        "text": "`rails-anything doctor` Ruby, Rails жана түп нускага керектүү аткаруу чөйрөлөрүн текшерет."
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "Көчүрөт",
         "text": "Миграцияны кийинки баскычка жылдырып, агентке кийинки тапшырманы жазат"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "Пландайт",
         "text": "Толкундардагы маршруттар, шаблондор, функциялар, көз карандылыктар жана чечимдер"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "Жазат",
         "text": "Ар бир сурамдын жообун жана терс таасирлерин сактайт"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "Тосот",
         "text": "Аяктады деген gate өттү: бардык учурлар дал келип, rubocop менен brakeman өтөт"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "Чыгарат",
         "text": "Проксини алып, таза Rails тиркемесин калтырат"
       }

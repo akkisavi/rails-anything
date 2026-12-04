@@ -1,11 +1,11 @@
 ---
 title: "Салым кошуу"
-description: "Ruby Anything долбооруна кантип салым кошуу керек."
+description: "Rails Anything долбооруна кантип салым кошуу керек."
 ---
 
 # Салым кошуу
 
-[GitHub'дагы](https://github.com/akkisavi/ruby-anything) issue жана pull request'тер кабыл алынат.
+[GitHub'дагы](https://github.com/akkisavi/rails-anything) issue жана pull request'тер кабыл алынат.
 
 Pull request ачардан мурда:
 

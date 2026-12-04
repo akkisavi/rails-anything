@@ -6,10 +6,10 @@ description: "원본 함수가 반환하고, 발생시키고, 출력하는 것�
 # Record
 
 ```sh
-ruby-anything record <repo> <unit-id>                         # generated edge cases
-ruby-anything record <repo> <unit-id> --inputs real.jsonl     # {"fn": name, "args": [...]} per line
-ruby-anything record <repo> <unit-id> --from-tests -- pytest  # or: npx jest, npx vitest run, node --test
-ruby-anything record <repo> <unit-id> --pin-clock             # time and dates read 2026-01-01T00:00:00Z
+rails-anything record <repo> <unit-id>                         # generated edge cases
+rails-anything record <repo> <unit-id> --inputs real.jsonl     # {"fn": name, "args": [...]} per line
+rails-anything record <repo> <unit-id> --from-tests -- pytest  # or: npx jest, npx vitest run, node --test
+rails-anything record <repo> <unit-id> --pin-clock             # time and dates read 2026-01-01T00:00:00Z
 ```
 
 `record`는 생성된 입력과 주어진 입력으로 원본을 실행하고, 각 호출이 반환하는 값, 발생시키는 예외,

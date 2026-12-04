@@ -6,7 +6,7 @@ description: "Ruby'nin, Rails'in ve orijinalinin ihtiyaç duyduğu runtime'ları
 # Doctor
 
 ```sh
-ruby-anything doctor
+rails-anything doctor
 ```
 
 `doctor`; Ruby'yi, Rails'i ve her kaynak dilin ihtiyaç duyduğu runtime'ı kontrol eder ve eksik

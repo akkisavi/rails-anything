@@ -17,8 +17,8 @@
     "closeMenu": "بستن منو",
     "menu": "منو",
     "language": "زبان",
-    "home": "خانهٔ Ruby Anything",
-    "github": "Ruby Anything در GitHub",
+    "home": "خانهٔ Rails Anything",
+    "github": "Rails Anything در GitHub",
     "onThisPage": "در این صفحه",
     "editPage": "ویرایش این صفحه در GitHub",
     "previous": "قبلی",
@@ -63,7 +63,7 @@
       "project": "پروژه"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Ruby Anything چیست",
+      "/docs/introduction/what-is-rails-anything": "Rails Anything چیست",
       "/docs/introduction/quick-start": "شروع سریع",
       "/docs/introduction/install": "نصب",
       "/docs/introduction/agents": "راه‌اندازی ایجنت",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "اپ خود را به Rails مهاجرت دهید.",
     "title2": "ثابت کنید که همان رفتار را دارد.",
-    "sub": "Ruby Anything کاری را که اپ شما انجام می‌دهد ضبط می‌کند، سپس همهٔ درخواست‌ها و فراخوانی‌های ضبط‌شده را روی پورت Rails بازپخش می‌کند. کد Ruby را ایجنت شما می‌نویسد. تا وقتی خروجی‌ها یکسان نشوند، چیزی منتشر نمی‌شود.",
+    "sub": "Rails Anything کاری را که اپ شما انجام می‌دهد ضبط می‌کند، سپس همهٔ درخواست‌ها و فراخوانی‌های ضبط‌شده را روی پورت Rails بازپخش می‌کند. کد Ruby را ایجنت شما می‌نویسد. تا وقتی خروجی‌ها یکسان نشوند، چیزی منتشر نمی‌شود.",
     "cta": "شروع سریع را بخوانید",
     "source": "کد منبع در GitHub",
     "discord": "پیوستن به Discord",
@@ -110,7 +110,7 @@
     "verified": "route نوشته‌شده با {lang} پشت front door به Rails منتقل می‌شود. بازپخش: {count}",
     "tested": "اپ‌های {lang} از طریق HTTP یا CLI ضبط می‌شوند.",
     "agentLabel": "یا این را در ایجنت کدنویسی خود بچسبانید",
-    "agentPrompt": "Ruby Anything را با npm i -g ruby-anything نصب کن، سپس ruby-anything setup را اجرا کن. ruby-anything go -- <command that starts this app> را اجرا کن و پورت را تا جایی پیش ببر که ruby-anything gate --app پاس شود.",
+    "agentPrompt": "Rails Anything را با npm i -g rails-anything نصب کن، سپس rails-anything setup را اجرا کن. rails-anything go -- <command that starts this app> را اجرا کن و پورت را تا جایی پیش ببر که rails-anything gate --app پاس شود.",
     "copy": "کپی",
     "copied": "کپی شد"
   },
@@ -124,10 +124,10 @@
     "installTitle": "نصب",
     "installDesc": "CLI را نصب کنید، سپس skill و سرور MCP را به Claude Code، Codex، Cursor، Gemini CLI، OpenCode، Windsurf، GitHub Copilot و Cline اضافه کنید.",
     "installNote": "ضبط، کد واقعی نسخهٔ اصلی را اجرا می‌کند. روی یک کپی و با یک دیتابیس آزمایشی کار کنید (`--db-reset \"<command>\"`).",
-    "agentPrompt": "Ruby Anything را نصب کن: `npm install -g ruby-anything` را اجرا کن، سپس `ruby-anything setup` را.",
+    "agentPrompt": "Rails Anything را نصب کن: `npm install -g rails-anything` را اجرا کن، سپس `rails-anything setup` را.",
     "agentRestart": "به من بگو کِی باید تو را ری‌استارت کنم.",
     "loopTitle": "یک پورت چطور انجام می‌شود",
-    "loopDesc": "نسخهٔ اصلی منبع حقیقت باقی می‌ماند. Ruby Anything کد را ترجمه نمی‌کند: رفتار را ضبط می‌کند، اپ را پشت یک front door در Rails در حال اجرا نگه می‌دارد، و یک gate اعلام می‌کند که هر تکه کِی تمام شده است.",
+    "loopDesc": "نسخهٔ اصلی منبع حقیقت باقی می‌ماند. Rails Anything کد را ترجمه نمی‌کند: رفتار را ضبط می‌کند، اپ را پشت یک front door در Rails در حال اجرا نگه می‌دارد، و یک gate اعلام می‌کند که هر تکه کِی تمام شده است.",
     "steps": [
       {
         "title": "ضبط",
@@ -159,10 +159,10 @@
       ["بازپخش روی 100% می‌ماند", "نرخ fallback به صفر می‌رسد", "پروکسی حذف می‌شود و Rails خالص باقی می‌ماند"]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "ضبط چه چیزی را می‌گیرد",
     "demoDesc": "یک مثال: اولین پورت یک route مربوط به checkout فراموش کرده بود ایمیل رسید را بفرستد. صفحه درست به نظر می‌رسید، اما بازپخش شکست خورد.",
@@ -183,15 +183,15 @@
     "ctaDocs": "مستندات را بخوانید",
     "installSteps": [
       { "title": "نصب CLI", "text": "یک پکیج از npm." },
-      { "title": "ثبت آن در ایجنت", "text": "`ruby-anything setup` skill و سرور MCP را به Claude Code، Codex، Cursor، Gemini CLI، OpenCode، Windsurf، GitHub Copilot و Cline اضافه می‌کند." },
-      { "title": "بررسی ابزارها", "text": "`ruby-anything doctor` نصب بودن Ruby، Rails و runtimeهایی را که نسخهٔ اصلی شما لازم دارد بررسی می‌کند." }
+      { "title": "ثبت آن در ایجنت", "text": "`rails-anything setup` skill و سرور MCP را به Claude Code، Codex، Cursor، Gemini CLI، OpenCode، Windsurf، GitHub Copilot و Cline اضافه می‌کند." },
+      { "title": "بررسی ابزارها", "text": "`rails-anything doctor` نصب بودن Ruby، Rails و runtimeهایی را که نسخهٔ اصلی شما لازم دارد بررسی می‌کند." }
     ],
     "commands": [
-      { "cmd": "ruby-anything go", "tag": "پورت", "text": "مهاجرت را به مرحلهٔ بعد می‌برد و تسک بعدی را برای ایجنت شما می‌نویسد" },
-      { "cmd": "ruby-anything analyze", "tag": "برنامه‌ریزی", "text": "routeها، templateها، functionها در waveها، وابستگی‌ها و تصمیم‌ها" },
-      { "cmd": "ruby-anything app record", "tag": "ضبط", "text": "پاسخ هر درخواست را همراه با side effectها ذخیره می‌کند" },
-      { "cmd": "ruby-anything gate", "tag": "مسدودسازی", "text": "تمام‌شده یعنی gate پاس شود: همهٔ caseها یکسان باشند و rubocop و brakeman پاس شوند" },
-      { "cmd": "ruby-anything app lift", "tag": "انتشار", "text": "پروکسی را حذف می‌کند و یک اپ خالص Rails باقی می‌گذارد" }
+      { "cmd": "rails-anything go", "tag": "پورت", "text": "مهاجرت را به مرحلهٔ بعد می‌برد و تسک بعدی را برای ایجنت شما می‌نویسد" },
+      { "cmd": "rails-anything analyze", "tag": "برنامه‌ریزی", "text": "routeها، templateها، functionها در waveها، وابستگی‌ها و تصمیم‌ها" },
+      { "cmd": "rails-anything app record", "tag": "ضبط", "text": "پاسخ هر درخواست را همراه با side effectها ذخیره می‌کند" },
+      { "cmd": "rails-anything gate", "tag": "مسدودسازی", "text": "تمام‌شده یعنی gate پاس شود: همهٔ caseها یکسان باشند و rubocop و brakeman پاس شوند" },
+      { "cmd": "rails-anything app lift", "tag": "انتشار", "text": "پروکسی را حذف می‌کند و یک اپ خالص Rails باقی می‌گذارد" }
     ]
   }
 }

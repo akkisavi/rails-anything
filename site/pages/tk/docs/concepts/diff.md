@@ -6,7 +6,7 @@ description: "Ýazga alnan ýagdaýlary Ruby portunda gaýtadan işlediň."
 # Diff, belli tapawutlar we drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` ýazylan her ýagdaýy Ruby portunda gaýtadan işledýär. Netije **N/N** bolmaly. Ol gabat gelmezlikleri toparlaýar we her biriniň ilkinji tapawut ýerini görkezýär. Gabat gelmezlik özüni alyp baryş tapawudydyr: ýazgyny däl, porty düzediň.
@@ -28,7 +28,7 @@ Port özüni alyp barşy, şol sanda ýalňyşlyklary saklaýar. Belli ýalňyş
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 Asyl programma üýtgemegini dowam etdirýärmi? `drift` asyl programmany ýazylan ähli unit we HTTP/CLI ýagdaýlarynda täzeden işledýär, indi başgaça jogap berýän ýagdaýlary hem-de hiç bir ýagdaýda ýazylmadyk route'lary sanaýar. Her üýtgän unit üçin ýene `record`, soňra `diff` işlediň: täze tapawutlar asyl taslamada nämäniň üýtgändigini görkezýär.

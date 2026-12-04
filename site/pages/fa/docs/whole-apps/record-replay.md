@@ -6,9 +6,9 @@ description: "ضبط پاسخ هر درخواست HTTP، همراه با side ef
 # ضبط و بازپخش
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 دستور شروع `PORT` را می‌خواند یا از `{port}` استفاده می‌کند (`--port` اگر ثابت باشد). routeهای GET بدون
@@ -23,7 +23,7 @@ ruby-anything app replay <repo> --original     # the original must pass its own 
 پورتی که فراموش کند کارت را شارژ کند یا رسید را بفرستد باید شکست بخورد:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -36,7 +36,7 @@ ruby-anything app record <repo> --http --inputs ... \
 ## اپ‌های CLI
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 فراخوانی‌ها را در `cli.jsonl` فهرست کنید (`{"name", "args": [...], "stdin", "env"}`). هر کدام دو بار در یک
@@ -45,8 +45,8 @@ ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl --
 ## بازپخش
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 صفحه‌ها با متن قابل‌مشاهده مقایسه می‌شوند، پس markup جدید است اما هر heading، label، قیمت و

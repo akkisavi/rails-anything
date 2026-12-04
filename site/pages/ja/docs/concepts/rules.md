@@ -6,8 +6,8 @@ description: "あなたが修正した動作を、以降のすべての部分で
 # Rules
 
 ```sh
-ruby-anything rules <repo>                    # list the rules
-ruby-anything rules <repo> --add "<rule>"     # add one
+rails-anything rules <repo>                    # list the rules
+rails-anything rules <repo> --add "<rule>"     # add one
 ```
 
 移植版の動作をあなたが修正すると、エージェントはすぐにそれをルールとして追加します。以降のすべての部分は

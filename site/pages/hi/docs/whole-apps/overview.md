@@ -31,5 +31,5 @@ description: "Original app से एक standalone Rails 8 app तक, जो �
 
 पूरे app का port एक session से ज़्यादा चलता है, इसलिए `rails/port/MAP.md` उसे sessions के बीच आगे ले जाता है:
 लक्ष्य, ADRs का index, हर route और unit उसकी state (`open`, `claimed`, `done`) के साथ, खुले
-सवाल और क्या scope से बाहर है। `ruby-anything app status <repo> --write` जो मापा गया है उससे
+सवाल और क्या scope से बाहर है। `rails-anything app status <repo> --write` जो मापा गया है उससे
 `rails/port/PORT_MAP.md` generate करता है।

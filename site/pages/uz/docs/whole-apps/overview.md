@@ -26,4 +26,4 @@ Maqsad: asl ilova bajargan ishlarni bajaradigan mustaqil Rails 8 ilovasi (Hotwir
 
 ## Xarita
 
-Butun ilovani ko'chirish bir sessiyadan uzoq davom etadi, shuning uchun `rails/port/MAP.md` ma'lumotni sessiyalar o'rtasida saqlaydi: maqsad, ADR indeksi, holati (`open`, `claimed`, `done`) bilan har bir route va unit, ochiq savollar va qamrovdan tashqaridagilar. `ruby-anything app status <repo> --write` o'lchangan ma'lumotlardan `rails/port/PORT_MAP.md` faylini yaratadi.
+Butun ilovani ko'chirish bir sessiyadan uzoq davom etadi, shuning uchun `rails/port/MAP.md` ma'lumotni sessiyalar o'rtasida saqlaydi: maqsad, ADR indeksi, holati (`open`, `claimed`, `done`) bilan har bir route va unit, ochiq savollar va qamrovdan tashqaridagilar. `rails-anything app status <repo> --write` o'lchangan ma'lumotlardan `rails/port/PORT_MAP.md` faylini yaratadi.

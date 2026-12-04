@@ -1,13 +1,13 @@
 ---
 title: "FAQ"
-description: "Частые вопросы о Ruby Anything."
+description: "Частые вопросы о Rails Anything."
 ---
 
 # FAQ
 
 ## Он переводит мой код?
 
-Нет. Код на Ruby пишет ваш агент для кодинга. Ruby Anything записывает поведение оригинала, держит
+Нет. Код на Ruby пишет ваш агент для кодинга. Rails Anything записывает поведение оригинала, держит
 приложение рабочим за Rails front door и сообщает, когда каждая часть совпадает.
 
 ## Он изменяет оригинал?
@@ -27,5 +27,5 @@ Tailwind и daisyUI. В ваших ADR можно выбрать другое.
 
 ## Откуда взялась идея?
 
-Ruby Anything вдохновлён проектом [rust-anything](https://github.com/erkamyaman/rust-anything) от
+Rails Anything вдохновлён проектом [rust-anything](https://github.com/erkamyaman/rust-anything) от
 Erkam Yaman, который так же переводит приложения на Rust. Если вы переносите код на Rust, используйте его.

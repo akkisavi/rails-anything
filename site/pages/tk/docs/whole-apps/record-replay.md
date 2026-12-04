@@ -6,9 +6,9 @@ description: "Her HTTP isleginiň jogabyny gapdal täsirleri bilen ýazga alyň 
 # Ýazga almak we gaýtadan işletmek
 
 ```sh
-ruby-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
+rails-anything app record <repo> --http --inputs rails/port/app-cases/inputs.jsonl \
   --db-reset "<command that resets the test database>" -- <command that starts the original>
-ruby-anything app replay <repo> --original     # the original must pass its own recording 100%
+rails-anything app replay <repo> --original     # the original must pass its own recording 100%
 ```
 
 Başlatmak buýrugy `PORT` okaýar ýa-da `{port}` ulanýar (kesgitlenen bolsa `--port`). Parametersiz GET route'lary koddan tapylýar; galan zatlaryň hemmesi `inputs.jsonl`-den alynýar (her setirde `{"name", "method", "path", "headers", "body"}`).
@@ -20,7 +20,7 @@ Her ýagdaý statusy, ugrukdyrmalary, JSON-y we sahypa tekstini saklaýar. **Her
 Kartdan töleg almagy ýa-da çeki ibermegi unudan port barlagdan geçmeli däl:
 
 ```sh
-ruby-anything app record <repo> --http --inputs ... \
+rails-anything app record <repo> --http --inputs ... \
   --effect-env PAYMENT_API_URL=http,SMTP_HOST=smtp_host,SMTP_PORT=smtp_port \
   --db-dump "sqlite3 db.sqlite3 .dump" --db-reset "<reset command>" -- <start command>
 ```
@@ -30,7 +30,7 @@ ruby-anything app record <repo> --http --inputs ... \
 ## CLI programmalary
 
 ```sh
-ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
+rails-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl -- python tool.py
 ```
 
 Çagyrmalary `cli.jsonl` içinde sanaň (`{"name", "args": [...], "stdin", "env"}`). Her biri repository-niň wagtlaýyn nusgasynda iki gezek işleýär; çykyş kody, stdout, stderr we ýazan faýllary ýagdaýy düzýär.
@@ -38,8 +38,8 @@ ruby-anything app record <repo> --cli --inputs rails/port/app-cases/cli.jsonl --
 ## Gaýtadan işletmek
 
 ```sh
-ruby-anything app replay <repo>               # every case through Rails
-ruby-anything app replay <repo> --case <name> # one case
+rails-anything app replay <repo>               # every case through Rails
+rails-anything app replay <repo> --case <name> # one case
 ```
 
 Sahypalar görünýän tekst boýunça deňeşdirilýär, şonuň üçin belgileniş täze bolsa-da her sözbaşy, bellik, baha we boş ýagdaý saklanmaly. JSON takyk gabat gelmeli.

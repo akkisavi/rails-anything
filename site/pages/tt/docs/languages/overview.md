@@ -1,6 +1,6 @@
 ---
 title: "Телләр"
-description: "Ruby Anything Rails-ка күчерә торган чыганак телләре."
+description: "Rails Anything Rails-ка күчерә торган чыганак телләре."
 ---
 
 # Телләр
@@ -19,4 +19,4 @@ description: "Ruby Anything Rails-ка күчерә торган чыганак 
 | Rust | [Rust](/tt/docs/languages/rust) |
 | Swift | [Swift](/tt/docs/languages/swift) |
 
-Оригиналга кирәкле башкару мохитен тикшерү өчен `ruby-anything doctor` эшләтегез.
+Оригиналга кирәкле башкару мохитен тикшерү өчен `rails-anything doctor` эшләтегез.

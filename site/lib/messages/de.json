@@ -17,8 +17,8 @@
     "closeMenu": "Menü schließen",
     "menu": "Menü",
     "language": "Sprache",
-    "home": "Ruby Anything Startseite",
-    "github": "Ruby Anything auf GitHub",
+    "home": "Rails Anything Startseite",
+    "github": "Rails Anything auf GitHub",
     "onThisPage": "Auf dieser Seite",
     "editPage": "Diese Seite auf GitHub bearbeiten",
     "previous": "Zurück",
@@ -63,7 +63,7 @@
       "project": "Projekt"
     },
     "items": {
-      "/docs/introduction/what-is-ruby-anything": "Was ist Ruby Anything",
+      "/docs/introduction/what-is-rails-anything": "Was ist Rails Anything",
       "/docs/introduction/quick-start": "Schnellstart",
       "/docs/introduction/install": "Installation",
       "/docs/introduction/agents": "Agent einrichten",
@@ -101,7 +101,7 @@
   "hero": {
     "title1": "Migriere deine App nach Rails.",
     "title2": "Beweise, dass sie sich gleich verhält.",
-    "sub": "Ruby Anything zeichnet auf, was deine App tut, und spielt dann jeden aufgezeichneten Request und Aufruf gegen den Rails-Port ab. Dein Agent schreibt den Ruby-Code. Nichts wird ausgeliefert, bevor die Ausgaben übereinstimmen.",
+    "sub": "Rails Anything zeichnet auf, was deine App tut, und spielt dann jeden aufgezeichneten Request und Aufruf gegen den Rails-Port ab. Dein Agent schreibt den Ruby-Code. Nichts wird ausgeliefert, bevor die Ausgaben übereinstimmen.",
     "cta": "Zum Schnellstart",
     "source": "Quellcode auf GitHub",
     "discord": "Discord beitreten",
@@ -110,7 +110,7 @@
     "verified": "{lang}-Route zieht hinter der Front Door nach Rails um. Replay: {count}",
     "tested": "{lang}-Apps werden über HTTP oder die CLI aufgezeichnet.",
     "agentLabel": "Oder füge das in deinen Coding-Agent ein",
-    "agentPrompt": "Installiere Ruby Anything mit npm i -g ruby-anything und führe dann ruby-anything setup aus. Führe ruby-anything go -- <Befehl, der diese App startet> aus und mach den Port fertig, bis ruby-anything gate --app durchläuft.",
+    "agentPrompt": "Installiere Rails Anything mit npm i -g rails-anything und führe dann rails-anything setup aus. Führe rails-anything go -- <Befehl, der diese App startet> aus und mach den Port fertig, bis rails-anything gate --app durchläuft.",
     "copy": "Kopieren",
     "copied": "Kopiert"
   },
@@ -140,10 +140,10 @@
     "installTitle": "Installation",
     "installDesc": "Installiere die CLI und füge dann den Skill und den MCP-Server zu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot und Cline hinzu.",
     "installNote": "Beim Aufzeichnen läuft der echte Code des Originals. Arbeite auf einer Kopie und mit einer Testdatenbank (`--db-reset \"<command>\"`).",
-    "agentPrompt": "Installiere Ruby Anything: Führe `npm install -g ruby-anything` aus, dann `ruby-anything setup`.",
+    "agentPrompt": "Installiere Rails Anything: Führe `npm install -g rails-anything` aus, dann `rails-anything setup`.",
     "agentRestart": "Sag mir, wann ich dich neu starten soll.",
     "loopTitle": "Wie ein Port fertig wird",
-    "loopDesc": "Das Original bleibt die Source of Truth. Ruby Anything übersetzt keinen Code: Es zeichnet Verhalten auf, hält die App hinter einer Rails-Front-Door am Laufen, und ein Gate sagt, wann jedes Teilstück fertig ist.",
+    "loopDesc": "Das Original bleibt die Source of Truth. Rails Anything übersetzt keinen Code: Es zeichnet Verhalten auf, hält die App hinter einer Rails-Front-Door am Laufen, und ein Gate sagt, wann jedes Teilstück fertig ist.",
     "steps": [
       {
         "title": "Aufzeichnen",
@@ -196,10 +196,10 @@
       ]
     ],
     "howExample": [
-      "ruby-anything app record . --http -- npm start",
-      "ruby-anything app wire . orders",
-      "ruby-anything gate . --app",
-      "ruby-anything app lift ."
+      "rails-anything app record . --http -- npm start",
+      "rails-anything app wire . orders",
+      "rails-anything gate . --app",
+      "rails-anything app lift ."
     ],
     "demoTitle": "Was die Aufzeichnung erkennt",
     "demoDesc": "Ein Beispiel: Ein erster Port einer Checkout-Route hat vergessen, die Quittungs-E-Mail zu senden. Die Seite sah richtig aus, und das Replay ist fehlgeschlagen.",
@@ -225,36 +225,36 @@
       },
       {
         "title": "Bei deinem Agent registrieren",
-        "text": "`ruby-anything setup` fügt den Skill und den MCP-Server zu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot und Cline hinzu."
+        "text": "`rails-anything setup` fügt den Skill und den MCP-Server zu Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf, GitHub Copilot und Cline hinzu."
       },
       {
         "title": "Toolchain prüfen",
-        "text": "`ruby-anything doctor` prüft Ruby, Rails und die Runtimes, die dein Original braucht."
+        "text": "`rails-anything doctor` prüft Ruby, Rails und die Runtimes, die dein Original braucht."
       }
     ],
     "commands": [
       {
-        "cmd": "ruby-anything go",
+        "cmd": "rails-anything go",
         "tag": "Portiert",
         "text": "Bringt die Migration in die nächste Phase und schreibt die nächste Aufgabe für deinen Agent"
       },
       {
-        "cmd": "ruby-anything analyze",
+        "cmd": "rails-anything analyze",
         "tag": "Plant",
         "text": "Routen, Templates, Funktionen in Wellen, Abhängigkeiten und Entscheidungen"
       },
       {
-        "cmd": "ruby-anything app record",
+        "cmd": "rails-anything app record",
         "tag": "Zeichnet auf",
         "text": "Speichert, was jeder Request antwortet, plus Seiteneffekte"
       },
       {
-        "cmd": "ruby-anything gate",
+        "cmd": "rails-anything gate",
         "tag": "Blockiert",
         "text": "Fertig heißt: gate läuft durch, jeder Fall stimmt überein, rubocop und brakeman bestehen"
       },
       {
-        "cmd": "ruby-anything app lift",
+        "cmd": "rails-anything app lift",
         "tag": "Liefert aus",
         "text": "Entfernt den Proxy und hinterlässt eine reine Rails-App"
       }

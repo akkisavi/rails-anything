@@ -6,7 +6,7 @@ description: "How a migration moves: plan, record, front door, port, diff, gate,
 # The loop
 
 The original stays the source of truth. A migration moves through the same steps for every
-piece, and `ruby-anything go` tells you (or your agent) which one is next.
+piece, and `rails-anything go` tells you (or your agent) which one is next.
 
 1. **Plan**: `analyze` writes `rails/port/PLAN.md` with the waves and the decisions. You settle
    the decisions; they are written to `rails/port/DECISIONS.md` as ADRs.
@@ -23,7 +23,7 @@ piece, and `ruby-anything go` tells you (or your agent) which one is next.
 ## `go`
 
 ```sh
-ruby-anything go [-- <command that starts the app>]
+rails-anything go [-- <command that starts the app>]
 ```
 
 Each run moves to the next stage and writes the next task to `rails/port/TASK.md`. The first run

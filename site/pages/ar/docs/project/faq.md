@@ -1,13 +1,13 @@
 ---
 title: "الأسئلة الشائعة"
-description: "أسئلة شائعة حول Ruby Anything."
+description: "أسئلة شائعة حول Rails Anything."
 ---
 
 # الأسئلة الشائعة
 
 ## هل يترجم الكود الخاص بي؟
 
-لا. وكيل البرمجة لديك هو من يكتب كود Ruby. يسجّل Ruby Anything سلوك الأصل، ويُبقي التطبيق يعمل
+لا. وكيل البرمجة لديك هو من يكتب كود Ruby. يسجّل Rails Anything سلوك الأصل، ويُبقي التطبيق يعمل
 خلف front door من Rails، ويخبرك متى تتطابق كل قطعة.
 
 ## هل يغيّر التطبيق الأصلي؟
@@ -27,5 +27,5 @@ Tailwind وdaisyUI. ويمكن لقرارات ADR الخاصة بك أن تخت�
 
 ## من أين جاءت الفكرة؟
 
-Ruby Anything مستوحى من [rust-anything](https://github.com/erkamyaman/rust-anything) لـ
+Rails Anything مستوحى من [rust-anything](https://github.com/erkamyaman/rust-anything) لـ
 Erkam Yaman، الذي ينقل التطبيقات إلى Rust بالطريقة نفسها. إذا كنت تنقل كودًا إلى Rust، فاستخدمه.

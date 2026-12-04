@@ -26,4 +26,4 @@ description: "從原版應用程式到獨立的 Rails 8 應用程式，每一步
 
 ## 對照表
 
-完整應用程式的移植不會在一個 session 內完成，所以由 `rails/port/MAP.md` 在 session 之間延續進度：目標、ADR 索引、每個路由與單元及其狀態（`open`、`claimed`、`done`）、尚未解決的問題，以及不在範圍內的項目。`ruby-anything app status <repo> --write` 會根據實際量測的結果產生 `rails/port/PORT_MAP.md`。
+完整應用程式的移植不會在一個 session 內完成，所以由 `rails/port/MAP.md` 在 session 之間延續進度：目標、ADR 索引、每個路由與單元及其狀態（`open`、`claimed`、`done`）、尚未解決的問題，以及不在範圍內的項目。`rails-anything app status <repo> --write` 會根據實際量測的結果產生 `rails/port/PORT_MAP.md`。

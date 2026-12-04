@@ -6,8 +6,8 @@ description: "Pianifica una migrazione: route, template, funzioni a ondate, dipe
 # Analyze
 
 ```sh
-ruby-anything analyze <repo>          # for people: rails/port/PLAN.md
-ruby-anything analyze <repo> --json   # for agents: schema ruby-anything/analyze@1
+rails-anything analyze <repo>          # for people: rails/port/PLAN.md
+rails-anything analyze <repo> --json   # for agents: schema rails-anything/analyze@1
 ```
 
 `analyze` si limita a fare un report. È un comando normale, quindi il report non costa token. Elenca:

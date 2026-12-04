@@ -1,11 +1,11 @@
 ---
 title: "Kontribusi"
-description: "Cara berkontribusi ke Ruby Anything."
+description: "Cara berkontribusi ke Rails Anything."
 ---
 
 # Kontribusi
 
-Issue dan pull request dipersilakan di [GitHub](https://github.com/akkisavi/ruby-anything).
+Issue dan pull request dipersilakan di [GitHub](https://github.com/akkisavi/rails-anything).
 
 Sebelum membuka pull request:
 

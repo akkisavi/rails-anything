@@ -32,5 +32,5 @@ description: "元のアプリから独立した Rails 8 アプリへ。どのス
 
 アプリ全体の移植は 1 回のセッションでは終わらないので、`rails/port/MAP.md` がセッション間で状態を
 引き継ぎます。目標、ADR の索引、すべてのルートとユニットとその状態 (`open`、`claimed`、`done`)、
-未解決の質問、対象外のものが記載されます。`ruby-anything app status <repo> --write` は、計測した内容から
+未解決の質問、対象外のものが記載されます。`rails-anything app status <repo> --write` は、計測した内容から
 `rails/port/PORT_MAP.md` を生成します。

@@ -31,5 +31,5 @@ with the original kept only as reference. The app stays runnable at every step:
 
 A whole-app port outlasts one session, so `rails/port/MAP.md` carries it between sessions: the
 goal, an index of the ADRs, every route and unit with its state (`open`, `claimed`, `done`), open
-questions and what is out of scope. `ruby-anything app status <repo> --write` generates
+questions and what is out of scope. `rails-anything app status <repo> --write` generates
 `rails/port/PORT_MAP.md` from what is measured.

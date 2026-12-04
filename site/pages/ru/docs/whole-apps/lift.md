@@ -8,8 +8,8 @@ description: "Уберите прокси, когда в оригинал бол
 Когда доля fallback равна 0 и каждый юнит проходит `gate`:
 
 ```sh
-ruby-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
-ruby-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
+rails-anything gate <repo> --app        # units, bin/rails test, rubocop, brakeman, replay
+rails-anything app lift <repo>          # refuses until nothing falls back; replays Rails alone; removes the proxy
 ```
 
 Остаётся чистое Rails-приложение.

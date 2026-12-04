@@ -6,7 +6,7 @@ description: "把錄製案例對 Ruby 移植版重播。"
 # Diff、known diffs 與 drift
 
 ```sh
-ruby-anything diff <repo> <unit-id>
+rails-anything diff <repo> <unit-id>
 ```
 
 `diff` 會把每個錄製案例對 Ruby 移植版重播，結果必須是 **N/N**。它會把不一致的案例分組，並指出每一組最先出現差異的地方。不一致就代表行為有差異：要修的是移植版，絕不是錄製內容。
@@ -28,7 +28,7 @@ ruby-anything diff <repo> <unit-id>
 ## Drift
 
 ```sh
-ruby-anything drift <repo>
+rails-anything drift <repo>
 ```
 
 原版還在持續變動嗎？`drift` 會用每個錄製的單元案例與 HTTP/CLI 案例重新執行原版，列出現在回應不同的項目，以及沒有任何案例錄到的路由。對每個發生 drift 的單元，重新執行 `record`，再執行 `diff`：新出現的不一致就是上游變動的部分。

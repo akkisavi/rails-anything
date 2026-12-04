@@ -3,7 +3,7 @@ import { join, posix, resolve } from 'node:path'
 
 export const WEBSITE_ROOT = resolve(import.meta.dirname, '..')
 export const REPO_ROOT = resolve(WEBSITE_ROOT, '_repo')
-const REPO_URL = 'https://github.com/akkisavi/ruby-anything'
+const REPO_URL = 'https://github.com/akkisavi/rails-anything'
 const INCLUDE_RE = /^<!--\s*include:\s*(\S+)\s*-->\s*$/gm
 
 const LINK_MAP = {
@@ -100,7 +100,7 @@ function shiftHeadings(lines) {
 }
 
 export function rewriteTarget(target, sourceFile, image = false) {
-  if (target.startsWith('https://ruby-anything.vercel.app/')) return target.slice('https://ruby-anything.vercel.app'.length)
+  if (target.startsWith('https://rails-anything.vercel.app/')) return target.slice('https://rails-anything.vercel.app'.length)
   if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('//') || target.startsWith('/')) {
     return target
   }
@@ -114,7 +114,7 @@ export function rewriteTarget(target, sourceFile, image = false) {
     if (!hash && LINK_MAP[repoPath]) return LINK_MAP[repoPath]
     if (hash && sourceFile === repoPath && !p) return `#${hash}`
   }
-  if (image) return `https://raw.githubusercontent.com/erkamyaman/ruby-anything/main/${repoPath}`
+  if (image) return `https://raw.githubusercontent.com/erkamyaman/rails-anything/main/${repoPath}`
   const abs = join(REPO_ROOT, repoPath)
   const kind = existsSync(abs) && statSync(abs).isDirectory() ? 'tree' : 'blob'
   return `${REPO_URL}/${kind}/main/${repoPath}${hash ? '#' + hash : ''}`
@@ -137,10 +137,10 @@ function readCliHelp() {
 export function renderCliHelp() {
   const { version, commands } = readCliHelp()
   const parts = [
-    `Generated from \`ruby-anything --help\` and each subcommand's \`--help\` (ruby-anything ${version}).`,
+    `Generated from \`rails-anything --help\` and each subcommand's \`--help\` (rails-anything ${version}).`,
   ]
   for (const { command, help } of commands) {
-    const title = command ? `ruby-anything ${command}` : 'ruby-anything'
+    const title = command ? `rails-anything ${command}` : 'rails-anything'
     parts.push(`## \`${title}\``, '```text\n' + help.trimEnd() + '\n```')
   }
   return parts.join('\n\n')
@@ -194,7 +194,7 @@ export function markCodeFilenames(markdown) {
 
 export function mdIncludePlugin() {
   return {
-    name: 'ruby-anything-md-include',
+    name: 'rails-anything-md-include',
     enforce: 'pre',
     transform(code, id) {
       if (!id.endsWith('.md')) return

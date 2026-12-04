@@ -6,7 +6,7 @@ description: "Згенеруйте каркас на Ruby для однієї ф
 # Bridge
 
 ```sh
-ruby-anything bridge <repo> <unit-id>
+rails-anything bridge <repo> <unit-id>
 ```
 
 Юніти — це функції оригіналу: правила ціноутворення, парсери, валідатори, форматери. `bridge`
