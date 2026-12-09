@@ -25,7 +25,8 @@
       { "property": "og:site_name", "content": "Rails Anything" },
       { "property": "og:type", "content": "website" },
       { "name": "twitter:card", "content": "summary_large_image" },
-      { "name": "theme-color", "content": "#8f1515" }
+      { "name": "theme-color", "content": "#8f1515" },
+      { "name": "google-site-verification", "content": "XionamTShWPR0Mg-ww9k8ytv-ppWdhq5YsmrQPsJUIs" }
     ],
     "link": [
       { "rel": "icon", "href": "/favicon.ico", "sizes": "any" },
