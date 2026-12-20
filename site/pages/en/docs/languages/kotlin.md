@@ -1,12 +1,32 @@
 ---
 title: "Kotlin to Ruby"
-description: "How Kotlin constructs map to Ruby and Rails, and the traps that make recorded cases differ."
+description: "Kotlin vs Ruby on Rails compared, then how Kotlin constructs map to Ruby and Rails, and the traps that make recorded cases differ."
 ---
 
 # Kotlin to Ruby
 
 Recorder: the polyglot Kotlin adapter (kotlinc + the Java driver). Top-level functions are
 recordable. Ktor and Spring (Kotlin) routes are found by `analyze`; read java.md for Spring.
+
+## Kotlin vs Ruby on Rails
+
+Kotlin is a language and Rails is a web framework, so the fair comparison is a Kotlin web stack
+(Ktor or Spring Boot) against Ruby with Rails.
+
+| | Kotlin (Ktor / Spring Boot) | Ruby on Rails |
+|---|---|---|
+| Typing | Static, null-safe, checked at compile time | Dynamic; RBS or Sorbet if you want types |
+| Runtime | JVM (also Kotlin/Native and Kotlin/JS) | CRuby, with the YJIT compiler |
+| Build | Gradle, compile before you run | No compile step |
+| What's in the box | You pick the pieces: Exposed or JPA, a template engine, a job runner | ActiveRecord, migrations, views, Active Job, Action Mailer, Action Cable, an auth generator |
+| Frontend | Usually a separate SPA | Server-rendered HTML with Hotwire (Turbo + Stimulus) |
+| Mobile | Android's main language | No mobile language; Hotwire Native wraps web screens |
+
+Keep Kotlin when you share code with an Android app, when the work is CPU-bound, or when the team
+lives on the JVM. Rails tends to win for CRUD-heavy web apps that a small team has to change often.
+
+If you are moving a Kotlin app to Rails, the rest of this page is how each piece maps, and
+[the loop](/docs/concepts/the-loop) is how Rails Anything checks each piece against the original.
 
 ## Constructs
 

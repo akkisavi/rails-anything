@@ -1,12 +1,36 @@
 ---
 title: "Rust to Ruby"
-description: "How Rust constructs map to Ruby and Rails, and the traps that make recorded cases differ."
+description: "Rust vs Ruby on Rails, whether there is a Rails for Rust, then how Rust constructs map to Ruby and Rails, and the traps that make recorded cases differ."
 ---
 
 # Rust to Ruby
 
 Recorder: the polyglot Rust adapter (rustc + a generated driver). Public functions are recordable.
 Axum and Actix routes are found by `analyze`.
+
+## Rust vs Ruby on Rails
+
+Rust is a language and Rails is a web framework, so the fair comparison is a Rust web stack (Axum
+or Actix Web, with SQLx or Diesel) against Ruby with Rails.
+
+| | Rust (Axum / Actix Web) | Ruby on Rails |
+|---|---|---|
+| Typing | Static, with ownership checked at compile time | Dynamic; RBS or Sorbet if you want types |
+| Speed and memory | Close to C, small memory use, no garbage collector | Slower per request; YJIT narrows the gap |
+| Build | Cargo; compile times grow with the app | No compile step |
+| What's in the box | You pick the pieces: an ORM, templates, a job queue, a mailer | ActiveRecord, migrations, views, Active Job, Action Mailer, an auth generator |
+| Changing it later | The compiler catches a lot, but every change goes through it | Fast to change; tests carry the safety |
+
+**Is there a Ruby on Rails for Rust?** The closest is [Loco](https://loco.rs), a Rust framework
+modelled on Rails: generators, an ORM, background jobs and mailers in one package. Rails Anything
+goes the other way: it moves a Rust app to Rails, not Rails to Rust.
+
+Keep Rust when the service is CPU-bound or latency-critical, or runs where memory is tight. Rails
+tends to win for the CRUD-heavy parts of a product, where speed of change matters more than
+speed per request.
+
+If you are moving a Rust app to Rails, the rest of this page is how each piece maps, and
+[the loop](/docs/concepts/the-loop) is how Rails Anything checks each piece against the original.
 
 ## Constructs
 

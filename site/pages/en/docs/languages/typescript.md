@@ -1,6 +1,6 @@
 ---
 title: "TypeScript and JavaScript to Ruby"
-description: "How TypeScript and JavaScript constructs map to Ruby and Rails, and the traps that make recorded cases differ."
+description: "TypeScript vs Ruby on Rails compared, then how TypeScript and JavaScript constructs map to Ruby and Rails, and the traps that make recorded cases differ."
 ---
 
 # TypeScript and JavaScript to Ruby
@@ -8,6 +8,26 @@ description: "How TypeScript and JavaScript constructs map to Ruby and Rails, an
 Recorder: the Node adapter (modules are imported; TypeScript is transpiled first). Frameworks:
 Express, Fastify, Koa, NestJS routes are found by `analyze`; React/Vue/Angular/Svelte/Next.js pages
 become ERB views (read frontend.md).
+
+## TypeScript vs Ruby on Rails
+
+TypeScript is a language and Rails is a web framework, so the fair comparison is a TypeScript
+stack on Node (Express, NestJS or Next.js) against Ruby with Rails.
+
+| | TypeScript on Node | Ruby on Rails |
+|---|---|---|
+| Typing | Static types, erased when it compiles to JavaScript | Dynamic; RBS or Sorbet if you want types |
+| One language? | The same language in the browser and on the server | Ruby on the server, a little JavaScript through Stimulus |
+| What's in the box | You assemble it: an ORM (Prisma, TypeORM), auth, a queue, a mailer | ActiveRecord, migrations, Active Job with Solid Queue, Action Mailer, an auth generator |
+| Frontend | Usually React, Vue or another SPA framework | Server-rendered HTML with Hotwire (Turbo + Stimulus) |
+| Concurrency | One event loop, `async`/`await` everywhere | Threads and processes (Puma); code reads top to bottom |
+
+Keep TypeScript when the product is a rich client-side app or the team wants one language end to
+end. Rails tends to win when most screens are forms and lists, and when fewer moving parts matter
+more than sharing code with the browser.
+
+If you are moving a TypeScript app to Rails, the rest of this page is how each piece maps, and
+[the loop](/docs/concepts/the-loop) is how Rails Anything checks each piece against the original.
 
 ## Constructs
 

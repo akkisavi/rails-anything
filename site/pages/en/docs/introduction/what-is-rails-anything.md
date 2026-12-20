@@ -12,6 +12,24 @@ and daisyUI. It does it one piece at a time, and it proves every piece behaves l
 Your coding agent writes the Ruby. Rails Anything gives it ground truth: the original's **recorded
 behavior** is the spec, not its tests and not anyone's reading of the code.
 
+## What is Ruby on Rails?
+
+Ruby on Rails, or Rails, is an open-source web framework written in **Ruby**. Rails is not a
+language: Ruby is the language, and Rails is the set of tools for building web apps with it. David
+Heinemeier Hansson released it in 2004, and it still runs apps like GitHub, Shopify and Basecamp.
+
+Rails follows **convention over configuration**: name things the expected way and the wiring is
+done for you. It ships with most of what a web app needs:
+
+- **ActiveRecord** for the database, with migrations to change the schema;
+- **controllers and views** (MVC), rendered on the server;
+- **Hotwire** (Turbo + Stimulus) for pages that update without a full reload, with little
+  JavaScript;
+- **Active Job, Action Mailer and Action Cable** for background work, email and WebSockets.
+
+Rails 8 adds Solid Queue, Solid Cache and Solid Cable (jobs, caching and WebSockets backed by the
+database), an authentication generator, and Kamal for deploying to your own servers.
+
 ## What it does, and what it doesn't
 
 Rails Anything does not translate code. It supplies what an agent cannot guess:

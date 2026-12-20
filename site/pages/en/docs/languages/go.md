@@ -1,12 +1,13 @@
 ---
-title: "Go to Ruby"
-description: "How Go constructs map to Ruby and Rails, and the traps that make recorded cases differ."
+title: "Go (Golang) to Ruby"
+description: "How Go (Golang) constructs map to Ruby and Rails, and the traps that make recorded cases differ."
 ---
 
-# Go to Ruby
+# Go (Golang) to Ruby
 
 Recorder: the polyglot Go adapter (a generated driver per function, `go build`). Frameworks:
-net/http, Gin, Echo, Fiber and chi routes are found by `analyze`.
+net/http, Gin, Echo, Fiber and chi routes are found by `analyze`. This page covers moving a Golang
+web app or service to Ruby on Rails.
 
 ## Constructs
 

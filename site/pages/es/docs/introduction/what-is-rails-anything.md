@@ -13,6 +13,25 @@ Tu agente de código escribe el Ruby. Rails Anything le da la verdad de referenc
 es el **comportamiento grabado** del original, no sus tests ni la interpretación que alguien haga
 del código.
 
+## ¿Qué es Ruby on Rails?
+
+Ruby on Rails, o Rails, es un framework web de código abierto escrito en **Ruby**. Rails no es un
+lenguaje: el lenguaje es Ruby, y Rails es el conjunto de herramientas para crear aplicaciones web
+con él. David Heinemeier Hansson lo publicó en 2004, y hoy siguen funcionando con él apps como
+GitHub, Shopify y Basecamp.
+
+Rails sigue el principio de **convención sobre configuración**: si nombras las cosas como se
+espera, las conexiones se hacen solas. Trae casi todo lo que necesita una app web:
+
+- **ActiveRecord** para la base de datos, con migraciones para cambiar el esquema;
+- **controladores y vistas** (MVC), renderizados en el servidor;
+- **Hotwire** (Turbo + Stimulus) para páginas que se actualizan sin recargar, con poco
+  JavaScript;
+- **Active Job, Action Mailer y Action Cable** para tareas en segundo plano, correo y WebSockets.
+
+Rails 8 añade Solid Queue, Solid Cache y Solid Cable (tareas, caché y WebSockets sobre la base de
+datos), un generador de autenticación y Kamal para desplegar en tus propios servidores.
+
 ## Qué hace y qué no hace
 
 Rails Anything no traduce código. Aporta lo que un agente no puede adivinar:
